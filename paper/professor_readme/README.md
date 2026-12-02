@@ -1,101 +1,185 @@
-# Glioblastoma: How Much Should a Treatment Schedule Trust Weak Signals?
+# Computational Glioblastoma Research
 
-*Vihan Santhosh, independent researcher, Austin, Texas. December 2026.*
-Code: [github.com/vihansanthosh516-byte/Glioblastoma-Anisotropic-PDE-Adaptive-Therapy](https://github.com/vihansanthosh516-byte/Glioblastoma-Anisotropic-PDE-Adaptive-Therapy)
+*Vihan Santhosh · independent researcher · Austin, Texas · December 2026*
+Code: [Glioblastoma-Anisotropic-PDE-Adaptive-Therapy](https://github.com/vihansanthosh516-byte/Glioblastoma-Anisotropic-PDE-Adaptive-Therapy)
+
+## Contents
+1. [Overview](#1-overview)
+2. [How every test is run](#2-how-every-test-is-run)
+3. [Track A: tumor gene expression](#3-track-a-tumor-gene-expression)
+4. [Track B: MRI growth forecasting](#4-track-b-mri-growth-forecasting)
+5. [Track C: treatment-schedule simulation](#5-track-c-treatment-schedule-simulation)
+6. [Integration: EARF](#6-integration-earf)
+7. [Limitations](#7-limitations)
+8. [Next steps](#8-next-steps)
+9. [Questions for Dr. Rockne](#9-questions-for-dr-rockne)
 
 ---
 
-## 1. Research question
+## 1. Overview
 
-**If MRI and gene-expression signals about a glioblastoma are weak, does a treatment schedule that trusts them only as much as the evidence supports delay progression in simulation?**
+**Research question**
+Can imperfect tumor-tissue (gene) and MRI signals choose better glioblastoma treatment schedules, and how much should a schedule trust them?
 
-## 2. Why it matters
+**Hypothesis** *(locked Nov 14, 2026, before any EARF run)*
+A controller that trusts signals only as much as real-data evidence supports (**EARF**) reaches simulated progression later than a controller that trusts every possible signal strength, and later than one that ignores signals.
 
-Adaptive therapy changes the dose plan based on scans. It is only useful if the signals it reads are real. My real-data tests show the signals are weak, so a controller should not fully trust them.
+**Project map**
 
-## 3. Status
-
-| Part | Status |
-|---|---|
-| Real-data checks (Tracks A, B, MRI→biology) | **Done.** All locked tests run once. Most failed (see table). |
-| Treatment-schedule simulation, 200 virtual patients | **Done** (demonstration run). |
-| Main test: EARF controller | **Locked Nov 14, 2026. Not run yet.** Needs ~9,500 core-hours on the Tufts cluster. |
-
-## 4. Hypothesis (locked before any EARF run)
-
-A controller that trusts molecular and MRI signals only as much as the measured evidence supports (**EARF**, Evidence-Anchored Reliability Fusion) will reach simulated progression later than:
-- a controller that assumes every possible signal strength, and
-- a controller that ignores the signals.
-
-## 5. Key results
-
-### Real-data tests (each plan locked before the outcome was seen)
-
-| Test | Data (n) | Pass rule | Result | Verdict |
-|---|---|---|---|---|
-| Core vs edge gene programs | Ivy GAP + Angers (15 patients) | Significant after hypoxia/neuron adjustment | Raw p = 0.0035 / 0.0024 → adjusted p = 0.37 / 0.67 | Fail |
-| Core-vs-periphery classifier | Yu 2020 (6 donors held out) | Beat logistic regression in 5 of 6 | 4 of 6 | Fail |
-| 102-gene TMZ score | HGCC (83 cell lines) | Ranks TMZ response | rho = −0.102 (95% CI −0.33 to 0.13) | Fail |
-| Recurrence scorer agreement | 21 patients | Flip rate ≤ 5% | 14.3% (CI 3.0–36.3%) | Inconclusive |
-| VIG growth forecaster | CFB-GBM + Warsaw (181 patients, 295 pairs) | Beat all 8 comparators | MAE 1.1508 vs persistence 1.1538 (diff −0.003, CI −0.051 to 0.034) | Fail |
-| MRI → mesenchymal state | CPTAC + Ivy GAP external (49) | rho ≥ 0.25 | rho = 0.114 (train 0.61) | Fail |
-| MRI → survival | UPENN-GBM | HR < 1, one-sided p < 0.05 | HR 0.869, p = 0.996 | Fail |
-
-![Figure 1](figures/fig1_locked_tests.png)
-
-*Figure 1. A: gene programs differ between core and edge before adjustment, not after. B: my VIG forecaster versus persistence and the best comparator (Gompertz). C: the MRI-to-biology link shrinks from training to the untouched test, below the pass bar.*
-
-### Simulation: treatment schedules (200 virtual patients, 2 noise replicates each)
-
-| Schedule | Median days to progression | Paired diff vs every cycle (95% CI) | Mean courses |
+| Track | Question | Type | Status |
 |---|---|---|---|
-| Treat every cycle | 588 | — | 11.4 |
+| A | Do genes separate tumor core from edge, and predict TMZ response? | Real data | Done: weak signal |
+| B | Can serial MRI forecast growth? Does DTI matter? | Real data + PDE simulation | Done: did not beat "no change" |
+| C | Do adaptive schedules delay progression? | Simulation | Done (demo run) |
+| EARF | Does evidence-limited trust help? | Simulation | **Locked, not run yet** (cluster) |
+
+**Main finding so far:** the real-data signals are weak. So a controller should not lean on them. That is why EARF exists.
+
+---
+
+## 2. How every test is run
+
+1. Write the question, data, comparators and pass rule.
+2. Lock the plan (dated commit + file hash).
+3. Check code on synthetic data.
+4. Run **once** on real data.
+5. Report pass or fail. Keep failures.
+6. Used cohorts are marked spent and never reused as tests.
+
+---
+
+## 3. Track A: tumor gene expression
+
+**Question:** Does gene expression separate tumor core from infiltrating edge, and does a published score predict temozolomide (TMZ) response?
+
+**Data:** Ivy GAP (8 donors) + Angers E-MTAB-5092 (7 patients), Yu 2020 (6 donors), HGCC (83 cell lines), recurrence pairs (21 patients).
+
+**Method:** per-patient score difference vs 1,000 matched random gene sets → exact sign-flip test → re-test after removing hypoxia and neuron content. Whole donors held out.
+
+**Results**
+
+| Test | Pass rule | Result | Verdict |
+|---|---|---|---|
+| A1. Core vs edge (SenMayo, OXPHOS) | Significant after adjustment | Raw p = 0.0035 / 0.0024 → adjusted 0.37 / 0.67 | ❌ Fail |
+| A2. Core-vs-periphery classifier | Win 5 of 6 donors | 4 of 6 | ❌ Fail |
+| A3. 102-gene TMZ score | Ranks TMZ response | rho = −0.102 (CI −0.33 to 0.13) | ❌ Fail |
+| A4. Recurrence scorer agreement | Flip rate ≤ 5% | 14.3% (CI 3.0–36.3%) | ⚠️ Inconclusive |
+
+![Track A](figures/trackA.png)
+
+**Takeaway:** the core/edge effect is not shown beyond hypoxia and normal brain. That does not prove it is absent.
+**Lesson:** random (not by-patient) splits inflated accuracy from 0.638 to 0.787.
+
+---
+
+## 4. Track B: MRI growth forecasting
+
+**Question:** Can serial MRI forecast tumor growth, and does white-matter direction (DTI) change it?
+
+**Model:** du/dt = ∇·(D(x)∇u) + ρu(1−u). D(x) comes from DTI, so cells spread faster along nerve fibers. Factor r stretches the tensor (r = 1 native, r = 10 strong).
+
+**Results**
+
+| Test | Data | Result | Verdict |
+|---|---|---|---|
+| B1. VIG forecaster vs 8 comparators | CFB-GBM + Warsaw (181 patients, 295 pairs) | MAE 1.1508 vs persistence 1.1538 (diff −0.003, CI −0.051 to 0.034). Best: Gompertz 1.1190 | ❌ Fail |
+| Earlier LUMIERE test | 28 patients | Stopped: only 7 passed registration QC (need 25) | ⛔ Stopped |
+| DTI direction on real forecasts | 105 patients | Dice difference −0.0004 | No gain |
+| B2. PDE simulation (180 days) | 1 DTI tensor | Elongation 1.03–1.09 (isotropic) vs 3.13–3.79 (anisotropic); volume 5.8–6.4 mL in all | Shape changes, size does not |
+| Cohort simulation | 103 simulated patients | Elongation +0.178 (p = 4e-19) | Shape changes |
+| Inverse fits | 154 patients | D at a bound in 147; ρ at lower bound in 124 | D not identifiable |
+
+![Track B](figures/trackB.png)
+
+**Takeaway:** DTI may matter for *where* a tumor spreads, not *how big* it gets. Volume alone cannot pin down D.
+
+---
+
+## 5. Track C: treatment-schedule simulation
+
+**Question:** With sensitive and resistant cells and noisy scans, does an adaptive schedule delay progression vs fixed schedules?
+
+**Model**
+- dS/dt = rS(1−S−R) − kuS
+- dR/dt = r(1−c)R(1−S−R) − εkuR
+- 28-day cycles, 5-day courses, max 12 courses over 1,456 days
+- One noisy scan per cycle (noise sd 0.05 / 0.10 / 0.20)
+- Progression = burden reaches 1.2× baseline
+- Particle filter (500 particles) estimates burden and resistant fraction
+- **Kill and resistance rates are assumed, not measured**
+
+**Results** *(200 virtual patients × 2 noise replicates)*
+
+| Schedule | Median days | vs every cycle (95% CI) | Courses |
+|---|---|---|---|
+| Every cycle | 588 | — | 11.4 |
 | Every 4th cycle | 181 | −265 (−299 to −231) | — |
-| Raw-scan on/off (Zhang 2017 rule) | 555 | −59 (−78 to −40) | — |
-| **Filtered on/off (particle filter)** | **608** | **+3 (−3 to +9)** | **10.7** |
+| Raw-scan on/off (Zhang 2017) | 555 | −59 (−78 to −40) | — |
+| **Filtered on/off** | **608** | **+3 (−3 to +9)** | **10.7** |
 
-![Figure 4](figures/fig4_schedules.png)
+![Track C](figures/trackC.png)
 
-*Figure 4. The filtered rule is no different from treating every cycle (CI crosses 0), but uses about 6% fewer courses. Acting on raw noisy scans stops treatment too early and does worse.*
+**Takeaway:** the filtered rule is no different from treating every cycle, but uses about 6% fewer courses. Raw noisy scans make the rule stop too early.
 
-## 6. Methods (short)
+**Earlier run (61 patients):** max dose ended with more resistant cells in 54/61. Adaptive never did, but ended with larger tumors, and 10/61 progressed earlier.
 
-- **Every real-data test:** write the question, data, comparators and pass rule → lock it with a dated commit → check code on fake data → run once → report pass or fail. Used cohorts are never reused as tests.
-- **Track A (genes):** patient-matched core/edge samples; each score compared to 1,000 random gene sets; exact sign-flip test; whole donors held out.
-- **Track B (MRI):** tumor density follows a reaction-diffusion equation, du/dt = ∇·(D(x)∇u) + ρu(1−u). D(x) comes from diffusion MRI (DTI), so cells spread faster along nerve fibers.
-- **Track C (schedules):** drug-sensitive (S) and resistant (R) cells compete for space. 28-day cycles, 5-day courses, max 12 courses. One noisy scan per cycle. Progression = burden reaches 1.2× baseline. A particle filter (500 guesses, updated each scan) estimates the true burden. **Drug kill and resistance rates are assumed, not measured.**
-- **EARF:** the same worst-case controller, but the range of signal strengths it plans for comes from the measured real-data numbers above (135 candidate models), not from all possible values. 317 virtual worlds per group, sized by an outcome-blind pilot.
+---
+
+## 6. Integration: EARF
+
+**Step 1. Do MRI features carry real biology?** All four locked checks failed.
+
+| Check | Result | Verdict |
+|---|---|---|
+| TCGA (91 patients) | CV rho −0.07 to 0.07 | ❌ |
+| Hu 2023 matched biopsies (25) | No signal | ❌ |
+| CPTAC + Ivy GAP external (49) | rho 0.114, p = 0.229 (bar 0.25) | ❌ |
+| UPENN-GBM survival | HR 0.869, one-sided p = 0.996 | ❌ |
+
+Diagnosis: overfitting plus selection, not a code error.
+
+**Step 2. EARF method**
+- Same worst-case (minimax) controller.
+- Its trust range comes from measured evidence, not all possible values:
+  - gene → TMZ loading a ∈ {−0.279, −0.102, 0.081} (HGCC)
+  - MRI → biology loading b ∈ {−0.127, 0.114, 0.343} (external test)
+  - × 5 signal-quality levels = 135 models
+- Compared vs full-range controller and no-signal controller on the same virtual patients.
+- Pass rule: both lower CI bounds > 0, half-widths ≤ 14 days.
+- Size: 317 worlds per group (from outcome-blind pilot), ~9,500 core-hours.
+
+![Integration](figures/integration.png)
+
+**Status:** locked, **not run yet.**
+
+---
 
 ## 7. Limitations
 
-- Track C and EARF are **simulations with assumed rates**. They show what follows from the model, not patient benefit.
-- The tracks use **different patients**. No patient-level link exists between gene and MRI cohorts.
-- Real-data tests are **small** (Track A: 15 patients; Track B test had ~50% power). A fail means "not confirmed," not "disproved."
-- EARF is **partly circular**: the simulated worlds and the controller's trust settings use the same measured numbers. A fixed strong-signal run checks this.
-- In volume-only fits, D hit a bound in 147 of 154 patients, so **D is not identifiable from volume alone**.
-- Figure 4 is a demonstration run (seed 20261201), not the frozen evaluation.
-
-## 8. Questions for Dr. Rockne
-
-1. My volume-only fits could not identify D (at a bound in 147 of 154 patients). What imaging (e.g. T1-contrast plus T2/FLAIR at two time points, or a certain scan spacing) makes D and ρ identifiable enough to beat "no change" forecasts?
-2. My schedule simulations use assumed TMZ kill and resistance rates. What is a defensible way to anchor them for glioblastoma?
-3. Is there a small, well-defined question your group would find useful that I could test on shareable data, or a supervised program for a high school student?
-
-## 9. Next steps
-
-1. Run the frozen Track C and EARF test on the cluster; report against the locked rule.
-2. Track B: find a fresh cohort of ~365 patients (needed for 80% power).
-3. Track A: lock the protocol on the CARE recurrence cohort (42 of 59 patients eligible).
-4. Use mentor feedback to anchor treatment rates and imaging choices.
+- Track C and EARF are **simulations with assumed rates**. No claim of patient benefit.
+- Tracks use **different patients**. No patient-level gene-MRI link.
+- **Small real-data tests.** Track A: 15 patients. Track B: ~50% power, so fail = "not confirmed."
+- **EARF is partly circular** (same anchors build worlds and trust). A fixed strong-signal run checks this.
+- The DTI tensor in B2 has FA ~0.87 (higher than real brain); voxel size assumed 2 mm. Anisotropic runs lost 1.5–2.3% mass to the solver clamp.
+- Track C charts are a demo run (seed 20261201), not the frozen evaluation.
 
 ---
 
-## Appendix: extra detail
+## 8. Next steps
 
-**Anisotropic growth (Track B).** On one saved DTI tensor, 180 days of simulated growth: isotropic tumors grew round (elongation 1.03–1.09); anisotropic tumors grew along fibers (elongation 3.13–3.79). Visible volume stayed similar (5.8–6.4 mL). Earlier cohort simulation: anisotropy raised elongation by +0.178 (p = 4e-19, n = 103). Real data: DTI direction did not improve forecasts (Dice difference −0.0004, n = 105). So DTI may matter more for *where* a tumor spreads than *how big* it gets. *Caveat: that tensor has fractional anisotropy ~0.87 almost everywhere, higher than real brain; voxel size not recorded (2 mm assumed).*
+1. Run the frozen Track C + EARF test on the cluster.
+2. Track B: find a fresh cohort of ~365 patients (80% power).
+3. Track A: lock the protocol on CARE recurrence (42 of 59 eligible).
+4. Use mentor feedback to anchor drug rates and imaging.
 
-**Earlier adaptive-therapy run (61 patients).** Max-dose treatment ended with more resistant cells in 54 of 61; adaptive never did. But adaptive ended with larger tumors and 10 of 61 progressed earlier. This trade-off is why the rates need better anchoring.
+---
 
-**Lesson from Track A.** Splitting samples at random instead of by patient inflated a classifier's accuracy from 0.638 to 0.787. All later tests hold out whole donors.
+## 9. Questions for Dr. Rockne
 
-**Figure sources.** Figures 1 and 4 chart numbers copied from my locked-test records and the Dec 1, 2026 simulation run; nothing was recomputed. Script: `make_figures.py`.
+1. D hit a bound in 147 of 154 volume-only fits. What imaging (e.g. T1-contrast + T2/FLAIR at two time points, or a scan spacing) makes D and ρ identifiable enough to beat "no change"?
+2. What is a defensible way to anchor TMZ kill and resistance rates for glioblastoma?
+3. Is there a small question your group would find useful that I could test on shareable data, or a supervised program for a high school student?
+
+---
+
+*Charts: `make_figures.py` plots numbers copied from locked-test records and the Dec 1, 2026 runs. Nothing recomputed.*
