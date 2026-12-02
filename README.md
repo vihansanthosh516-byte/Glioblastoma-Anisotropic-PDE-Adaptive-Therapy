@@ -1,7 +1,7 @@
 # Computational Glioblastoma Research
 
 *Vihan Santhosh · independent researcher · Austin, Texas · December 2026*
-Repo file guide: [REPO_GUIDE.md](REPO_GUIDE.md) · Talk script: [TALK_SCRIPT.md](paper/professor_readme/TALK_SCRIPT.md)
+Repo file guide: [REPO_GUIDE.md](REPO_GUIDE.md)
 
 ## Contents
 1. [Overview](#1-overview)
