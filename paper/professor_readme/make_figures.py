@@ -23,7 +23,7 @@ x=["Isotropic a","Isotropic b","Aniso r=1","Aniso r=10"]
 ax[1].bar(x,[1.03,1.09,3.13,3.79],color=[G,G,B,B]); ax[1].set_ylabel("Elongation"); ax[1].set_title("B2. PDE simulation: shape (volume 5.8-6.4 mL in all)")
 save(fig, "trackB.png")
 
-# Track C
+# Track C (now uses Figure 4 from the Google Doc)
 fig, ax = plt.subplots(1, 2, figsize=(12, 4))
 names=["Every cycle","Every 4th","Raw-scan on/off","Filtered on/off"]
 ax[0].bar(names,[588,181,555,608],color=[G,R,O,B]); ax[0].set_ylabel("Median days to progression"); ax[0].set_title("C1. 200 virtual patients (simulation)")

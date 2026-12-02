@@ -35,6 +35,10 @@ A controller that trusts signals only as much as real-data evidence supports (**
 
 **Main finding so far:** the real-data signals are weak. So a controller should not lean on them. That is why EARF exists.
 
+![Figure 1](figures/fig1_locked_tests.png)
+
+*Figure 1. Locked real-data tests. A: core-vs-edge gene programs lose significance after adjustment (15 patients). B: my VIG forecaster vs 8 comparators (181 patients); it did not beat "no change." C: the MRI-to-biology link shrinks from training to the untouched test.*
+
 ---
 
 ## 2. How every test is run
@@ -89,6 +93,10 @@ A controller that trusts signals only as much as real-data evidence supports (**
 | Cohort simulation | 103 simulated patients | Elongation +0.178 (p = 4e-19) | Shape changes |
 | Inverse fits | 154 patients | D at a bound in 147; ρ at lower bound in 124 | D not identifiable |
 
+![Figure 2](figures/fig2_pde_growth.png)
+
+*Figure 2. Same seed, 180 days, one saved patient DTI tensor (D = 0.1 mm²/day, ρ = 0.03/day). Isotropic tumors grow round. Anisotropic tumors grow along the fibers. Visible volume stays about the same.*
+
 ![Track B](figures/trackB.png)
 
 **Takeaway:** DTI may matter for *where* a tumor spreads, not *how big* it gets. Volume alone cannot pin down D.
@@ -117,7 +125,13 @@ A controller that trusts signals only as much as real-data evidence supports (**
 | Raw-scan on/off (Zhang 2017) | 555 | −59 (−78 to −40) | — |
 | **Filtered on/off** | **608** | **+3 (−3 to +9)** | **10.7** |
 
-![Track C](figures/trackC.png)
+![Figure 3](figures/fig3_one_patient.png)
+
+*Figure 3. One typical virtual patient (noise 0.10). Gold bars = 5-day courses. Every cycle: progression day 359, resistant cells take over. Raw-scan rule: stops after 2 courses, progression day 127. Particle-filter rule: takes a ~2.5-month holiday, then resumes, progression day 379.*
+
+![Figure 4](figures/fig4_200_patients.png)
+
+*Figure 4. 200 virtual patients × 2 noise replicates. Left: fraction not yet progressed. Right: mean paired difference in days vs treating every cycle.*
 
 **Takeaway:** the filtered rule is no different from treating every cycle, but uses about 6% fewer courses. Raw noisy scans make the rule stop too early.
 
