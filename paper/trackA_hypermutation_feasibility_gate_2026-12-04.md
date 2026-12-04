@@ -22,4 +22,13 @@ Verdict: **borderline Go, not final.**
 - With the count rule: 11 hypermutant vs 86 not, which passes. But MUTATION_COUNT is a raw count, not mut/Mb. The 10 mut/Mb conversion needs the exome target size, which is unverified. The gap at 154 to 361 fits a hypermutator split, but this is not yet a check against the rule.
 - 11 events give low power. A 95% CI on AUROC will be wide.
 
-Next: confirm the mut/Mb unit (GLASS paper methods or the Synapse release), and check that the 9 flagged patients are inside the 11.
+## Unit check (2026-12-04)
+
+- GLASS definition: hypermutation = recurrent tumor with more than 10 mutations per Mb sequenced (Barthel et al. 2019, Nature, Methods "Mutational burden"; https://pmc.ncbi.nlm.nih.gov/articles/PMC6897368/). So the source flag already uses the gate's 10 mut/Mb rule.
+- Overlap (script `scripts/trackA/glass_overlap.py`): 8 of the 9 flagged patients are among the 11 high-count pairs. All 11 high-count pairs had TMZ recorded "Yes".
+- 3 high-count pairs have no flag (counts 2504, 2062, 853). Each is above the lowest flagged count (361), so each is very likely above 10 mut/Mb. Per-sample Mb sequenced is not in cBioPortal, so this stays an inference.
+- 1 conflict: GLSS-MD-0035 is flagged "Yes" at patient level but its recurrence sample here has count 52. The flag may come from a different recurrence sample. Treat it as ambiguous.
+
+Gate rule applied as written (flag first, count rule when no flag): 9 flagged + 3 unflagged high = **12 hypermutant, 85 not**. Excluding the ambiguous patient: 11 vs 85.
+
+**Final verdict: Go (narrow).** Every minimum is met under both readings. Weakest point: only 11-12 events, so any AUROC will have a wide interval, and the 3 unflagged labels rest on an inference about sequencing size.
