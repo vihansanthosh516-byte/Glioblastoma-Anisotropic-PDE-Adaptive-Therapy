@@ -9,4 +9,7 @@ Every model tried on GLASS is listed here, pass or fail. GLASS is development da
 | 3 | 2026-12-04 | Within MGMT-methylated: MMR-proficiency x MKI67 + cycles | Failed. Subgroup n=46, 10 events. Score+cycles 0.468 (0.246-0.712); cycles 0.512; score alone 0.357 (sign not flipped; post hoc). Subgroup rule chosen after seeing count tables. | output/trackA_hypermut_within_mgmt_2026-12-04/ |
 | - | 2026-12-04 | External cohort search (no modelling) | Best independent candidate CGGA paired subset (70 RNA pairs; WES 106 recurrent). MGMT/cycles unverified. CGGA team co-authored CELLO2, so CGGA likely in CELLO2 training. | scout report (not saved) |
 
+| 5 | 2026-12-04 | New endpoint: post-recurrence survival; recurrence proliferation (Hallmark G2M) + primary-to-recurrence delta vs clinical (age, MGMT, hypermutation) | Failed. n=59, 56 deaths. C-index C0 0.564, C1 0.553, NEW 0.568; NEW-C1 +0.012 (-0.028 to +0.065). All near chance. | output/trackA_prs_prolif_delta_2026-12-04/ |
+| - | 2026-12-04 | CGGA web check | No stated primary-recurrent pairing; download page HTTP 500; MGMT/TMZ cycles unverified; CGGA likely in CELLO2. Weak for hypermutation validation. | scout report |
+
 Round 2 verdict: no positive. The GLASS hypermutation angle has 12 events and 4 tries; further GLASS tries add false-positive risk.
