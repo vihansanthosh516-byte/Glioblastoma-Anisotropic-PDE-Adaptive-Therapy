@@ -100,3 +100,57 @@ def gill():
 if __name__ == "__main__":
     if "--freeze" in sys.argv: freeze()
     elif "--gill" in sys.argv: sys.exit(gill())
+
+
+def ivy():
+    out = ROOT / "output" / "trackA_purity_model" / "ivy_result.json"
+    if out.exists():
+        print("refusing to overwrite", out); return 1
+    import pandas as pd
+    import trackA_region_transfer as T
+    I = ROOT / "data" / "external" / "ivygap"
+    genes_df = pd.read_csv(I / "matrix" / "rows-genes.csv")
+    fpkm = pd.read_csv(I / "matrix" / "fpkm_table.csv", index_col=0)
+    fpkm.columns = fpkm.columns.astype(int)
+    det = pd.read_csv(I / "rna_seq_samples_details.csv")
+    det = det[det.structure_acronym.isin(["CT-reference-histology", "IT-reference-histology", "LE-reference-histology"])]
+    det = det[det.sample_id.isin(fpkm.columns)]
+    x = np.log2(fpkm[det.sample_id.tolist()] + 1)
+    x.index = genes_df.set_index("gene_id").loc[x.index, "gene_symbol"].values
+    x = x.groupby(level=0).mean()
+    genes = list(x.index); X = x.values
+    zone = det.structure_acronym.str[:2].values; donors = det.donor_id.values
+    pur, n_used = predict({g: X[i] for i, g in enumerate(genes)})
+    keep = (X > 1).mean(1) >= 0.2
+    Z = X[keep]; gk = [g for g, k in zip(genes, keep) if k]
+    Z = (Z - Z.mean(1, keepdims=True)) / np.where(Z.std(1, keepdims=True) == 0, 1, Z.std(1, keepdims=True))
+    gi = {g: i for i, g in enumerate(gk)}
+    proxy = json.loads((ROOT / "output" / "trackA_density_adjusted_edge" / "density_proxy_genes.json").read_text())["genes"]
+    hyp = Z[[gi[g] for g in proxy if g in gi]].mean(0)
+    def resid(s, c):
+        A = np.column_stack([np.ones(len(c)), c]); return s - A @ np.linalg.lstsq(A, s, rcond=None)[0]
+    def donor_perm_p(s, y, d, rng, n=10000):
+        obs = roc_auc_score(y, s); cnt = 0
+        grp = [np.where(d == k)[0] for k in np.unique(d)]
+        for _ in range(n):
+            yy = y.copy()
+            for g in grp: yy[g] = yy[rng.permutation(g)]
+            if len(set(yy)) == 2 and roc_auc_score(yy, s) >= obs - 1e-12: cnt += 1
+        return (1 + cnt) / (1 + n)
+    rng = np.random.Generator(np.random.PCG64DXSM(SEED))
+    res = {"model_genes_found": n_used, "n_donors": int(len(np.unique(donors)))}
+    for contrast in ("LE", "IT"):
+        m = (zone == "CT") | (zone == contrast)
+        y = (zone[m] == "CT").astype(int); d = donors[m]
+        adj = resid(hyp[m], pur[m])
+        res[f"CT_vs_{contrast}"] = {"n_ct": int(y.sum()), "n_other": int((1 - y).sum()), "n_donors": int(len(np.unique(d))),
+            "purity_auc": float(roc_auc_score(y, pur[m])), "hypoxia_auc": float(roc_auc_score(y, hyp[m])),
+            "hypoxia_adj_purity_auc": float(roc_auc_score(y, adj)), "hypoxia_adj_perm_p": donor_perm_p(adj, y, d, rng)}
+    b = res["CT_vs_LE"]
+    res["verdict"] = "REPLICATED" if (b["hypoxia_adj_purity_auc"] >= 0.70 and b["hypoxia_adj_perm_p"] < 0.05) else "NOT REPLICATED"
+    res["code_sha256"] = sha(__file__); res["model_sha256"] = sha(MODEL)
+    out.write_text(json.dumps(res, indent=2)); print(json.dumps(res, indent=2)); return 0
+
+
+if __name__ == "__main__" and "--ivy" in sys.argv:
+    sys.exit(ivy())
