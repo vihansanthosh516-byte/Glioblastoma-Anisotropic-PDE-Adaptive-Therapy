@@ -32,3 +32,7 @@ Prediction from GBM-Space development: SUPPORTED; Saadawy raw below 0.5.
 - Samples, not patients, are the unit; the GEO files give no patient crosswalk, so samples from one patient are not independent and the bootstrap CI is too narrow.
 - Enhancement on MRI is a proxy for core, not a pathologist label; non-enhancing regions mix infiltrated and reactive brain.
 - Tumor content B uses normal brain, so it partly measures "tumor vs brain", which overlaps with core vs edge by definition. Content A (frozen elsewhere) is the less circular check.
+
+## Deviation 1 (2026-12-06): loader fix, logic unchanged
+
+The first run stopped while reading the files, before any score was computed (no output written). One row's gene name contains a tab ("TRAV14<tab>DV4.1"), so its values did not parse. Fix: skip rows whose values do not parse (this one T-cell receptor row). Nothing else changed.

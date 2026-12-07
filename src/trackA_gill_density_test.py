@@ -36,8 +36,12 @@ def read(name):
         g, rows = [], []
         for line in fh:
             f = line.rstrip("\n").split("\t")
+            try:
+                vals = [float(x) if x not in ("", "NA") else np.nan for x in f[1:]]
+            except ValueError:
+                continue                     # malformed row (gene name containing a tab, e.g. TRAV14/DV4)
             g.append(f[0])
-            rows.append([float(x) if x not in ("", "NA") else np.nan for x in f[1:]])
+            rows.append(vals)
     return g, hdr, np.log2(np.array(rows) + 1)
 
 
