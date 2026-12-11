@@ -132,3 +132,4 @@ data/hgcc/
 # Recurrence reliability raw GEO downloads (local only)
 data/recurrence_reliability/raw/
 paper/professor_readme/TALK_SCRIPT.md
+output/trackA_microenv/cache.npz
