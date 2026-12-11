@@ -2,6 +2,8 @@
 
 **Status: prepared for an institutional collaborator. No request submitted.** First request counts from the Heidelberg/DKFZ trial MRI investigators and custodians of CENTRIC/CORE. In parallel, use Mount Sinai's recent 49-patient IDH-wildtype cohort as a possible smaller feasibility path. Reserve EORTC 26101 for a prespecified recurrent-disease evaluation with its own estimates.
 
+**Outreach status.** Two feasibility emails are drafted for review: one to Philipp Kickingereder at Heidelberg for CENTRIC/CORE referral and one to Isabelle Germano at Mount Sinai for the institutional cohort. Both request aggregate availability and contour provenance. [Heidelberg contact](https://promotionsboerse-medizin-hd.urz.uni-heidelberg.de/index.php?angid=dd5fecacb22d85b7d361b229ecfad726&p=website_angebot_detail&pageID=1) · [Mount Sinai corresponding author](https://academic.oup.com/noa/article/8/1/vdag045/8489052)
+
 | Route | What already exists | What a custodian must confirm |
 | --- | --- | --- |
 | CENTRIC and CORE, via the trial MRI investigators and sponsor/custodian | Published imaging study used 505 and 260 patients with four-sequence longitudinal MRI. The original studies differ in MGMT enrollment and treatment arms. [Trial MRI study](https://pubmed.ncbi.nlm.nih.gov/34688602/) · [CENTRIC record](https://www.eortc.org/research_field/clinical-detail/26071/) | Unique eligible patient counts, scan timing and routine surveillance, completed RT and actual protocol exposure, IDH test coverage, labels and linkage, permitted analysis, site overlap. Keep trial effects visible. |
