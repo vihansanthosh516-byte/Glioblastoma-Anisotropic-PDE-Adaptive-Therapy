@@ -25,7 +25,10 @@ and smallest where purity is measured well (Pai 1.00 -> 0.56; Hu DNA 0.69 -> 0.6
 | Sweden 5-ALA SL040/SL057 (fresh) | 2 | 0.89 | 0.005 (locations) | PASS | paper/trackA_sweden_5ala_result_2026-12-10.md |
 | GBmap Wu2020 + Yu2020 (fresh) | 5 | 0.60 | 0.19 (patients) | FAIL (4/5) | paper/trackA_gbmap_tumorcell_result_2026-12-10.md |
 
-Post hoc pooled: 12/13 eligible patients show core > edge inside tumor cells (sign test p 0.0017). Sizes 0.43-0.99.
+| Wu 2025 Dev Cell multiome GSE274986 (fresh; MRI-guided TC/TE/PT) | 4 | 0.82 | 0.31 (patients) | FAIL (4 < 5 eligible; 3/4) | paper/trackA_wu2025_tumorcell_result_2026-12-10.md |
+
+Post hoc pooled: 15/17 eligible patients show core > edge inside tumor cells (sign test p 0.0012). Sizes 0.43-0.99.
+Wu 2025 adds: the big step is enhancing tumor vs peritumoral (0.80-0.90); core vs rim inside the enhancing tumor is small (0.53-0.65).
 
 ## What Track A region can honestly claim
 1. Inside tumor cells, a hypoxia/MES program is higher in the tumor core than at the edge, in 12 of 13 patients across 5 datasets.
@@ -39,9 +42,7 @@ Post hoc pooled: 12/13 eligible patients show core > edge inside tumor cells (si
 - A new method that beats existing ones: NOT met (uniqueness rule). Bastola's edge signature performs about as well as the hypoxia program in most cohorts.
 
 ## Next steps (ranked)
-1. **Blocked on user (1 click):** Wu/Gaiti Dev Cell 2025 Table S1 (`mmc2.xlsx`) maps sample letters to peritumoral / edge / core for
-   11 patients (GSE274987 + GSE274986, snRNA). cell.com blocks automated download. With it, an 11-patient MRI-defined three-zone
-   tumor-cell test is possible (biggest fresh cohort found).
+1. DONE 2026-12-10: Wu 2025 Table S1 obtained by the user; multiome set tested (FAIL, 3/4). The Evercode set (GSE274987) is unused because its GEO sample letters do not match Table S1.
 2. Wang et al. 2024 Sci Adv (CNGB CNP0003766): 5 patients, tumor core + peritumoral snRNA; access terms unverified.
 3. For a NEW METHOD (uniqueness rule), the most defensible direction found: a two-axis biopsy model (purity axis + tumor-cell
    state axis) that outputs where a biopsy came from, benchmarked against Bastola, Saadawy, Ivy GAP and Neftel MES on fresh
