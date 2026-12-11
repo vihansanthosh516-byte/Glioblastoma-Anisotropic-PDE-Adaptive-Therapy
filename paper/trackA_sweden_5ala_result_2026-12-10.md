@@ -28,3 +28,10 @@ sampled location, not the cell.
    (few cells, 540; possible label or ambient-RNA effects). Not checked.
 3. Zones are 5-ALA fluorescence and distance, not MRI enhancement.
 4. Authors' tumor-cell calls were used as given.
+
+## Exploratory QC (added after the run, not pre-registered; `src/trackA_sweden_qc_explore.py`, `output/trackA_sweden_qc_explore/result.json`)
+Core tumor cells have more UMIs than periphery tumor cells (median SL040 23,490 vs 14,638; SL057 29,260 vs 13,606), and the
+hypoxia score correlates with UMIs (rho 0.41 / 0.31). Within UMI quintiles the core-vs-periphery AUROC stays high
+(SL040 0.66-0.97; SL057 0.95-0.99), so cell quality does not explain the result. Lowest-UMI quintile in SL040 is the weakest (0.66).
+Prior art: this gradient was already reported on this same cohort (Mossi Albiach et al., Med 2026); see
+`paper/trackA_prior_art_tumorcell_gradient_2026-12-10.md`. This result is confirmatory.
