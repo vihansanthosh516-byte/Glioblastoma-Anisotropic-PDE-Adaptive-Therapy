@@ -2,7 +2,7 @@
 
 **Status: feasibility outreach sent. Formal access requests pending.** First request counts from the Heidelberg/DKFZ trial MRI investigators and custodians of CENTRIC/CORE. In parallel, use Mount Sinai's recent 49-patient IDH-wildtype cohort as a possible smaller feasibility path. Reserve EORTC 26101 for a prespecified recurrent-disease evaluation with its own estimates.
 
-**Outreach status.** Two feasibility emails were sent on December 10, 2026: one to Philipp Kickingereder at Heidelberg for CENTRIC/CORE referral and one to Isabelle Germano at Mount Sinai for the institutional cohort. Both request aggregate availability and contour provenance. [Heidelberg contact](https://promotionsboerse-medizin-hd.urz.uni-heidelberg.de/index.php?angid=dd5fecacb22d85b7d361b229ecfad726&p=website_angebot_detail&pageID=1) · [Mount Sinai corresponding author](https://academic.oup.com/noa/article/8/1/vdag045/8489052)
+**Outreach status, December 11.** The December 10 email to Philipp Kickingereder bounced. A replacement request to Heidelberg Neuroradiology’s Imaging Core Lab is drafted for approval. The separate email to Isabelle Germano at Mount Sinai was sent December 10. Both requests concern aggregate availability and contour provenance. [Heidelberg Imaging Core Lab](https://www.klinikum.uni-heidelberg.de/neurologische-klinik/neuroradiologie/forschung/studienzentrale/) · [Mount Sinai corresponding author](https://academic.oup.com/noa/article/8/1/vdag045/8489052)
 
 | Route | What already exists | What a custodian must confirm |
 | --- | --- | --- |
