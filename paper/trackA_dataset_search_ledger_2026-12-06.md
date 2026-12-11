@@ -40,3 +40,12 @@ Caution: RNA-based purity tools (e.g. GBMPurity) are not independent of expressi
 2. TCGA-GBM: download RNA + ABSOLUTE/CPE; check the 50-gene density proxy against DNA purity.
 3. Check Hu 2023, Mathur 2024, Aubry 2015, Fazi 2015, Andrieux 2023 data availability.
 4. Second-pass search for names not yet reached (Kim 2015, Lee 2017, Petry, Pai, Mussa, Heidelberg 5-ALA cohorts).
+
+## 2026-12-10 search (claude) — fresh tumor-cell region data
+| Dataset | Design | Status |
+|---|---|---|
+| GSE273274 (Nanjing 2024) | 3 pts, core vs surround, 10x | USED 2026-12-10 (1/3 eligible) |
+| GSE275293 (Stanford 2024) | core vs margin | Only myeloid cells public -> unusable |
+| GSE116621 (Levitin 2019) | 1 pt, MRI CE core vs margin, grade III astrocytoma | Unused, 25 MB, not GBM |
+| Patel 2024 NOA (PMID 38616896) | 5-7 recurrent HGG, MRI CE vs NE, snRNA | No public accession found; ask authors |
+| eLife 92678 (center/periphery) | immune focus | No accession found |
