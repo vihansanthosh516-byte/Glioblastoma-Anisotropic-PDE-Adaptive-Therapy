@@ -8,6 +8,8 @@ LUMIERE forecast scoring ended in a final no-go on 2026-11-11 under the frozen p
 
 ## Primary records
 
+- December 10 development: [coverage stress](../../paper/trackB_transition_measurement_result_2026-12-10.md), [alignment stress](../../paper/trackB_alignment_envelope_result_2026-12-10.md), [Burdenko metadata crosswalk](../../paper/trackB_burdenko_census_2026-12-10.md), and [institutional validation packet](../../paper/trackB_external_validation_packet_2026-12-10.md). Synthetic diagnostics are verified. Patient validation is pending an eligible external cohort and independent measurement calibration.
+
 - [ACRIN 6677 area forecast result and sRCBV linkage no-go](../../paper/trackB_acrin6677_advanced_mri_linkage_result_2026-11-11.md): the area forecast failed its frozen rule; the sRCBV audit found 15 eligible patients against a minimum of 25 and stopped before measuring-value analysis.
 - [ACRIN sRCBV protocol](../../paper/trackB_acrin6677_advanced_mri_protocol_2026-11-11.md) and [aggregate audit output](../../output/track_b_acrin6677_advanced_mri_linkage_20261111/linkage.json).
 - [Duke readiness and source record](../../paper/track_b_duke_readiness_2026-11-03.md)

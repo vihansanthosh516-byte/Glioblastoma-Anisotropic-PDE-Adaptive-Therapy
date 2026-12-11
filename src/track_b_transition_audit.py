@@ -76,3 +76,29 @@ def transition_bounds(state, bands, target, target_coverage, *, min_voxels=10):
         hi += entry["weight"] * (new_hi - persistent_lo)
         result.append(entry)
     return {"bounds": [lo, hi], "bands": result}
+
+
+def alignment_envelope(results):
+    """Take the outer bounds over a predeclared family of alignments.
+
+    An alignment with no eligible matched band makes the result unresolved.
+    The envelope only describes the supplied family and has no confidence
+    level unless fit and validated in a separate measurement study.
+    """
+    results = list(results)
+    if not results:
+        raise ValueError("at least one alignment variant is required")
+    endpoints = []
+    for result in results:
+        if result is None:
+            continue
+        interval = np.asarray(result["bounds"], dtype=float)
+        if (interval.shape != (2,) or not np.isfinite(interval).all()
+                or interval[0] > interval[1] or (np.abs(interval) > 1 + 1e-12).any()):
+            raise ValueError("invalid alignment bounds")
+        endpoints.append(interval)
+    n_ineligible = len(results) - len(endpoints)
+    bounds = None
+    if not n_ineligible:
+        bounds = [float(min(pair[0] for pair in endpoints)), float(max(pair[1] for pair in endpoints))]
+    return {"bounds": bounds, "n_variants": len(results), "n_ineligible": n_ineligible}

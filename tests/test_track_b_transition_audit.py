@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 
 from src.track_b_coverage_scoring import coverage_from_geometry
-from src.track_b_transition_audit import history_on_coverage, transition_bounds
+from src.track_b_transition_audit import alignment_envelope, history_on_coverage, transition_bounds
 from src.track_b_transition_estimand import summarize_window
 
 
@@ -92,6 +92,18 @@ class TransitionAuditTest(unittest.TestCase):
             transition_bounds(state, state, state, self.coverage("previous"))
         with self.assertRaisesRegex(ValueError, "target label"):
             transition_bounds(state, state, state + 99, self.coverage("target"))
+
+    def test_alignment_envelope_has_outer_endpoints(self):
+        outcome = alignment_envelope([{"bounds": [0.05, 0.10]}, {"bounds": [-0.07, 0.08]}])
+        self.assertEqual(outcome, {"bounds": [-0.07, 0.10], "n_variants": 2, "n_ineligible": 0})
+
+    def test_ineligible_alignment_cannot_be_silently_dropped(self):
+        outcome = alignment_envelope([{"bounds": [0.10, 0.30]}, None])
+        self.assertEqual(outcome, {"bounds": None, "n_variants": 2, "n_ineligible": 1})
+        with self.assertRaisesRegex(ValueError, "at least one"):
+            alignment_envelope([])
+        with self.assertRaisesRegex(ValueError, "invalid"):
+            alignment_envelope([{"bounds": [0.4, 0.3]}])
 
 
 if __name__ == "__main__":
