@@ -54,3 +54,6 @@ Only C2 survives all kill checks. Scores (1-5): usefulness 3 (fills MGMT for RNA
 Next in line if C2 fails: C12 (needs data search), then C7 (needs continuous MGMT data; search TCGA 450K betas + OS).
 
 Blocker logged: TCGA MGMT labels (cBioPortal) not fetched; network call was refused in this session. Not needed for the C2 plan below.
+
+## Status 2026-12-11 (late)
+Dev run (`python src/trackC_mgmt_rna.py dev`) was stopped by Claude Code because the PC ran low on memory. No dev result exists yet. Not restarted: waits for the user. Likely slow part: B3 elastic-net (saga, 2000 genes, 50 folds).
