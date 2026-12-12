@@ -70,3 +70,6 @@ A14 ranked first among the candidates in the second screen. Usefulness is a cros
 | A22 | GBM spatial teams cannot establish a functional neuron-to-tumor synapse from transcript co-occurrence. Can tumor RNA predict a recorded glutamatergic current in the exact patched cell? [Public Lin et al. Patch-seq data](https://zenodo.org/records/17117252), [neural remodeling](https://pmc.ncbi.nlm.nih.gov/articles/PMC10191851/). | Drop in this pass. The archive makes a useful direct assay accessible, but no eligible patch-clamp patient count at the required scale was established. Atlas-wide patient counts do not apply to the electrophysiology subset. |
 
 A19 had independent patients under the metadata join but failed analytic coverage. The next pass returns to candidate discovery.
+## Current focus
+
+A23 asks whether bulk RNA can prioritize primary GBM specimens with an independent CDKN2A zero-copy DNA call. The molecular use, prior-art check, exact label, cohort match, power and practical pass criteria are in the [focus plan](trackA_cdkn2a_focus_plan_2026-12-11.md). It is proposed and no molecular outcomes for this question were opened. The earlier candidates remain closed.
