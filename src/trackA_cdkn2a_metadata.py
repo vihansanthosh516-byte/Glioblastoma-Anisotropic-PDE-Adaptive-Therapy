@@ -1,5 +1,6 @@
 """Outcome-blind inventory for the paired CPTAC CDKN2A assay question."""
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -83,6 +84,10 @@ def main():
                 "primary_gbm_case_metadata": total,
                 "ambiguous_file_pairs_excluded": ambiguous,
                 "nonoverlapping_paired_case_count": len(pairs.keys() - overlap),
+                "manifest_sha256": hashlib.sha256(json.dumps(
+                    [(case, *pairs[case]) for case in sorted(pairs.keys() - overlap)],
+                    separators=(",", ":"),
+                ).encode("utf-8")).hexdigest(),
             }
             for label, (pairs, total, ambiguous) in cohorts.items()
         },

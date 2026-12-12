@@ -6,7 +6,7 @@ from pathlib import Path
 from scipy.stats import beta, binom
 
 OUTPUT = Path(__file__).resolve().parents[1] / "output" / "trackA_cdkn2a_plan_design_2026-12-11.json"
-COMPARATORS = 7
+COMPARATORS = 9
 MARGIN = 0.02
 ALPHA = 0.05
 MIN_CLASS = 15

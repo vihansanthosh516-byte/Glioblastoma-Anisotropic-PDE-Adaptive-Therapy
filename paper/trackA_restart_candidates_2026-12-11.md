@@ -72,4 +72,4 @@ A14 ranked first among the candidates in the second screen. Usefulness is a cros
 A19 had independent patients under the metadata join but failed analytic coverage. The next pass returns to candidate discovery.
 ## Current focus
 
-A23 asks whether bulk RNA can prioritize primary GBM specimens with an independent CDKN2A zero-copy DNA call. The molecular use, prior-art check, exact label, cohort match, power and practical pass criteria are in the [focus plan](trackA_cdkn2a_focus_plan_2026-12-11.md). It is proposed and no molecular outcomes for this question were opened. The earlier candidates remain closed.
+A23 asks whether bulk RNA can prioritize primary GBM specimens with an independent CDKN2A zero-copy DNA call. The molecular use, prior-art check, exact label, cohort match, power and practical pass criteria are in the [focus plan](trackA_cdkn2a_focus_plan_2026-12-11.md). It is the sole active Track A priority. The [A23 preregistration](trackA_solve_gates_2026-12-11.md#a23--cdkn2a-zero-copy-rna-triage--locked-2026-12-11) fixes the decision rules. No molecular outcomes for this question were opened. The earlier candidates remain closed.

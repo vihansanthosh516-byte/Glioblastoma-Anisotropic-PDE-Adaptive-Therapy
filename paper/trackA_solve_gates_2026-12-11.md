@@ -113,3 +113,54 @@ The candidate uses the fixed RNA pathway modules for glutaminase production (GLS
 [Power calculations](../output/trackA_glutamate_power_2026-12-11.json) use an exact one-sided sign test at alpha 0.05 for paired patient wins exceeding 0.10 discovery SD in absolute error. A planning alternative with a +0.30 gain on each win and −0.05 on each non-win forces the mean improvement above 0.10 when the sign test passes in the planned sample range. Power assumes independent patients and the specified win rate, and is poor when individual gains are modest. The confirmatory test is one run after the final code and rule are pushed.
 
 Stop if the strongest development MAE is below 0.20 discovery SD. Otherwise require the candidate to improve mean development MAE by at least 0.10 discovery SD and win by more than 0.10 in a majority of patients against every comparator. If it clears, require held-out one-sided exact p ≤ 0.05 and mean improvement ≥ 0.10 discovery SD against each comparator. Intersection–union controls the all-comparator claim. Report assay availability, cross-cohort comparability, dispersion and all comparator scores. No outcome-guided retuning.
+
+# A23 | CDKN2A zero-copy RNA triage | locked 2026-12-11
+
+**Sole active Track A priority.** Test whether a local RNA expression contrast with tissue context improves detection of a whole-gene CDKN2A zero-copy DNA call in primary GBM and improves archive triage at a frozen threshold. The [focus plan](trackA_cdkn2a_focus_plan_2026-12-11.md) defines the use case and the separate Integration evidence requirement. This locks the scientific protocol. The implementation, fitted artifacts and one-shot entry point require a second pushed lock before confirmatory outcomes.
+
+## Prior art and exact claim
+
+[CNAPE](https://doi.org/10.1109/TCBB.2019.2944827), its [preprint](https://doi.org/10.1101/704486), and its [glioma example](https://github.com/WangLabHKUST/CNAPE/blob/a291ce1981edf79933e70e14b923b813295f6aba/example/Example_copy_number_alteration_in_glioma.md) already infer CDKN2A deep deletion from bulk TCGA glioma RNA and test neighboring and STRING-associated genes. The claim under test is improved detection of the exact whole-gene zero-copy assay call in an independent GBM cohort at a fixed triage rule, with a within-sample local contrast and tissue-context features tested directly against CNAPE and the other baselines. No priority claim for general RNA-based CDKN2A detection.
+
+[RCANE](https://pmc.ncbi.nlm.nih.gov/articles/PMC12460768/) predicts regional copy-number intensity from bulk RNA and benchmarks CNAPE, CNVkit and CopyKAT. Include all four as comparators. [CaSpER](https://doi.org/10.1038/s41467-019-13779-x), [RNAseqCNV](https://pmc.ncbi.nlm.nih.gov/articles/PMC9177690/) and SuperFreq require allele-fraction or aligned-read inputs absent from the open gene-expression files. The [spatial CNS diagnosis approach](https://doi.org/10.1038/s43018-024-00904-z) uses spatial or histology inputs. [MTAP/p16 IHC](https://pubmed.ncbi.nlm.nih.gov/37032198/) is an orthogonal comparison in the literature. [Deletion boundary evidence](https://pubmed.ncbi.nlm.nih.gov/41802222/) motivates reporting CDKN2A-zero/MTAP-retained cases.
+
+The search used CDKN2A deep deletion, homozygous loss, zero copy, bulk RNA, local expression and glioblastoma across PubMed/PMC, bioRxiv, arXiv and GitHub. Direct Google Scholar requests returned HTTP 403. An indexed fallback did not yield a usable Scholar search. The closest inspected methods above govern the novelty claim. A materially equivalent independent GBM benchmark discovered before fitting requires a documented novelty decision before proceeding.
+
+## Reference and data split
+
+The [generated metadata inventory](../output/trackA_cdkn2a_metadata_2026-12-11.json) pins the sorted case/RNA/DNA file tuple digests for PDC000204 discovery and PDC000446 confirmatory. It establishes upper bounds of 98 and 75 patients after specimen matching. Reproduce the digests, retain one matched primary specimen per patient, and log all exclusions. Use STAR Counts for RNA and the same GDC AscatNGS gene-level copy-number workflow for DNA. Both cohorts use the same workflow and form distinct groups of patients from one program.
+
+Truth is positive when the weighted copy_number, min_copy_number and max_copy_number for GRCh38 CDKN2A (stable Ensembl ENSG00000147889) all equal zero. Negative requires consistent integer values and minimum at least one. Exclude mixed zero/nonzero segments, contradictions, duplicate labels and no coverage. This is one operational DNA-derived tissue label. Predeclare single-copy negatives, independently annotated IDH-wildtype cases and CDKN2A-zero/MTAP-retained cases as descriptive subgroups. [GDC workflow and gene-level definitions](https://docs.gdc.cancer.gov/Data/Bioinformatics_Pipelines/CNV_Pipeline/), [CDKN2A gene ID](https://www.ncbi.nlm.nih.gov/gene/1029)
+
+Keep confirmatory RNA and DNA out of development jobs. Audit prior endpoint exposure before loading. Freeze file IDs, checksums, code, versions and fitted artifacts before the confirmatory run. The one-shot entry point checks the locked release and records its start before any confirmatory outcome decoding. Retry a fetch before decoding as needed. Log any failure after opening and preserve the exact code, thresholds and patients.
+
+## Development and fixed comparisons
+
+Use log2(1 + unstranded TPM) with unique stable gene IDs for common inputs. Keep raw-count inputs where published tools require them. Measured zero is valid. Missing core markers or unusable normalization mean exclusion. Use five shuffled stratified discovery folds, seed 20261211, with three stratified inner folds for fitting or calibration selection. Select by mean Brier; use the strongest shrinkage on ties. Ordinary logistic C grid is {0.01, 0.1, 1, 10}. Fit preprocessing, feature selection and calibration inside each applicable training fold.
+
+The candidate uses a fixed CDKN2A/CDKN2B/MTAP mean, a local deficit (flank summary minus the locus mean), and mean myeloid and neuronal features. Flanks are uniquely mapped protein-coding loci with midpoints 0.75–2 Mb on either side of the CDKN2A midpoint from pinned GRCh38 annotation. Retain genes detected in at least 80% of training tumors and require five observed retained flank genes per side. Use equal weight for left and right medians. Scale each gene by training median and IQR with SD then unit fallback. Use training medians for optional missing flank entries. Myeloid context uses PTPRC, AIF1, LST1. Neuronal context uses RBFOX3, SNAP25, SYT1. Include locus mean by each context interaction. Fit L2 logistic regression with an unpenalized intercept and a nonnegative deficit coefficient. The unrestricted model uses identical inputs. Keep DNA, MRI, site and clinical variables out of all RNA predictor inputs.
+
+Run the nine comparators before candidate fitting:
+
+1. Discovery prevalence with one added event and nonevent.
+2. CDKN2A-only logistic regression.
+3. CDKN2A/CDKN2B/MTAP logistic regression.
+4. CNVkit v0.9.13 RNA import and segmentation with a discovery-fold reference of consensus two-copy CDKN2A cases. Use the local segment value weighted by overlap.
+5. Unconstrained logistic regression with the candidate's exact inputs.
+6. Genome-wide elastic-net logistic regression with up to 500 complete training-only variance-ranked genes and mixing parameter 0.5.
+7. RCANE at fded6d391d31230a2bf0d974266a757db2347eca with the TCGA-trained 20241017 checkpoint from Zenodo record 17498269 and published graph and gene map. Use the CDKN2A-overlapping segment intensity.
+8. CNAPE at a291ce1981edf79933e70e14b923b813295f6aba. Refit its gene-level CDKN2A procedure to the frozen discovery endpoint with the published STRING inputs and mixing parameter 0.1. Select neighborhood and penalty within training folds.
+9. CopyKAT at 01924c0999bb660064da8d3e1561615ac6efb76f with hg38 annotations and the bulk adaptation described by RCANE. Use the CDKN2A-overlapping regional score with any reference selection fitted inside discovery.
+
+For each published continuous regional score, calibrate to the binary endpoint with training-only logistic calibration. Document runtime and confirm gene coverage for all published comparators on artificial or outcome-free fixtures. If a required comparator cannot produce a defensible score for the same cases, log the implementation blocker and pause the all-comparator result. Keep the comparator in the suite. Report locus-only and expression-matched nonlocal ablations as explanatory checks. Test the claimed benefit of context against the same-input unrestricted model.
+
+## Frozen pass rules
+
+The [power output](../output/trackA_cdkn2a_plan_design_2026-12-11.json) specifies the assumed alternative, nine-comparator intersection power bound and practical threshold. Its numerical assumptions describe design feasibility.
+
+- **Development eligibility and headroom.** Require at least 60 eligible discovery cases and at least 15 of each class. Stop if the best comparator reaches Brier 0.02 or lower. Candidate advancement requires mean out-of-fold Brier improvement of at least 0.02 and improvements strictly greater than 0.02 for the majority of patients against every comparator.
+- **Confirmatory improvement.** Require at least 50 cases, at least 15 per class and common paired predictions. Require mean Brier improvement of at least 0.02 and a one-sided exact paired sign p-value at most 0.05 against each comparator. Ties and gains at or below the margin are losses. The joint claim uses the intersection–union rule. Report Brier, paired gains and uncertainty, ROC-AUC, PR-AUC and calibration.
+- **Practical use.** For every method, use discovery out-of-fold scores to select the highest threshold that attains at least 90% recall. Freeze each threshold. Referrals include ties. Require candidate test recall at least 85%, one-sided 95% exact recall lower bound at least 70%, and referral fraction at most 80%. Report missed cases and tests avoided for every method under the common threshold-selection rule.
+- **Decision.** Keep every failure and weakest point. A scientific miss closes the tested model. Any further scientific branch requires a distinct justified question and fresh outcomes under the user's focus direction. A full pass earns a solved report and an aggregate assay performance handoff. Patient-level Integration claims require the separate matched evidence detailed in the focus plan.
+
+**Weakest point.** Both cohorts share CPTAC/GDC processing and use one operational DNA label. A successful result supports transfer between the study cohorts. Clinical use and archival FFPE transfer require independent evidence.

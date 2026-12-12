@@ -4,7 +4,7 @@
 
 **Use.** Prioritize archived RNA-only tumor samples for confirmatory DNA testing and reduce uncertainty when interpreting retrospective molecular studies. The output would be a specimen-level probability of this DNA call. Clinical decisions require a validated clinical assay.
 
-**Status.** Proposed. The [outcome-blind file check](../output/trackA_cdkn2a_metadata_2026-12-11.json) verified **98 discovery** and **75 confirmatory** patients with matched primary-specimen RNA and DNA files and no shared case ID. These are upper bounds before assay QC. Development and confirmatory molecular values for this question remain unopened. The existing [Track A candidate ledger](trackA_restart_candidates_2026-12-11.md) records why the earlier ideas closed.
+**Status.** Sole Track A priority. The [A23 preregistration](trackA_solve_gates_2026-12-11.md#a23--cdkn2a-zero-copy-rna-triage--locked-2026-12-11) governs execution. The [outcome-blind file check](../output/trackA_cdkn2a_metadata_2026-12-11.json) verified **98 discovery** and **75 confirmatory** patients with matched primary-specimen RNA and DNA files and no shared case ID. These are upper bounds before assay QC. Development and confirmatory molecular values for this question remain unopened. The existing [Track A candidate ledger](trackA_restart_candidates_2026-12-11.md) records why the earlier ideas closed.
 
 ## Define the label once
 
@@ -20,7 +20,7 @@ Before lock, finish the exact-endpoint novelty search across PubMed, bioRxiv, ar
 
 ### Comparator suite
 
-Run all eligible published methods and these seven proposed comparators before trying the candidate. If the inventory changes, update the comparator count and rerun power before opening outcomes.
+The preregistration incorporates CNAPE, CNVkit and CopyKAT in the final nine-comparator suite. The outline below records the original plan.
 
 - Class prevalence from training patients.
 - CDKN2A RNA only.
@@ -42,7 +42,7 @@ Check the proposed mechanism with the unconstrained same-input baseline, a locus
 
 Thresholds and design assumptions below are generated in the [planning output](../output/trackA_cdkn2a_plan_design_2026-12-11.json).
 
-| Gate | Proposed rule |
+| Gate | Rule |
 | --- | --- |
 | Data and headroom | Require at least **60** discovery and **50** confirmatory patients after QC, with at least **15** of each class in each set. Before touching the confirmatory outcomes, run patient-level out-of-fold development scores for all baselines. Stop if the best Brier score is at or below **0.02** or if the candidate fails to improve mean Brier by **0.02** against every baseline and to beat each baseline by more than that margin for a majority of development patients. |
 | Positive and distinct | In the single confirmatory run, require at least **0.02 lower mean Brier score** than every comparator and a one-sided exact paired sign-test p-value **≤0.05** against each. Count gains at or below the margin as losses. Use an intersection–union claim for beating all comparators. Report discrimination, calibration, case counts and uncertainty with the scores. |
@@ -53,7 +53,7 @@ The power checks use exact binomial tails for the sign test and enumerate binomi
 ## Execution order and lock
 
 1. **Metadata and dependencies.** Verify file-to-specimen matching, remaining available labels, matrix schema and the ability to execute every material comparator. Use a synthetic fixture or a development-case schema check without exposing outcomes before preregistration. Finish the novelty inventory.
-2. **First lock.** Write the frozen protocol in the Track A gates file and commit and push it before reading outcome values. The plan you are reading is proposed.
+2. **First lock.** Write the frozen protocol in the Track A gates file and commit and push it before reading outcome values. The A23 preregistration is the authoritative lock.
 3. **Development.** Use only the discovery cohort. Run strong baselines first. Use patient-level folds with site-aware diagnostics and calibration fitted inside training folds. Build the fixed candidate only when the baselines leave room.
 4. **Second lock.** Commit and push the code, fitted artifacts, frozen thresholds, baseline configuration, input manifests and execution command. Keep a single-use test entry point that checks the lock and records that the outcome was opened.
 5. **One confirmatory run.** Inspect eligibility and evaluate under the frozen rules. Treat site and molecular subgroups as diagnostics unless prespecified. Write the result with the weakest point beside each headline and generated outputs behind every number.
