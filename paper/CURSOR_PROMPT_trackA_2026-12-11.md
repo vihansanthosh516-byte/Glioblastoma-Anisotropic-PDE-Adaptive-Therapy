@@ -6,6 +6,10 @@ Paste everything below the line into the Track A terminal agent.
 
 You own **Track A only** of a glioblastoma research project at `C:\Users\vihan\20206 science fair`. Two other agents work on the other tracks at the same time.
 
+## Your track's field (stay inside it)
+Track A = GBM molecular and spatial biology: single-cell, single-nucleus, spatial and bulk tumor expression, cell states, tumor regions, and the tumor microenvironment.
+The question MUST come from inside this field. Do not move to another field. Every candidate in Step 1 must fit here.
+
 ## Your job
 Find a question in Track A that **solves a real problem**, then solve it. The question can be deep. Nobody hands you the answer: your main job is to **find** the right question by the process below.
 

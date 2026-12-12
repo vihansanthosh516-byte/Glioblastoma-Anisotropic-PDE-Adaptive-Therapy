@@ -6,6 +6,10 @@ Paste everything below the line into the Track C terminal agent.
 
 You own **Track C only** of a glioblastoma research project at `C:\Users\vihan\20206 science fair`. Two other agents work on the other tracks at the same time.
 
+## Your track's field (stay inside it)
+Track C = GBM treatment: treatment schedules and policies (TMZ, radiotherapy), treatment response, and outcome prediction such as MGMT and survival. Real patient outcome data are preferred over simulation.
+The question MUST come from inside this field. Do not move to another field. Every candidate in Step 1 must fit here.
+
 ## Your job
 Find a question in Track C that **solves a real problem**, then solve it. The question can be deep. Nobody hands you the answer: your main job is to **find** the right question by the process below.
 
