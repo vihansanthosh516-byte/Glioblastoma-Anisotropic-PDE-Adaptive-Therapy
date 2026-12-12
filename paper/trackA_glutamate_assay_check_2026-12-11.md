@@ -1,0 +1,5 @@
+# Track A A19 decision: glutamate/glutamine pair lacks discovery coverage
+
+The fixed assay check failed before fitting any comparator. The paired inventory contained 63 discovery specimens. Glutamate had 63 finite observations. Glutamine had 9. The intersection was 9, below the development minimum of 35. See the [generated eligibility result](../output/trackA_glutamate_dev_baselines_2026-12-11.json). Weakest point: this is a report about quantitative coverage in the processed archive. Missingness can come from detection limits or processing, and cannot establish low biological glutamine.
+
+Close the ratio question for these cohorts. Molecular feature IDs and specimen joins provided the upper bound, but did not establish that both assay values were present. No substitutions, imputation, alternate ratio or test outcomes were used. Future candidate screens should count complete required assay calls before fitting. Where the count depends on outcome missingness, it must follow the locked eligibility protocol.
