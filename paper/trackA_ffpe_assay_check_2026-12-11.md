@@ -1,0 +1,7 @@
+# Track A A14 development assay check
+
+The processed FFPE DNA table failed the locked crossNN probe-coverage requirement before labels or RNA classifiers were scored. The development median was 37.14%, and no development patient cleared the 65% minimum. See [generated check](../output/trackA_ffpe_dev_baselines_2026-12-11.json). Weakest point: this tests compatibility of the processed export with one reference model. It does not measure how many probes are usable in the deposited raw arrays.
+
+The metadata record identified a real format discrepancy. The processed DNA matrix uses Sentrix barcodes as column identifiers, while the paired workbook uses publisher sample IDs. The loader joins public GEO metadata to reconcile those keys. The processed file already uses legacy CpG IDs, so removing EPICv2 suffixes from this export would recover no probes.
+
+A technical recovery is available from the same assay. Download only the fixed development samples' public raw red and green IDAT files and apply crossNN's published minfi preprocessing locally. Map EPICv2 probe IDs to their shared CpG prefixes and mean-collapse replicates before matching the reference. Use a detection p-value at most 0.01 to count a raw locus as observed. Keep the same patients, independent DNA endpoint, probe-coverage floor, and pass rule. This recovery supplies measurements dropped by the public processed export. It is not a different biological method or a new endpoint.
