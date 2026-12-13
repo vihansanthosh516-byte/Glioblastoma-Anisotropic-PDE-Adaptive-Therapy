@@ -16,5 +16,5 @@ for (job in jobs) {
     pred <- predict(g,newx=x[-tr,,drop=FALSE],type="response")
     stopifnot(all(is.finite(pred)))
     writeBin(as.double(t(pred)),job$pred,size=8,endian="little")
-    if (!is.null(job$save)) saveRDS(g,job$save)
+    writeBin(as.double(as.matrix(coef(g))),paste0(job$pred,".coef"),size=8,endian="little")
 }
