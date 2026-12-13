@@ -35,3 +35,9 @@ The [American study audit](../output/trackA_scout_americas.md) and [BioStudies f
 The [public GLASS product](../output/trackA_scout_glass_reference.md) has relative ratios. RNA-derived purity would contaminate a DNA reference. The [East Asian audit](../output/trackA_scout_luna_asian_supplements.md) identifies a study using Sequenza with public code and controlled sequencing. [Clinical](../output/trackA_scout_luna_clinical.md), [multiregion](../output/trackA_scout_luna_multiregion.md) and [pan-cancer](../output/trackA_scout_luna_pancancer.md) searches have yet to establish a testable public pool. Missing public evidence does not mean the assays were never performed.
 
 **Current scope.** The student authorized direct inquiries to verified authors if the public search cannot produce a usable pool. This supersedes the earlier permission gap. Ask for a public release pointer or feasibility of independent, study-side scoring and aggregate reporting only. Do not solicit patient records, target frequencies or performance before lock. No credentials, applications, agreements or controlled data transfers.
+
+## 2026-12-13 · study-side contingency
+
+Additional [international projects](../output/trackA_scout_luna_absolute.md), [Hu spatial biopsies](../output/trackA_scout_luna_hu.md) and [GLASS integer-state recovery](../output/trackA_scout_luna_segment.md) remain unverified or restricted. Relative ratios alone cannot identify purity, ploidy and total copies. No new test opened.
+
+After the public searches failed to establish a viable pool, [four individual inquiries](../output/trackA_feasibility_inquiries.tsv) went to the GLASS, EAS-GBM, FAHZZU and GBMPurity investigators. Verification of sent mail establishes dispatch only. No delivery, agreement, data eligibility, usable sample size or promised participation follows from that. Continue open-release checks independently. Only anonymous aggregate planning information is needed at this stage.

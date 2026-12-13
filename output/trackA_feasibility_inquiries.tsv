@@ -1,0 +1,5 @@
+study	sent_utc	verified_in_sent_mail	question	published_source	initial_state
+GLASS	2026-12-13T22:34:48+00:00	yes	DNA-only absolute segments on non-TCGA initial resections	https://medicine.yale.edu/profile/roel-verhaak/	Public resource or study-side aggregate evaluation requested. Feasibility unknown.
+EAS-GBM	2026-12-13T22:34:49+00:00	yes	Sequenza segments linked to bulk RNA on initial resections	https://pmc.ncbi.nlm.nih.gov/articles/PMC12432365/	Public resource or study-side aggregate evaluation requested. Feasibility unknown.
+FAHZZU	2026-12-13T22:34:50+00:00	yes	Whether bulk RNA and absolute exome states overlap on initial resections	https://pmc.ncbi.nlm.nih.gov/articles/PMC13081562/	Public resource or study-side aggregate evaluation requested. Feasibility unknown.
+GBMPurity	2026-12-13T22:34:51+00:00	yes	Whether DNA assay resolves whole-gene and partial loss	https://pmc.ncbi.nlm.nih.gov/articles/PMC12309721/	Public resource or study-side aggregate evaluation requested. Feasibility unknown.
