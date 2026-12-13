@@ -15,3 +15,15 @@ The question is whether bulk RNA can prioritize primary GBM specimens for DNA co
 **Action.** Leave HCMI unopened. Continue metadata checks, formal power calculations, comparator and prior-art work. Institutional access would require a separate user decision before outreach. The [HCMI source](https://gdc.cancer.gov/about-data/publications/HCMI-CMDC-2026) describes the tumor/model distinction. The [GDC assay documentation](https://docs.gdc.cancer.gov/Data/Bioinformatics_Pipelines/CNV_Pipeline/) describes integer ASCAT copy states.
 
 Reproduce from the checkout with the project Python environment using `-W ignore src/trackA_finish_inventory.py`, then `-W ignore src/trackA_finish_hcmi.py`. These retrieve public metadata only. The saved GDC release and checksums identify the snapshot. Live inventories can drift.
+
+## 2026-12-13 · molecular assay overlap narrowed
+
+**GLASS.** The [public metadata join](../output/trackA_finish_glass.json) restricts the assay indexes to GLSS-prefixed IDs before clinical lookup. Of 110 shared primary IDs, 95 have grade IV glioblastoma and 84 also have adult age, IDH-wildtype status and agreeing aliquot sample prefixes. The 68 exomes and 16 genomes have different genomic coverage. Ten cases have a NOS classification alongside an IDHwt field. Specimen provenance and treatment timing remain to be verified. A longitudinal cohort selects for repeat surgery.
+
+The [TITAN inventory](../output/trackA_scout_titan.md) finds a schema with integer segments, but anonymous download is unavailable. [Synapse account eligibility](https://docs.synapse.org/synapse-docs/managing-your-account) excludes the student. No access request or agreement. Only independently open evidence is in scope. The [trial audit](../output/trackA_scout_trials.md) found plotted purity fits in the G-SAM release. Plots cannot supply the necessary numerical gene boundaries and CN states.
+
+**CGGA.** The [clinical-table join](../output/trackA_finish_cgga.json) confirms 231 shared WES/RNA identifiers. Of 43 shared primary GBMs, 33 match adult and IDH-wildtype criteria in both records. Only two also have both treatment flags zero. These fields lack treatment dates relative to sampling, so that subset does not define the pretreatment cohort. A shared identifier does not prove same-tissue linkage or availability of absolute copy states. Credit the [CGGA resource](https://doi.org/10.1016/j.gpb.2020.10.005).
+
+**Decision setting.** The [archive evidence](../output/trackA_scout_archive.md) documents actual glioma retesting, limits on tissue release and material attrition. No partner has enacted this triage rule or confirmed a DNA allocation budget. Distinguish a retrospective decision replay from real adoption.
+
+Run `src/trackA_finish_cgga.py` and `src/trackA_finish_glass.py` with the same interpreter for aggregate metadata only. The latter uses public GLASS Consortium identifiers from cBioPortal Datahub, attributed to Varn et al. and Malta et al. under [ODbL](https://github.com/cBioPortal/datahub/blob/master/public/difg_glass/LICENSE).
