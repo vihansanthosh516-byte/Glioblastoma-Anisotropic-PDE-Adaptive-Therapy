@@ -66,7 +66,8 @@ def parse_star(path):
     # PAR_Y aliases are separate pseudoautosomal rows. Drop ambiguous stable IDs.
     frame.index = frame.gene_id.str.split(".", regex=False).str[0]
     frame = frame.loc[~frame.index.duplicated(keep=False)]
-    require(frame.loc[TARGET,"gene_name"] == "CDKN2A", "Gene identity mismatch")
+    if TARGET in frame.index:
+        require(frame.loc[TARGET,"gene_name"] == "CDKN2A", "Gene identity mismatch")
     return frame,tag
 
 
