@@ -1,0 +1,11 @@
+# A real gap in historical glioblastoma cohorts
+
+**A primary GBM study used tumor RNA to supply missing copy-number information.** This supports a research use case. The study did not evaluate an RNA-first hospital workflow.
+
+In [Pharmacogenomic profiling reveals molecular features of chemotherapy resistance in IDH wild-type primary glioblastoma](https://doi.org/10.1186/s13073-023-01165-8), investigators used a modified CNAPE approach when exome data were missing. They examined concurrent alterations in PTEN, EGFR and CDKN2A/B in relation to temozolomide sensitivity. An archive analyst deciding which samples have molecular evidence for a subgroup must distinguish measured from inferred calls.
+
+The [assay availability audit](../output/trackA_clinical_hook_2026-12-13.json) joined the [published supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC10010007.1/13073_2023_1165_MOESM1_ESM.xlsx) by specimen ID. Every copy-number row in Table S3 matched a unique Table S1 record. Of **81** specimens, **39** used whole-exome sequencing, **33** GliomaSCAN and **9** RNA sequencing. All **9** RNA-based entries had tissue RNA recorded, with tissue exome, tissue GliomaSCAN and DNA sequencing availability fields blank. All were initial, nonsecondary GBM specimens. **6** were marked as main-cohort specimens. These are specimen counts. The blanks establish a gap in documented sequencing. Physical DNA availability remains unknown.
+
+**Decision for the user.** If residual material and a limited testing budget exist, researchers could prioritize which unconfirmed specimens receive DNA testing first. If no material remains, RNA cannot provide DNA confirmation. That situation calls for explicit uncertainty about inferred status. The study does not document residual material, a testing budget, an external-control decision or validation of the [frozen A23-R endpoint](../output/trackA_handoff_2026-12-13.json). Its broader CDKN2A/B alteration measure differs from whole-gene CDKN2A zero copies. The fixed Track A question remains unchanged.
+
+[Reproduce the inventory](../src/trackA_cdkn2a_hook.py) from the public workbook. It reads only source labels from the alteration table, without scoring any specimen.
