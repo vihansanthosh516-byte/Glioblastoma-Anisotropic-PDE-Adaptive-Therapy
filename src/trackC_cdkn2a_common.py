@@ -312,10 +312,12 @@ def clean_for_json(obj):
     return obj
 
 
-REQUIRED_LOCK_FIELDS = ("REGISTRATION_URL", "REGISTRATION_TIMESTAMP", "ANALYSIS_CODE_SHA256",
+REQUIRED_LOCK_FIELDS = ("REGISTRATION_URL", "REGISTRATION_TIMESTAMP", "PREREG_TYPE", "ANALYSIS_CODE_SHA256",
                         "PRELOCK_COUNTS_JSON", "PRELOCK_COUNTS_SHA256", "PRECISION_GATE_JSON",
-                        "PRECISION_GATE_SHA256", "EXPOSURE_CHECK", "GIT_TAG")
+                        "PRECISION_GATE_SHA256", "GATE_MODE", "EXPOSURE_CHECK", "GIT_TAG")
+# External registry, or (light pre-registration, user decision 2026-12-15) a public GitHub release tag.
 REGISTRY_URL = re.compile(r"^https://(www\.)?(osf\.io|aspredicted\.org|clinicaltrials\.gov)/\S+$")
+GITHUB_TAG_URL = re.compile(r"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases/tag/([A-Za-z0-9_.-]+)$")
 PLACEHOLDER = re.compile(r"(TBD|TODO|PENDING|<|>|\?\?|XXX)", re.IGNORECASE)
 
 
@@ -349,8 +351,12 @@ def check_lock(lock_path: Path = LOCK_FILE, src: Path = SRC, root: Path = ROOT,
     for k in REQUIRED_LOCK_FIELDS:
         if PLACEHOLDER.search(f[k]):
             raise SealedOutcomeError(f"lock field {k} still a placeholder: {f[k]!r}")
-    if not REGISTRY_URL.match(f["REGISTRATION_URL"]):
-        raise SealedOutcomeError(f"REGISTRATION_URL is not an OSF/AsPredicted URL: {f['REGISTRATION_URL']!r}")
+    gh = GITHUB_TAG_URL.match(f["REGISTRATION_URL"])
+    if not (REGISTRY_URL.match(f["REGISTRATION_URL"]) or gh):
+        raise SealedOutcomeError(f"REGISTRATION_URL is not an OSF/AsPredicted URL or a GitHub release-tag URL: "
+                                 f"{f['REGISTRATION_URL']!r}")
+    if f["GATE_MODE"] not in ("gate", "planning"):
+        raise SealedOutcomeError("GATE_MODE must be 'gate' or 'planning'")
     try:
         datetime.fromisoformat(f["REGISTRATION_TIMESTAMP"].replace("Z", "+00:00"))
     except ValueError as e:
@@ -366,8 +372,16 @@ def check_lock(lock_path: Path = LOCK_FILE, src: Path = SRC, root: Path = ROOT,
             raise SealedOutcomeError(f"{jk} not found: {p}")
         if sha256_file(p) != f[hk].lower():
             raise SealedOutcomeError(f"{jk} hash mismatch for {p}")
+    gp = (root / f["PRECISION_GATE_JSON"]) if not Path(f["PRECISION_GATE_JSON"]).is_absolute() else Path(f["PRECISION_GATE_JSON"])
+    gate_mode = json.loads(gp.read_text(encoding="utf-8")).get("mode")
+    if gate_mode != f["GATE_MODE"]:
+        raise SealedOutcomeError(f"GATE_MODE {f['GATE_MODE']!r} does not match the gate JSON mode {gate_mode!r}")
     if f["GIT_TAG"] != LOCK_TAG:
         raise SealedOutcomeError(f"GIT_TAG must be {LOCK_TAG}")
-    if check_tag and not git_tag_exists(LOCK_TAG, root):
-        raise SealedOutcomeError(f"git tag {LOCK_TAG} not found; freeze step 5 incomplete")
+    tags = [LOCK_TAG] + ([gh.group(1)] if gh else [])
+    if check_tag:
+        for tag in tags:
+            if not git_tag_exists(tag, root):
+                raise SealedOutcomeError(f"git tag {tag} not found; freeze step incomplete")
+    f["_tags_required"] = tags
     return f

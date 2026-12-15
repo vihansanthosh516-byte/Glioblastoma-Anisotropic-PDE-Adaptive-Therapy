@@ -548,12 +548,13 @@ def main(argv=None):
             raise C.OverwriteRefusedError(f"refusing: {outdir} exists (the analysis runs once)")
         lock = C.check_lock()                         # raises SealedOutcomeError; outcomes untouched so far
         gate_json = json.loads((C.ROOT / lock["PRECISION_GATE_JSON"]).read_text())
-        if gate_json.get("mode") != "gate":
-            raise C.SealedOutcomeError("lock points at a planning-mode gate JSON; the real gate is required")
+        # check_lock already verified gate_json["mode"] == lock GATE_MODE; a planning-mode gate is allowed only
+        # when the lock declares it (deviation: item 5 skipped by the user).
         gate = gate_json["labels"]
         df = load_real_frame(lock)
         res = analyse(df, cfg, gate, "real")
-        res["lock"] = {k: lock[k] for k in ("REGISTRATION_URL", "REGISTRATION_TIMESTAMP", "ANALYSIS_CODE_SHA256")}
+        res["lock"] = {k: lock[k] for k in ("REGISTRATION_URL", "REGISTRATION_TIMESTAMP", "PREREG_TYPE",
+                                            "GATE_MODE", "ANALYSIS_CODE_SHA256", "EXPOSURE_CHECK")}
     else:
         if a.B is not None:
             cfg.B = a.B

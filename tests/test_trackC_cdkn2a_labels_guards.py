@@ -145,7 +145,11 @@ def test_write_json_new_refuses_overwrite(tmp_path):
     assert json.loads(p.read_text()) == {"a": 1}
 
 
-def _make_lock(tmp_path, url="https://osf.io/abcde", code=None, ts="2026-12-20T10:00:00Z"):
+GH_URL = "https://github.com/user1/Repo-Name/releases/tag/prereg-light-2026-12-15"
+
+
+def _make_lock(tmp_path, url="https://osf.io/abcde", code=None, ts="2026-12-20T10:00:00Z", gate_mode="gate",
+               lock_gate_mode=None):
     src = tmp_path / "src"
     src.mkdir()
     for n in C.FROZEN_CODE_FILES:
@@ -153,15 +157,34 @@ def _make_lock(tmp_path, url="https://osf.io/abcde", code=None, ts="2026-12-20T1
     jc = tmp_path / "counts.json"
     jg = tmp_path / "gate.json"
     jc.write_text("{}")
-    jg.write_text('{"mode": "gate"}')
+    jg.write_text(json.dumps({"mode": gate_mode}))
     lock = tmp_path / "lock.md"
     lock.write_text("\n".join([
-        f"REGISTRATION_URL: {url}", f"REGISTRATION_TIMESTAMP: {ts}",
+        f"REGISTRATION_URL: {url}", f"REGISTRATION_TIMESTAMP: {ts}", "PREREG_TYPE: light",
         f"ANALYSIS_CODE_SHA256: {code or C.frozen_code_hash(src)}",
         f"PRELOCK_COUNTS_JSON: {jc}", f"PRELOCK_COUNTS_SHA256: {C.sha256_file(jc)}",
         f"PRECISION_GATE_JSON: {jg}", f"PRECISION_GATE_SHA256: {C.sha256_file(jg)}",
+        f"GATE_MODE: {lock_gate_mode or gate_mode}",
         "EXPOSURE_CHECK: unexposed", f"GIT_TAG: {C.LOCK_TAG}"]))
     return lock, src
+
+
+def test_lock_gate_accepts_github_tag_url_and_planning_gate(tmp_path):
+    lock, src = _make_lock(tmp_path, url=GH_URL, gate_mode="planning")
+    f = C.check_lock(lock, src, tmp_path, check_tag=False)
+    assert f["_tags_required"] == [C.LOCK_TAG, "prereg-light-2026-12-15"]
+
+
+def test_lock_gate_refuses_gate_mode_mismatch(tmp_path):
+    lock, src = _make_lock(tmp_path, gate_mode="planning", lock_gate_mode="gate")
+    with pytest.raises(C.SealedOutcomeError, match="GATE_MODE"):
+        C.check_lock(lock, src, tmp_path, check_tag=False)
+
+
+def test_lock_gate_refuses_non_release_github_url(tmp_path):
+    lock, src = _make_lock(tmp_path, url="https://github.com/user1/Repo/blob/main/x.md")
+    with pytest.raises(C.SealedOutcomeError, match="GitHub"):
+        C.check_lock(lock, src, tmp_path, check_tag=False)
 
 
 def test_lock_gate_passes_only_when_complete(tmp_path):

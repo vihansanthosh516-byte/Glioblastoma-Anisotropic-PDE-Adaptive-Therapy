@@ -127,7 +127,8 @@ def main(argv=None):
     date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     out = a.out or C.OUTPUT / f"trackC_prelock_precision_gate_{mode}_{date}.json"
     res = {"plan": str(C.PLAN.relative_to(C.ROOT)), "mode": mode,
-           "status": ("PLANNING ONLY - uses F2 planning events, not observed counts; NOT the lock gate"
+           "status": ("PLANNING events (F2 assumptions, not observed counts); valid as the lock gate only when the "
+                      "lock file declares GATE_MODE: planning as a deviation"
                       if mode == "planning" else "precision gate on observed total events (no exposure split)"),
            "created_utc": datetime.now(timezone.utc).isoformat(), "counts_json": str(a.counts),
            "counts_sha256": C.sha256_file(a.counts), "events_input": events,

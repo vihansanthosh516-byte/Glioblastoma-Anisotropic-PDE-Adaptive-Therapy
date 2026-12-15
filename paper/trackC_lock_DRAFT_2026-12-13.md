@@ -1,6 +1,12 @@
 # Track C loop 4 — lock DRAFT (written 2026-12-14/15 UTC by the build agent)
 
-**This is not the lock file.** The analysis gate reads only `paper/trackC_lock_2026-12-13.md`, which does not exist. No TCGA outcome column (OS, PFI, their times, vital status, follow-up fields) has been read by any code in this build. CPTAC PDC000446 was not touched.
+**This is not the lock file.** The gate reads only `paper/trackC_lock_2026-12-13.md`, which was written on 2026-12-15 from this draft. That lock file supersedes sections 1-2 and 4 here for status, hashes and deviations. No TCGA outcome column (OS, PFI, their times, vital status, follow-up fields) has been read by any code in this build. CPTAC PDC000446 was not touched.
+
+**Update 2026-12-15.** The user ran the downloads, pre-lock items 1-4 and the D9 export. Section 2 below is the state before that; current counts are in the lock file. Two changes since then:
+- the lock gate also accepts a GitHub release-tag URL, and requires `PREREG_TYPE` and `GATE_MODE`;
+- a planning-mode gate is allowed when the lock declares it.
+
+New frozen code hash: `b9115ae3d1a12dcb97e43b98200e97482176545cf7225ac6bd5a2fc3a0478ae9`. The per-file SHA-256 values in section 1 are raw build-time bytes and differ after git line-ending conversion. The LF-normalised frozen hash is the one the gate checks.
 
 Plan: `paper/trackC_plan_loop4_2026-12-13.md` (SHA-256 `3015f7b1b713dcb90362db1cd840f3f367a1b68b697e422ce9c8895f1302ecc4`).
 F2: `output/integration_feasibility_v2_2026-12-12.json` (SHA-256 `146557a5b09467a63d828810e078b405e55000fc9e5542048701adb8d2408690`, matches the plan's `146557a5…8690`).
