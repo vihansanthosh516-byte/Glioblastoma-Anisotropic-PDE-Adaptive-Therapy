@@ -320,17 +320,49 @@ def test_use_threshold_rare_branch_needs_zero_events_and_n_at_least_72():
 
 
 def test_b2_comparison_cases():
-    assert A.b2_comparison(_p(1, 60))["case"] == "excludes_both_below"
-    assert A.b2_comparison(_p(7, 60))["case"] == "contains_0.114_excludes_0.30"
-    assert A.b2_comparison(_p(20, 60))["case"] == "contains_0.30_excludes_0.114"
-    assert A.b2_comparison(_p(3, 15))["case"] == "contains_both"
-    assert A.b2_comparison(_p(40, 60))["case"] == "excludes_both_above_0.40"
+    assert A.b2_comparison(_p(40, 60))["case"] == "a_above_0.40"
+    assert A.b2_comparison(_p(1, 60))["case"] == "b_below_0.114"
+    assert A.b2_comparison(_p(7, 60))["case"] == "c_contains_0.114_below_0.30"
+    assert A.b2_comparison(_p(3, 15))["case"] == "d_contains_0.114_reaches_0.30"
+    assert A.b2_comparison(_p(400, 2000))["case"] == "e_between_0.114_and_0.30"
+    assert A.b2_comparison(_p(20, 60))["case"] == "f_above_0.114_reaches_0.30"
+    assert A.b2_comparison(_p(400, 2000))["sentence"] == "Above Radbruch 2015 but below RANO 2.0's upper range."
 
 
-def test_b2_comparison_reports_plan_gap_rather_than_guessing():
-    # CI strictly between 0.114 and 0.30 (n large) has no row in plan section 9.
-    r = A.b2_comparison(_p(400, 2000))
-    assert r["case"] == "NOT_COVERED_BY_PLAN_TABLE" and r["sentence"] is None
+def _rows_matching(lo, hi):
+    """Plan loop 5 section 9 rows written as independent predicates (no ordering)."""
+    rows = {
+        "a_above_0.40": lo > 0.40,
+        "b_below_0.114": hi < 0.114,
+        "c_contains_0.114_below_0.30": lo <= 0.114 <= hi and hi < 0.30,
+        "d_contains_0.114_reaches_0.30": lo <= 0.114 and hi >= 0.30,
+        "e_between_0.114_and_0.30": lo > 0.114 and hi < 0.30,
+        "f_above_0.114_reaches_0.30": lo > 0.114 and hi >= 0.30 and lo <= 0.40,
+    }
+    return [k for k, v in rows.items() if v]
+
+
+def test_b2_rows_are_exhaustive_and_exclusive_on_random_cis():
+    rng = np.random.default_rng(20261214)
+    edges = [0.0, 0.114, 0.30, 0.40, 1.0]
+    pairs = [tuple(sorted(rng.uniform(0, 1, 2))) for _ in range(20000)]
+    pairs += [(a, b) for a in edges for b in edges if a <= b]  # boundary values
+    for lo, hi in pairs:
+        hit = _rows_matching(lo, hi)
+        assert len(hit) == 1, (lo, hi, hit)
+        assert A.b2_comparison_row(lo, hi)[0] == hit[0]
+
+
+def test_b2_rows_on_real_clopper_pearson_intervals():
+    for n in range(1, 120):
+        for x in range(n + 1):
+            lo, hi = A.clopper_pearson(x, n)
+            assert A.b2_comparison_row(lo, hi)[0] == _rows_matching(lo, hi)[0]
+
+
+def test_b2_row_rejects_invalid_ci():
+    with pytest.raises(ValueError):
+        A.b2_comparison_row(0.5, 0.2)
 
 
 def test_b2_below_minimum_is_counts_only():
@@ -377,6 +409,20 @@ def test_parse_drops_pre_RT_and_undated_visits_and_sorts():
     assert dq["patients_visit_columns_out_of_date_order"] == 1
 
 
+def test_parse_death_date_format_and_unparseable_count():
+    patients, dq = A.parse_frame(_frame([[("progression", 20)]], death="03/01/16"))
+    assert patients[0].death_day == 60 and dq["death_value_unparseable"] == 0
+    patients, dq = A.parse_frame(_frame([[("progression", 20)]], death="2016-03-01"))
+    assert patients[0].death_day is None and dq["death_value_unparseable"] == 1
+
+
+def test_primary_composite_has_six_shares():
+    df = A.generate_synthetic_frame(60, 5)
+    patients, _ = A.parse_frame(df)
+    comp = A.analyse_rule(patients, LOOKUP, A.PRIMARY_RULE)["composite_of_first_P_calls"]
+    assert list(comp) == ["X", "P", "Ps", "D", "no_later_visit", "death_before_later_visit"]
+
+
 def test_parse_counts_unknown_labels():
     _, dq = A.parse_frame(_frame([[("progressive", 20), ("stable", 60)]]))
     assert dq["post_RT_unknown_label_visits"] == 1 and dq["unknown_label_values"] == {"progressive": 1}
@@ -395,15 +441,29 @@ def test_run_audit_on_synthetic_frame_has_every_estimand():
     assert r["B1"]["n"] + r["B1"]["n_first_p_without_later_visit_in_rule_excluded"] == r["B1"]["n_first_p_calls"]
     hr = r["headline_range"]["B1"]
     assert hr["min"] <= r["B1"]["estimate"] <= hr["max"]
+    full = r["secondary_range_full_factorial"]["B1"]
+    assert hr["n_rules"] == 4 and full["n_rules"] == 8
+    assert full["min"] <= hr["min"] and hr["max"] <= full["max"]
+    assert sum(row["in_headline_range"] for row in r["sensitivity_table"]) == 4
+
+
+def test_one_switch_rules_differ_from_primary_in_exactly_one_switch():
+    p = A.PRIMARY_RULE
+    assert A.ONE_SWITCH_RULES[0] == p and len(set(A.ONE_SWITCH_RULES)) == 4
+    for r in A.ONE_SWITCH_RULES[1:]:
+        assert (r.naming != p.naming) + (r.d_as_p != p.d_as_p) + (r.u_mode != p.u_mode) == 1
+    assert A.PRIMARY_RULE.naming == "first_named"
 
 
 # ---------------------------------------------------------------- refusal guards
-def _lock(path, url="https://osf.io/abcd1/", lookup_hash=None, script_hash=None):
+def _lock(path, url="https://osf.io/abcd1/", lookup_hash=None, script_hash=None, plan_hash=None):
     lines = ["# lock"]
     if url is not None:
         lines.append(f"REGISTRATION_URL: {url}")
     lines.append(f"LOOKUP_SHA256: {lookup_hash or A.sha256_lf(A.LOOKUP_PATH)}")
     lines.append(f"AUDIT_SCRIPT_SHA256: {script_hash or A.sha256_lf(A.SCRIPT_PATH)}")
+    if plan_hash != "omit":
+        lines.append(f"PLAN_SHA256: {plan_hash or A.sha256_lf(A.PLAN_PATH)}")
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -450,6 +510,16 @@ def test_gate_hash_mismatch(tmp_path):
     _lock(tmp_path / "lock.md", script_hash="f" * 64)
     with pytest.raises(A.GateError, match="AUDIT_SCRIPT_SHA256"):
         A.check_real_mode_gates(tmp_path / "lock.md", tmp_path / "exp.md")
+    _lock(tmp_path / "lock.md", plan_hash="a" * 64)
+    with pytest.raises(A.GateError, match="PLAN_SHA256"):
+        A.check_real_mode_gates(tmp_path / "lock.md", tmp_path / "exp.md")
+    _lock(tmp_path / "lock.md", plan_hash="omit")
+    with pytest.raises(A.GateError, match="PLAN_SHA256"):
+        A.check_real_mode_gates(tmp_path / "lock.md", tmp_path / "exp.md")
+
+
+def test_gate_uses_loop5_plan():
+    assert A.PLAN_PATH.name == "trackB_plan_loop5_2026-12-14.md" and A.PLAN_PATH.is_file()
 
 
 def test_gate_passes_with_everything(tmp_path):

@@ -1,6 +1,6 @@
-"""Track B label-quality audit of Burdenko-GBM-Progression (plan loop 4, 2026-12-13).
+"""Track B label-quality audit of Burdenko-GBM-Progression (plan loop 5, 2026-12-14).
 
-Implements every estimand of paper/trackB_plan_loop4_2026-12-13.md sections 5-6:
+Implements every estimand of paper/trackB_plan_loop5_2026-12-14.md sections 5-6:
 B1, B1-sustained, B1 by timing, B2, the composite shares, the visit-process check,
 the visit-to-visit transition tables with a patient-level bootstrap, exact
 (Clopper-Pearson) and Newcombe hybrid-score intervals, the headline range across all
@@ -9,8 +9,8 @@ sentence and the section-9 B2 comparison sentence.
 
 Real mode reads data/external/burdenko_clinical.csv and REFUSES to run unless
   * paper/trackB_lock_2026-12-13.md exists and holds a line
-    'REGISTRATION_URL: http(s)://...', plus 'LOOKUP_SHA256: <hex>' and
-    'AUDIT_SCRIPT_SHA256: <hex>' lines that match the frozen lookup and this script
+    'REGISTRATION_URL: http(s)://...', plus 'LOOKUP_SHA256: <hex>', 'AUDIT_SCRIPT_SHA256: <hex>' and
+    'PLAN_SHA256: <hex>' lines that match the frozen lookup, this script and the loop-5 plan
     (line endings normalised to LF before hashing), and
   * paper/trackB_exposure_note_2026-12-13.md exists and is non-empty, and
   * the fixed real output file does not exist yet (the audit is run once), and
@@ -44,6 +44,7 @@ from scipy.stats import norm as _norm
 SCRIPT_PATH = _Path(__file__).resolve()
 PROJECT_ROOT = SCRIPT_PATH.parent.parent
 LOOKUP_PATH = SCRIPT_PATH.parent / "trackB_label_lookup.json"
+PLAN_PATH = PROJECT_ROOT / "paper" / "trackB_plan_loop5_2026-12-14.md"
 
 # ---------------------------------------------------------------- fixed plan constants
 SEED = 20261213
@@ -86,6 +87,7 @@ DENOM_OUTPUT_NAME = "trackB_audit_denominators_2026-12-13.json"
 REGISTRATION_RE = re.compile(r"^REGISTRATION_URL:[ \t]*(https?://\S+)[ \t]*$", re.MULTILINE)
 LOOKUP_HASH_RE = re.compile(r"^LOOKUP_SHA256:[ \t]*([0-9a-fA-F]{64})[ \t]*$", re.MULTILINE)
 SCRIPT_HASH_RE = re.compile(r"^AUDIT_SCRIPT_SHA256:[ \t]*([0-9a-fA-F]{64})[ \t]*$", re.MULTILINE)
+PLAN_HASH_RE = re.compile(r"^PLAN_SHA256:[ \t]*([0-9a-fA-F]{64})[ \t]*$", re.MULTILINE)
 
 ID_COL = "AnonymPatientID"
 RT_END_COL = "AnonymEnd of RT"
@@ -219,6 +221,13 @@ class Rule:
 PRIMARY_RULE = Rule("first_named", False, "U_skipped")
 # Full factorial of the three section-4 sensitivity switches (8 rules, primary included).
 ALL_RULES = tuple(Rule(n, d, u) for n in NAMINGS for d in (False, True) for u in U_MODES)
+# Headline-range rules (plan loop 5, decision 4): primary plus each single switch.
+ONE_SWITCH_RULES = (
+    PRIMARY_RULE,
+    Rule("any_match", False, "U_skipped"),
+    Rule("first_named", True, "U_skipped"),
+    Rule("first_named", False, "U_nonevent"),
+)
 
 
 def classify(raw: Any, lookup: dict[str, dict[str, str]], rule: Rule) -> str:
@@ -638,30 +647,33 @@ def use_threshold_sentence(b1: dict[str, Any]) -> dict[str, Any]:
     return {"case": "indistinguishable", "sentence": "not distinguishable from either"}
 
 
+def b2_comparison_row(lo: float, hi: float) -> tuple[str, str, str]:
+    """Plan loop 5 section 9: exhaustive, mutually exclusive rows (a)-(f), checked in order."""
+    if not (0.0 <= lo <= hi <= 1.0):
+        raise ValueError(f"invalid CI [{lo}, {hi}]")
+    if lo > DEFINITION_DOUBT:
+        return ("a_above_0.40", "Above published values.",
+                "B2 reported but not used as a transport row (definition doubt)")
+    if hi < RADBRUCH_2015:
+        return ("b_below_0.114", "Below published values.", "B2 joins; flagged as possibly definitional")
+    if lo <= RADBRUCH_2015 and hi < RANO2_UPPER:
+        return ("c_contains_0.114_below_0.30", "Consistent with Radbruch 2015; below RANO 2.0's upper range.",
+                "B2 joins the transport rows; tau re-estimated")
+    if lo <= RADBRUCH_2015:
+        return ("d_contains_0.114_reaches_0.30", "Does not distinguish between published values.",
+                "B2 joins with its CI; no scenario change")
+    if hi < RANO2_UPPER:
+        return ("e_between_0.114_and_0.30", "Above Radbruch 2015 but below RANO 2.0's upper range.",
+                "B2 joins the transport rows; tau re-estimated")
+    return ("f_above_0.114_reaches_0.30", "Above Radbruch 2015; within RANO 2.0's range.",
+            "B2 joins; the integration's high-p_FP scenario is retained as plausible")
+
+
 def b2_comparison(b2: dict[str, Any]) -> dict[str, Any]:
     if b2["estimate"] is None:
         return {"case": "no_denominator", "sentence": None, "integration_decision": None, "reportable": False}
     lo, hi = b2["ci95_clopper_pearson"]
-    has_rad = lo <= RADBRUCH_2015 <= hi
-    has_rano = lo <= RANO2_UPPER <= hi
-    if has_rad and not has_rano:
-        res = ("contains_0.114_excludes_0.30", "Consistent with Radbruch 2015; below RANO 2.0's upper range.",
-               "B2 joins the transport rows; tau re-estimated")
-    elif has_rano and not has_rad:
-        res = ("contains_0.30_excludes_0.114", "Above Radbruch 2015; within RANO 2.0's range.",
-               "B2 joins; the integration's high-p_FP scenario is retained as plausible")
-    elif has_rad and has_rano:
-        res = ("contains_both", "Does not distinguish between published values.",
-               "B2 joins with its CI; no scenario change")
-    elif hi < RADBRUCH_2015:
-        res = ("excludes_both_below", "Below published values.", "B2 joins; flagged as possibly definitional")
-    elif lo > DEFINITION_DOUBT:
-        res = ("excludes_both_above_0.40", "Above published values.",
-               "B2 reported but not used as a transport row (definition doubt)")
-    else:
-        # Plan section 9 table has no row for a CI strictly between 0.114 and 0.30, or wholly
-        # above 0.30 with lower bound <= 0.40. Reported as a gap, never silently assigned.
-        res = ("NOT_COVERED_BY_PLAN_TABLE", None, None)
+    res = b2_comparison_row(lo, hi)
     out = {"case": res[0], "sentence": res[1], "integration_decision": res[2], "ci95": [lo, hi],
            "reportable": not b2["below_section7_minimum"]}
     if b2["below_section7_minimum"]:
@@ -684,14 +696,22 @@ def headline_sentence(b1: dict[str, Any], b2: dict[str, Any], provenance: str) -
     return s
 
 
-def headline_range(per_rule: Sequence[dict[str, Any]], key: str) -> dict[str, Any]:
-    vals = [(r["rule_id"], r[key]["estimate"]) for r in per_rule if r[key]["estimate"] is not None]
+def headline_range(per_rule: Sequence[dict[str, Any]], key: str,
+                   rules: Sequence[Rule] = ONE_SWITCH_RULES,
+                   wording: str = "across all pre-specified label rules") -> dict[str, Any]:
+    """[min, max] of point estimates over `rules` (default: primary + 3 single switches)."""
+    ids = {r.rule_id for r in rules}
+    missing = ids - {r["rule_id"] for r in per_rule}
+    if missing:
+        raise ValueError(f"rules not analysed: {sorted(missing)}")
+    vals = [(r["rule_id"], r[key]["estimate"]) for r in per_rule
+            if r["rule_id"] in ids and r[key]["estimate"] is not None]
     if not vals:
-        return {"min": None, "max": None, "line": None}
+        return {"min": None, "max": None, "n_rules": 0, "line": None}
     lo = min(vals, key=lambda t: t[1])
     hi = max(vals, key=lambda t: t[1])
     return {"min": lo[1], "min_rule": lo[0], "max": hi[1], "max_rule": hi[0], "n_rules": len(vals),
-            "line": f"across all pre-specified label rules, {_pct(lo[1])}-{_pct(hi[1])}"}
+            "rules": sorted(ids), "line": f"{wording}, {_pct(lo[1])}-{_pct(hi[1])}"}
 
 
 # ---------------------------------------------------------------- assembly
@@ -719,12 +739,16 @@ def run_audit(df: pd.DataFrame, lookup: dict[str, dict[str, str]], provenance: s
         },
         "sensitivity_table": [
             {"rule_id": r["rule_id"], "is_primary": r["is_primary"],
+             "in_headline_range": r["rule_id"] in {x.rule_id for x in ONE_SWITCH_RULES},
              "B1": {k: r["B1"][k] for k in ("x", "n", "estimate", "ci95_clopper_pearson")},
              "B1_sustained": {k: r["B1_sustained"][k] for k in ("x", "n", "estimate", "ci95_clopper_pearson")},
              "B2": {k: r["B2"][k] for k in ("x", "n", "estimate", "ci95_clopper_pearson")},
              "data_flags": r["data_flags"]}
             for r in per_rule],
         "headline_range": {"B1": headline_range(per_rule, "B1"), "B2": headline_range(per_rule, "B2")},
+        "secondary_range_full_factorial": {
+            k: headline_range(per_rule, k, ALL_RULES, "across the full 8-rule factorial of label rules")
+            for k in ("B1", "B2")},
         "use_threshold_section2": use_threshold_sentence(primary["B1"]),
         "b2_comparison_section9": b2_comparison(primary["B2"]),
         "headline_section8": {"provenance_at_freeze": provenance,
@@ -791,7 +815,8 @@ def check_no_overwrite(out_path: _Path) -> None:
 
 
 def check_real_mode_gates(lock_path: _Path, exposure_path: _Path,
-                          lookup_path: _Path = LOOKUP_PATH, script_path: _Path = SCRIPT_PATH) -> dict[str, str]:
+                          lookup_path: _Path = LOOKUP_PATH, script_path: _Path = SCRIPT_PATH,
+                          plan_path: _Path = PLAN_PATH) -> dict[str, str]:
     """Plan section 15 gates. Returns the registration URL and verified hashes, or raises GateError."""
     if not lock_path.is_file():
         raise GateError(f"lock file missing: {lock_path} (plan section 15 step 4 hard gate)")
@@ -807,7 +832,14 @@ def check_real_mode_gates(lock_path: _Path, exposure_path: _Path,
         raise GateError(f"LOOKUP_SHA256 in lock file missing or != {lookup_hash}")
     if not sm or sm.group(1).lower() != script_hash:
         raise GateError(f"AUDIT_SCRIPT_SHA256 in lock file missing or != {script_hash}")
-    return {"registration_url": m.group(1), "lookup_sha256_lf": lookup_hash, "audit_script_sha256_lf": script_hash}
+    if not plan_path.is_file():
+        raise GateError(f"plan file missing: {plan_path}")
+    plan_hash = sha256_lf(plan_path)
+    pm = PLAN_HASH_RE.search(lock_text)
+    if not pm or pm.group(1).lower() != plan_hash:
+        raise GateError(f"PLAN_SHA256 in lock file missing or != {plan_hash} ({plan_path.name})")
+    return {"registration_url": m.group(1), "lookup_sha256_lf": lookup_hash, "audit_script_sha256_lf": script_hash,
+            "plan_file": plan_path.name, "plan_sha256_lf": plan_hash}
 
 
 # ---------------------------------------------------------------- synthetic data
@@ -896,7 +928,7 @@ def main(argv: Optional[Sequence[str]] = None, root: Optional[_Path] = None) -> 
         print(f"REFUSED: {exc}", file=sys.stderr)
         return 2
     result = run_denominators(df, lookup) if args.denominators_only else run_audit(df, lookup, args.provenance)
-    payload = {**meta, "run_utc": stamp, "plan": "paper/trackB_plan_loop4_2026-12-13.md",
+    payload = {**meta, "run_utc": stamp, "plan": "paper/trackB_plan_loop5_2026-12-14.md",
                "lookup_sha256_lf": sha256_lf(LOOKUP_PATH), "audit_script_sha256_lf": sha256_lf(SCRIPT_PATH),
                "seed": SEED, "n_boot": N_BOOT, **result}
     try:
