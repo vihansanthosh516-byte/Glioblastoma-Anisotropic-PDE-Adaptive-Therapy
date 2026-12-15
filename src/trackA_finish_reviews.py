@@ -12,6 +12,8 @@ CATEGORIES = ("clinical_relevance","novelty","data_feasibility","statistical_val
 AGENTS = {
     1: ["v1_clinical_fresh","v1_novelty","v1_feasibility","v1_statistics_fresh",
         "v1_bias_fresh","v1_presentability_fresh","v1_red_team_fresh"],
+    2: ["v2_clinical","v2_novelty","v2_feasibility","v2_statistics",
+        "v2_bias","v2_presentability","v2_red_team"],
 }
 
 
@@ -59,9 +61,12 @@ def summarize(version):
             searches=required(data,"searches","search_log","web_searches")
             assert all(x.get("query") and type(x.get("returned_count",x.get("hit_count"))) is int
                        and x.get("returned_count",x.get("hit_count"))>=0 for x in searches)
-            assert data.get("external_urls") or all(x.get("urls") or
-                   x.get("returned_count",x.get("hit_count"))==0 for x in searches)
+            # Returned counts include irrelevant hits. A search may yield no cited source.
+            assert data.get("external_urls") or all(isinstance(x.get("urls"),list) for x in searches)
+            assert data.get("external_urls") or any(x["urls"] for x in searches)
             entry["logged_individual_searches"]=len(searches)
+            if version>=2:
+                entry["queries_without_cited_results"]=sum(not x.get("urls") for x in searches)
         reports.append(entry)
     return dict(plan=plan.relative_to(ROOT).as_posix(),plan_sha256_lf=digest(plan),
         stage="plan",reviewer_launch=dict(model_requested="gpt-6-luna",fork_turns="none",

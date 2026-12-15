@@ -1,0 +1,15 @@
+# Track A · v2 stopped before lock
+
+The second allocation rule is retired in its tested form. The [historical replay](../output/trackA_profile_opportunity.json) showed an algebraic advantage in uncertainty about calibration scores with fewer actual whole-gene confirmations than highest-risk-first. At equal realized yield, even an [oracle using all labels](../output/trackA_profile_yield_ceiling.json) had little room to improve on high and low score tails. These are small discovery folds sharing training specimens. They exclude mixed lesions and cannot estimate external effect. No claim of a failed prospective experiment.
+
+The [score sheet](../output/trackA_finish_gate_v2.json) records clinical relevance 5, novelty 5.5, data feasibility 3, statistics 6, bias and honesty 7, and presentability 4.5 out of 10. A [fresh red team](../output/trackA_review_v2_red_team.json) recorded ten issues. Separate Luna sessions scored the draft. These are AI reviews.
+
+| Findings | Action |
+|---|---|
+| No linked eligible panel, real archive capacity, confirmed operational action or estimable joint power. | Continue public and source-study feasibility work. The [custodian form](trackA_custodian_feasibility_2026-12-14.md) describes the minimum evidence needed. Keep the gate closed. |
+| The width is a finite-queue score quantity. Curvature, scale and score location affect any decision about a slope. | Keep the [mathematical identity](trackA_profile_design_2026-12-14.md) within its stated conditions. Remove score-width advantage as the basis of a real-world claim. |
+| A favorable width trade-off cannot replace actual yield or imply new-site calibration. The new endpoint includes qualifying mixed DNA cases. | Require a case definition that matches the eventual training and test. Count DNA failures as spent attempts. Report the old mixed-case limitation. Do not use prior scores as proof on the expanded endpoint. |
+| Strong alternative allocation and audit policies exist. The optimizer may not produce a practical certificate. | Stop before building the large-queue solver. Preserve reference policy equivalence and solver error as open issues if a real use later emerges. |
+| Incomplete ascertainment and selective nonresponse can bias either a replay or its interpretation. | Separate hypothetical nonresponse bounds from actual outcomes. Require custodian-side qualification and complete reporting of verification flow in a new design. |
+
+The next route asks whether specimen-quality evidence can preserve enough decision information when bulk RNA mixes tumor and non-tumor signals. The [RNA admixture screen](trackA_purity_candidate_2026-12-14.md) gives an exact bound on a model's score conditional on the background model, with explicit failure cases. The [exon and junction scout](../output/trackA_candidate_v3_scout.md) found close prior art and no verified qualifying input for validation. Exon-level expression could still be a comparator if paired data become available. Novelty, empirical usefulness and a confirmatory cohort are open.
