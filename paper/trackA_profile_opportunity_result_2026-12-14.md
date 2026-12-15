@@ -13,4 +13,10 @@ All policies replayed 42 slots over 5 small folds. The no-failure plan moved 9 s
 
 **Disposition.** Keep the algebra as a mathematical result. Withhold a practical superiority claim for this allocation. A tighter predicted floor chosen after seeing the replay would be exploratory. Do not suppress the loss of confirmations or replace it with the favorable width outcome. The [v2 draft](trackA_finish_plan_v2_2026-12-14.md) asks whether the method can support a documented calibration decision while preserving actual yield. If that claim cannot be justified, pursue a different allocation objective.
 
+## Post-hoc upper limit at equal confirmed yield
+
+The [ceiling exercise](../output/trackA_profile_yield_ceiling.json) lets both allocation rules see every discovery label in advance. It finds the smallest width attainable while keeping all 42 whole-gene confirmations from highest-risk-first. For the prespecified genome-wide score, the median possible additional width reduction over a two-tail rule was 1.09% with zero failures and 0.49% with one allowed failure per fold. The largest improvement with one allowed failure was 0.86%. This shows limited scope to preserve yield on these particular folds, even with knowledge unavailable when selecting real samples. The comparison is post-hoc, conditional on the fixed score and budget, and tells us nothing about performance in a shifted queue.
+
+Reproduce with the project Python and **-W ignore src/trackA_profile_yield_ceiling.py CACHE**. It shares the frozen discovery digest checks and enumerates batches from both comparator classes before applying the observed-yield constraint.
+
 Reproduce with the project Python and **-W ignore src/trackA_profile_opportunity.py CACHE**. The [script](../src/trackA_profile_opportunity.py) verifies original label and score digests before enumeration. The prevalence predictions are constant within each fold, so no slope-width comparison is performed for that rule.

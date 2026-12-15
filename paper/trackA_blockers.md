@@ -53,3 +53,7 @@ The [G-SAM code audit](../output/trackA_scout_luna_gsam_code.md) finds that proc
 ## 2026-12-14 · HCMI ascertainment
 
 Among [18 potentially eligible HCMI adults](../output/trackA_finish_hcmi_methods.json), 17 have an IDH1 immunohistochemistry method entry and 8 have a targeted sequencing method entry. These groups overlap. No IDH2 method is named. The [enrollment-form and supplement audit](../output/trackA_scout_luna_idh_catalog.md) explains why a method name or generic diagnosis cannot establish IDH-wildtype eligibility. These are unverified cases. The [query](../src/trackA_finish_hcmi_methods.py) requested method names only, with no molecular test results, RNA or DNA assay files.
+
+## 2026-12-14 · additional prospective cohorts
+
+The [public follow-up](../output/trackA_census_v2_followup.md) identified newly diagnosed multi-assay studies with unresolved specimen linkage, absolute DNA segment coverage or public access. Published counts set context without verifying any eligible denominator. Nørøxe and colleagues' prospective study, early N²M² profiling and the Zhao series warrant a release check. New [searches](../output/trackA_census_public_queries_2026-12-14.tsv) did not establish an open release with linked bulk RNA and full-gene integer states. Preserve the seal on every candidate.
