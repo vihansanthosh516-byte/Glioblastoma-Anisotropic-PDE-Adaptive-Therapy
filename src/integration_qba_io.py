@@ -22,6 +22,7 @@ import hashlib
 import json
 import math
 import re
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -97,6 +98,11 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def sha256_lf(path: Path) -> str:
+    """SHA-256 after CRLF -> LF, so a git checkout with autocrlf does not change the hash."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def clopper_pearson(k: int, n: int, level: float = 0.95) -> tuple[float, float]:
@@ -362,16 +368,34 @@ class LockInfo:
     registration_url: str
     b2_transport_rule: str
     manifest: dict
+    git_tag: str
 
 
-_MANIFEST_LINE = re.compile(r"^\s*-?\s*sha256:\s*([0-9a-f]{64})\s+(.+?)\s*$", re.IGNORECASE)
+# "sha256:" hashes raw bytes (JSON exports, Track A handoff); "sha256lf:" hashes LF-normalised text.
+_MANIFEST_LINE = re.compile(r"^\s*-?\s*(sha256|sha256lf):\s*([0-9a-f]{64})\s+(.+?)\s*$", re.IGNORECASE)
+
+
+def check_git_tag(tag: str, lock_path: Path, root: Path) -> None:
+    """The tag named in the lock must exist locally and contain this exact lock file."""
+    def git(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", "-C", str(root), *args], capture_output=True, timeout=60)
+
+    if git("rev-parse", "-q", "--verify", f"refs/tags/{tag}^{{commit}}").returncode != 0:
+        raise IntegrationLockError(f"git tag {tag!r} does not exist; commit the lock, then create and push the tag")
+    shown = git("show", f"refs/tags/{tag}:{lock_path.relative_to(root).as_posix()}")
+    if shown.returncode != 0:
+        raise IntegrationLockError(f"git tag {tag!r} does not contain {lock_path.name}")
+    if shown.stdout.replace(b"\r\n", b"\n") != lock_path.read_bytes().replace(b"\r\n", b"\n"):
+        raise IntegrationLockError(f"{lock_path.name} differs from the version in git tag {tag!r}")
 
 
 def parse_lock(path: Path, root: Path) -> LockInfo:
     text = path.read_text(encoding="utf-8")
     url = None
     rule = None
+    tag = None
     manifest = {}
+    kinds = {}
     for line in text.splitlines():
         m = re.match(r"^\s*REGISTRATION_URL:\s*(\S.*?)\s*$", line)
         if m:
@@ -381,11 +405,17 @@ def parse_lock(path: Path, root: Path) -> LockInfo:
             rule = m.group(1)
         m = _MANIFEST_LINE.match(line)
         if m:
-            manifest[m.group(2).strip("`")] = m.group(1).lower()
+            manifest[m.group(3).strip("`")] = m.group(2).lower()
+            kinds[m.group(3).strip("`")] = m.group(1).lower()
+        m = re.match(r"^\s*GIT_TAG:\s*([A-Za-z0-9._/-]+)\s*$", line)
+        if m:
+            tag = m.group(1)
     if url is None or not _URL.match(url):
         raise IntegrationLockError(f"{path}: REGISTRATION_URL missing or not an http(s) URL")
     if rule != B2_RULE:
         raise IntegrationLockError(f"{path}: B2_TRANSPORT_RULE must be {B2_RULE}")
+    if tag is None or not url.endswith(f"/{tag}"):
+        raise IntegrationLockError(f"{path}: GIT_TAG missing or not the tag in REGISTRATION_URL")
     if not manifest:
         raise IntegrationLockError(f"{path}: SHA-256 manifest is empty")
     for rel, digest in manifest.items():
@@ -393,9 +423,9 @@ def parse_lock(path: Path, root: Path) -> LockInfo:
         p = p if p.is_absolute() else root / p
         if not p.exists():
             raise IntegrationLockError(f"locked file missing: {rel}")
-        if sha256_file(p) != digest:
+        if (sha256_lf(p) if kinds[rel] == "sha256lf" else sha256_file(p)) != digest:
             raise IntegrationLockError(f"locked file changed since lock: {rel}")
-    return LockInfo(url, rule, manifest)
+    return LockInfo(url, rule, manifest, tag)
 
 
 @dataclass(frozen=True)
@@ -418,4 +448,5 @@ def require_real_inputs(root: Path = PROJECT_ROOT) -> RealInputs:
     for rel in (TRACKB_REL, TRACKC_REL):
         if str(rel).replace("\\", "/") not in {k.replace("\\", "/") for k in lock.manifest}:
             raise IntegrationLockError(f"lock manifest must hash {rel}")
+    check_git_tag(lock.git_tag, root / LOCK_REL, root)
     return RealInputs(lock, validate_track_b(root / TRACKB_REL), validate_track_c(root / TRACKC_REL))

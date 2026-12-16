@@ -1,6 +1,7 @@
 """Refusal guards and track interfaces of the loop-4 integration (integration_qba_io)."""
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -12,7 +13,8 @@ sys.path.insert(0, str(SRC))
 import integration_qba_io as io  # noqa: E402
 import integration_qba_pipeline as P  # noqa: E402
 
-GOOD_URL = "https://osf.io/abcd1"
+GOOD_URL = "https://example.org/repo/releases/tag/test-tag"
+TAG = "test-tag"
 HEX = "a" * 64
 
 
@@ -49,11 +51,23 @@ def _write(root: Path, rel: Path, obj) -> Path:
     return p
 
 
+def _git(root: Path, *args: str) -> None:
+    subprocess.run(["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.org",
+                    "-c", "commit.gpgsign=false", *args], check=True, capture_output=True, timeout=60)
+
+
+def _tag(root: Path) -> None:
+    _git(root, "init", "-q")
+    _git(root, "add", ".")
+    _git(root, "commit", "-q", "-m", "lock")
+    _git(root, "tag", TAG)
+
+
 def _full_setup(root: Path, url=GOOD_URL, rule=io.B2_RULE, b=None, c=None):
     _write(root, io.TRACKB_REL, b or _track_b())
     _write(root, io.TRACKC_REL, c or _track_c())
     plan = _write(root, Path("paper/plan.md"), "plan")
-    lines = [f"REGISTRATION_URL: {url}", f"B2_TRANSPORT_RULE: {rule}", "## Manifest"]
+    lines = [f"REGISTRATION_URL: {url}", f"B2_TRANSPORT_RULE: {rule}", f"GIT_TAG: {TAG}", "## Manifest"]
     for rel in (Path("paper/plan.md"), io.TRACKB_REL, io.TRACKC_REL):
         lines.append(f"- sha256: {io.sha256_file(root / rel)}  {rel.as_posix()}")
     _write(root, io.LOCK_REL, "\n".join(lines))
@@ -115,8 +129,34 @@ def test_refuses_when_lock_does_not_hash_track_files(tmp_path):
         io.require_real_inputs(tmp_path)
 
 
+def test_refuses_without_git_tag_or_with_edited_lock(tmp_path):
+    _full_setup(tmp_path)
+    _git(tmp_path, "init", "-q")
+    with pytest.raises(io.IntegrationLockError, match="does not exist"):
+        io.require_real_inputs(tmp_path)
+    _tag(tmp_path)
+    io.require_real_inputs(tmp_path)
+    lock = tmp_path / io.LOCK_REL
+    lock.write_text(lock.read_text(encoding="utf-8") + "\nedited after tagging", encoding="utf-8")
+    with pytest.raises(io.IntegrationLockError, match="differs from the version in git tag"):
+        io.require_real_inputs(tmp_path)
+
+
+def test_refuses_git_tag_not_matching_url(tmp_path):
+    _full_setup(tmp_path, url="https://example.org/repo/releases/tag/other")
+    with pytest.raises(io.IntegrationLockError, match="GIT_TAG"):
+        io.require_real_inputs(tmp_path)
+
+
+def test_lf_hash_ignores_line_endings_but_not_content(tmp_path):
+    a, b, c = tmp_path / "a", tmp_path / "b", tmp_path / "c"
+    a.write_bytes(b"x\ny\n"); b.write_bytes(b"x\r\ny\r\n"); c.write_bytes(b"x\nz\n")
+    assert io.sha256_lf(a) == io.sha256_lf(b) != io.sha256_lf(c)
+
+
 def test_accepts_complete_valid_inputs(tmp_path):
     _full_setup(tmp_path)
+    _tag(tmp_path)
     got = io.require_real_inputs(tmp_path)
     assert got.track_b.b2_numerator == 12 and got.lock.registration_url == GOOD_URL
     assert got.track_c.c0_lower_bounds["ascat3_vs_absolute"] == pytest.approx(10 / 150 / 2)

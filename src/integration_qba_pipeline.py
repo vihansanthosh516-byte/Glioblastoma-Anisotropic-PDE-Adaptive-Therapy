@@ -17,6 +17,7 @@ import argparse
 import datetime as _dt
 import json
 import math
+import os
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -38,7 +39,7 @@ from integration_qba_core import (  # noqa: E402
 from integration_qba_correct import BiasParams, BiasPrior, Prior, fit_corrected, pba_interval  # noqa: E402
 from integration_qba_io import (  # noqa: E402
     LITERATURE, PBA_DRAWS, PROJECT_ROOT, b2_joins_transport, jeffreys_priors, load_track_a, require_real_inputs,
-    scenario_overrides_from_track_c, sha256_file,
+    scenario_overrides_from_track_c, sha256_file, sha256_lf,
 )
 from integration_qba_sim import (  # noqa: E402
     BASE, PLAN_ONSET_SCENARIOS, Scenario, core_mechanisms, correctly_specified, pairwise_mechanisms,
@@ -55,10 +56,14 @@ MANIFEST_FILES = (
     "src/integration_qba_correct.py",
     "src/integration_qba_io.py",
     "src/integration_qba_pipeline.py",
+    "src/integration_qba_export_tracks.py",
     "tests/test_integration_qba_core.py",
     "tests/test_integration_qba_gates.py",
     "tests/test_integration_qba_io.py",
+    "tests/test_integration_qba_real.py",
 )
+Q3_CONDITIONS = ("nondiff", "diff+50", "diff-50", "pfp0.10", "pfp0.20", "pfp0.30", "adjusted")
+REAL_SEED = 20261213
 COVERAGE_TARGET = 0.95
 PLAN_COVERAGE_TOL = 0.02
 PLAN_FULL_REPS = 1000
@@ -262,6 +267,8 @@ def _q3_job(args: tuple) -> dict:
 def _parallel_map(func, jobs: list, workers: int) -> list:
     if workers <= 1:
         return [func(j) for j in jobs]
+    for var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+        os.environ.setdefault(var, "1")  # inherited by the workers; avoids BLAS oversubscription
     with ProcessPoolExecutor(max_workers=workers) as ex:
         return list(ex.map(func, jobs))
 
@@ -325,10 +332,11 @@ def exposure_attenuation_gate(reps: int, seed: int, n: int = 2000, event_fractio
 
 
 def q3_simulation_cell(hr_low: float, hr_high: float, prev: float, acc: float, condition: str, reps: int,
-                       seed: int, multipliers=(0.8, 1.0, 1.25), pba_draws: int = 0) -> dict:
+                       seed: int, multipliers=(0.8, 1.0, 1.25), pba_draws: int = 0,
+                       base_scenario: Scenario = BASE) -> dict:
     """Simulated events needed for the plan 6.3 criterion vs the closed form (plan 6.2 rule)."""
     cf = q3_closed_form(hr_low, hr_high, prev, acc, acc)
-    base = replace(BASE, hr=hr_low, prevalence=prev, se=acc, sp=acc, p_fp=0.0, adjusted=False,
+    base = replace(base_scenario, hr=hr_low, prevalence=prev, se=acc, sp=acc, p_fp=0.0, adjusted=False,
                    beta_age=0.0, beta_mgmt=0.0, beta_kps=0.0, correlation_scale=0.0)
     if condition == "nondiff":
         s0 = base
@@ -337,8 +345,8 @@ def q3_simulation_cell(hr_low: float, hr_high: float, prev: float, acc: float, c
     elif condition.startswith("pfp"):
         s0 = replace(base, p_fp=float(condition[3:]))
     elif condition == "adjusted":
-        s0 = replace(base, adjusted=True, beta_age=BASE.beta_age, beta_mgmt=BASE.beta_mgmt,
-                     beta_kps=BASE.beta_kps, correlation_scale=1.0)
+        s0 = replace(base, adjusted=True, beta_age=base_scenario.beta_age, beta_mgmt=base_scenario.beta_mgmt,
+                     beta_kps=base_scenario.beta_kps, correlation_scale=1.0)
     else:
         raise ValueError(f"unknown Q3 condition {condition!r}")
     rng = np.random.default_rng(seed)
@@ -384,29 +392,77 @@ def q3_simulation_cell(hr_low: float, hr_high: float, prev: float, acc: float, c
             "analysis": "PBA" if pba_draws else "bias-reduced corrected estimate (0b-D6), known bias parameters"}
 
 
-def q1_forward_grid(reps: int, seed: int) -> list[dict]:
-    """Naive Cox log HR under each error, unadjusted and adjusted (plan Q1). Synthetic covariates."""
+def q1_cell(s: Scenario, label: str, reps: int, seed: int) -> dict:
+    """Mean naive Cox log HR for one scenario (plan Q1, forward direction)."""
+    rng = np.random.default_rng(seed)
+    v = np.asarray([nv.beta[0] for nv in (_naive(simulate(s, rng), s.adjusted) for _ in range(reps)) if nv.converged])
+    return {"true_hr": s.hr, "label": label, "se": s.se, "sp": s.sp, "p_fp": s.p_fp, "fp_rr_mgmt": s.fp_rr_mgmt,
+            "correlation_scale": s.correlation_scale, "onset_shares": list(s.onset_shares),
+            "adjusted": s.adjusted, "reps": int(v.size), "naive_mean_log_hr": float(v.mean()),
+            "shift_vs_conditional_log_hr": float(v.mean() - s.beta),
+            "mcse": float(v.std(ddof=1) / math.sqrt(v.size))}
+
+
+def _q1_job(args: tuple) -> dict:
+    return q1_cell(*args)
+
+
+def q1_forward_grid(reps: int, seed: int, base: Scenario = BASE, workers: int = 1) -> list[dict]:
+    """Naive Cox log HR under each error, unadjusted and adjusted (plan Q1)."""
     a = LITERATURE["track_a_locked"]
     accuracy = [(f"acc{v:.2f}", v, v) for v in LITERATURE["q3_accuracy_grid"]]
     accuracy.append(("trackA_rna_appendix_scenario", a["tp"] / (a["tp"] + a["fn"]), a["tn"] / (a["tn"] + a["fp"])))
     mtap = LITERATURE["enrolment_assays"][0]
     accuracy.append(("mtap_ihc_pichardo_rojas", mtap["se"], mtap["sp"]))
-    out = []
-    for hr in (1.0, 1.5, 2.0):
-        for label, se, sp in accuracy:
-            for pfp in LITERATURE["tcga_pfi_false_event_share"]:
-                for adjusted in (False, True):
-                    s = replace(BASE, name=f"q1_{label}_pfp{pfp}", hr=hr, se=se, sp=sp, p_fp=pfp, adjusted=adjusted)
-                    rng = np.random.default_rng(seed)
-                    vals = [nv.beta[0] for nv in (_naive(simulate(s, rng), adjusted) for _ in range(reps))
-                            if nv.converged]
-                    v = np.asarray(vals)
-                    out.append({"true_hr": hr, "label": label, "se": se, "sp": sp, "p_fp": pfp,
-                                "adjusted": adjusted, "reps": int(v.size),
-                                "naive_mean_log_hr": float(v.mean()),
-                                "shift_vs_conditional_log_hr": float(v.mean() - s.beta),
-                                "mcse": float(v.std(ddof=1) / math.sqrt(v.size))})
-    return out
+    jobs = [(replace(base, name=f"q1_{label}_pfp{pfp}", hr=hr, se=se, sp=sp, p_fp=pfp, adjusted=adj), label, reps, seed)
+            for hr in (1.0, 1.5, 2.0) for label, se, sp in accuracy
+            for pfp in LITERATURE["tcga_pfi_false_event_share"] for adj in (False, True)]
+    return _parallel_map(_q1_job, jobs, workers)
+
+
+def transport_pfp_quantiles(pooled_logit: float, seed: int) -> list[dict]:
+    """10/50/90% quantiles of the transported PsP share at each fixed tau and under half-normal(0, 1) tau."""
+    z = stats.norm.ppf([0.10, 0.50, 0.90])
+    rows = [{"tau": str(tau), "p_fp_q10_q50_q90": [float(x) for x in 1 / (1 + np.exp(-(pooled_logit + tau * z)))]}
+            for tau in LITERATURE["transport_tau_fixed"]]
+    rng = np.random.default_rng(seed)
+    n = 400_000
+    tau = np.abs(rng.standard_normal(n)) * LITERATURE["transport_tau_halfnormal_scale"]
+    draws = 1 / (1 + np.exp(-(pooled_logit + tau * rng.standard_normal(n))))
+    rows.append({"tau": "half-normal(0, 1)",
+                 "p_fp_q10_q50_q90": [float(x) for x in np.quantile(draws, [0.10, 0.50, 0.90])]})
+    return rows
+
+
+def mgmt_route_scenario(b2_by_mgmt: dict, mgmt_by_cdkn2a: dict, seed: int, draws: int = 100_000) -> dict:
+    """Plan 5.5 scenario: k = p_FP(deleted) / p_FP(not deleted) via MGMT, both steps' uncertainty propagated.
+
+    Assumes PsP independent of CDKN2A given MGMT (untestable here). The association is ranged from
+    0 to its observed value on the log-odds scale. Jeffreys Beta draws for all four proportions.
+    """
+    rng = np.random.default_rng(seed)
+
+    def prop(k: int, n: int) -> tuple[float, np.ndarray]:
+        return k / n, rng.beta(k + 0.5, n - k + 0.5, draws)
+
+    cells = [(b2_by_mgmt["methylated"]["numerator"], b2_by_mgmt["methylated"]["denominator"]),
+             (b2_by_mgmt["unmethylated"]["numerator"], b2_by_mgmt["unmethylated"]["denominator"]),
+             (mgmt_by_cdkn2a["hd"]["methylated"], mgmt_by_cdkn2a["hd"]["known"]),
+             (mgmt_by_cdkn2a["no_hd"]["methylated"], mgmt_by_cdkn2a["no_hd"]["known"])]
+    (pm, pmd), (pu, pud), (m1, m1d), (m0, m0d) = [prop(k, n) for k, n in cells]
+
+    def shifted(x1, x0, scale: float):
+        logit0 = np.log(x0 / (1 - x0))
+        return 1 / (1 + np.exp(-(logit0 + scale * (np.log(x1 / (1 - x1)) - logit0))))
+
+    rows = []
+    for scale in (0.0, 0.5, 1.0):
+        k_draws = k_cdkn2a_from_mgmt(pmd, pud, shifted(m1d, m0d, scale), m0d)
+        rows.append({"association_scale": scale,
+                     "k": float(k_cdkn2a_from_mgmt(pm, pu, float(shifted(m1, m0, scale)), m0)),
+                     "k_interval95": [float(x) for x in np.quantile(k_draws, [0.025, 0.975])]})
+    return {"label": "SCENARIO, never measured: assumes PsP independent of CDKN2A given MGMT",
+            "psp_share_methylated": pm, "psp_share_unmethylated": pu, "k_by_association": rows}
 
 
 def _validation_prior(s: Scenario) -> BiasPrior:
@@ -596,29 +652,84 @@ def _json_default(o):
     raise TypeError(type(o))
 
 
-def run_real(root: Path = PROJECT_ROOT) -> dict:
-    """Real analysis. Refuses (IntegrationLockError) until lock, Track B and Track C exist."""
+def run_real(root: Path = PROJECT_ROOT, reps: int = PLAN_FULL_REPS, workers: int = 1, seed: int = REAL_SEED,
+             track_a: dict | None = None) -> dict:
+    """Real analysis, known-parameter version. Refuses (IntegrationLockError) until the lock passes.
+
+    Uses Track C's covariate structure in every grid. Not run here (recorded under "skipped"):
+    PBA versions of the ADEMP and Q3 grids, and Q2 (plan 6.5).
+    """
+    t0 = time.perf_counter()
     inputs = require_real_inputs(root)
-    b = inputs.track_b
+    b, c = inputs.track_b, inputs.track_c
+    track_a = track_a or load_track_a()
     joins = b2_joins_transport(b.b2_ci[0], inputs.lock.b2_transport_rule)
-    b2_row = {"study": "Burdenko B2", "events": b.b2_numerator, "total": b.b2_denominator, "tag": "Track B"}
-    overrides = scenario_overrides_from_track_c(inputs.track_c)
-    track_a = load_track_a()
-    priors = jeffreys_priors(track_a)
-    return {"label": "REAL", "registration_url": inputs.lock.registration_url,
-            "track_b_sha256": b.sha256, "track_c_sha256": inputs.track_c.sha256,
-            "track_a_sha256": track_a["sha256"], "pba_se_sp_priors_rna_label": priors,
-            "pba_draws": PBA_DRAWS,
-            "transport": transport(b2_row if joins else None), "b2_joins_transport": joins,
-            "c0_lower_bounds_on_label_error": inputs.track_c.c0_lower_bounds,
-            "scenario_overrides_from_track_c": overrides,
-            "q3_closed_form": q3_closed_form_table(), "enrolment": enrolment_table(),
-            "q2": q2_restricted(LITERATURE["published_rows"]),
-            "next": "run the ADEMP / Q1 / Q3 grids with these overrides at full repetitions"}
+    pooled = transport({"study": "Burdenko B2", "events": b.b2_numerator, "total": b.b2_denominator,
+                        "tag": "Track B"} if joins else None)
+    overrides = scenario_overrides_from_track_c(c)
+    base = replace(BASE, **{k: v for k, v in overrides.items() if k != "prevalence_tcga"}).validate()
+    out: dict = {
+        "label": "REAL inputs; exploratory. Not blind to Track B/C results (see the lock file)",
+        "registration_url": inputs.lock.registration_url, "git_tag": inputs.lock.git_tag,
+        "track_a_sha256": track_a["sha256"], "track_b_sha256": b.sha256, "track_c_sha256": c.sha256,
+        "seed": seed, "reps": reps, "track_b_exposure": b.exposure_status,
+        "transport": pooled, "b2_joins_transport": joins,
+        "c0_lower_bounds_on_label_error": c.c0_lower_bounds,
+        "scenario_overrides_from_track_c": overrides,
+        "assumed_not_from_tracks": {k: getattr(base, k) for k in (
+            "beta_age", "beta_mgmt", "beta_kps", "baseline_median_weeks", "death_share", "diff_horizon_weeks")},
+        "q3_closed_form": q3_closed_form_table(), "enrolment": enrolment_table(),
+        "rna_label_jeffreys_priors": jeffreys_priors(track_a),
+    }
+
+    pfp_rows = transport_pfp_quantiles(pooled["dersimonian_laird"]["pooled_logit"], seed)
+    out["transport_pfp_quantiles"] = pfp_rows
+    jobs = [(replace(base, name="q1_transport", hr=hr, p_fp=pfp, adjusted=adj), f"transport tau={r['tau']} {q}", reps, seed)
+            for r in pfp_rows for q, pfp in zip(("q10", "q50", "q90"), r["p_fp_q10_q50_q90"])
+            for hr in (1.0, 1.5, 2.0) for adj in (False, True)]
+    jobs += [(replace(base, name="q1_onset", hr=hr, onset_shares=shares, adjusted=adj), f"onset {nm}", reps, seed)
+             for nm, shares in PLAN_ONSET_SCENARIOS.items() for hr in (1.0, 1.5, 2.0) for adj in (False, True)]
+    if b.b2_by_mgmt is not None:
+        route = mgmt_route_scenario(b.b2_by_mgmt, c.covariates["mgmt_methylated_by_cdkn2a"], seed)
+        out["mgmt_route_scenario"] = route
+        pu = route["psp_share_unmethylated"]
+        if pu > 0:
+            jobs += [(replace(base, name="q1_mgmt_route", hr=hr, p_fp=pu, fp_rr_mgmt=route["psp_share_methylated"] / pu,
+                              correlation_scale=scale, adjusted=adj), f"mgmt route scale={scale}", reps, seed)
+                     for scale in (0.0, 0.5, 1.0) for hr in (1.0, 1.5, 2.0) for adj in (False, True)]
+    out["q1_forward"] = q1_forward_grid(reps, seed + 3, base, workers)
+    out["q1_scenarios"] = _parallel_map(_q1_job, jobs, workers)
+
+    events = [r["events"] for r in out["q3_closed_form"] if r["prevalence"] == 0.57 and r["se"] == r["sp"]]
+    mechs = (core_mechanisms(base) + pairwise_mechanisms(base)
+             + q3_corner_mechanisms(int(min(events)), int(max(events)), base))
+    out["ademp"] = _parallel_map(_mechanism_job, [(m, reps, seed + 100 + i) for i, m in enumerate(mechs)], workers)
+    out["ademp_gates"] = {"bias_gate_d7": bias_gate_d7(out["ademp"]), "coverage_gate": coverage_gate(out["ademp"])}
+
+    q3_jobs = [(lo, hi, 0.57, acc, cond, reps, seed + 4, (0.8, 1.0, 1.25), 0, base)
+               for lo, hi in LITERATURE["q3_hr_pairs"] for acc in LITERATURE["q3_accuracy_grid"]
+               for cond in Q3_CONDITIONS]
+    out["q3_simulation"] = _parallel_map(_q3_job, q3_jobs, workers)
+    out["q2"] = {"run": False, "reason": "plan 6.5: the registered bias and coverage gates failed on synthetic data; "
+                                         "also no published row has extracted events and adjustment set"}
+    out["skipped"] = [
+        "ADEMP with PBA draws (about 104 CPU-hours projected; 42 for the 25 core)",
+        "Q3 with PBA draws (about 583 CPU-hours projected): Q3 uses known bias parameters, so it is not marginal "
+        "over the priors as plan 6.3 defines, and has no 10th/90th prior-quantile version",
+        "Q2 (plan 6.5)",
+        "B2 as a direct p_FP scenario: no published PFS row has the criteria fields extracted, so the frozen "
+        "row-matching rule sends every row to the transport prior",
+        "Track C hazard ratios (C2): the plan gives them no role here, so they are not read or corrected",
+    ]
+    out["caveat_p_fp"] = ("Radbruch, Kong, Linhares and B2 are shares among flagged patients or first suspicious "
+                          "visits; the simulator's p_FP is a per-patient probability. Using one for the other is an "
+                          "assumption of the plan, not a measurement.")
+    out["wall_seconds"] = time.perf_counter() - t0
+    return out
 
 
 def manifest(root: Path = PROJECT_ROOT) -> dict:
-    return {rel: sha256_file(root / rel) for rel in MANIFEST_FILES if (root / rel).exists()}
+    return {rel: sha256_lf(root / rel) for rel in MANIFEST_FILES if (root / rel).exists()}
 
 
 def main(argv=None) -> int:
@@ -641,8 +752,10 @@ def main(argv=None) -> int:
         print(json.dumps(manifest(), indent=1))
         return 0
     if args.real:
-        out = run_real()
         path = args.out or OUTPUT_DIR / f"integration_qba_real_{_dt.date.today():%Y-%m-%d}.json"
+        if path.exists():
+            raise SystemExit(f"{path} exists; the locked real run is run once and never overwritten")
+        out = run_real(workers=args.workers)  # repetitions and seed are fixed by the lock
         path.write_text(json.dumps(out, indent=1, default=_json_default), encoding="utf-8")
         print(f"wrote {path}")
         return 0
