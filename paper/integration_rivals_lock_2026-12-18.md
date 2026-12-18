@@ -16,3 +16,5 @@ Pass rules (v3):
 4. No |estimate| > 3.
 
 Not compared: exact Oh/Boe without a validation subset (they need one); BayesSenMC (same likelihood family).
+
+- Run 1 was killed because the user restarted the computer (no npz or json written, no result seen). Rerun unchanged, same seeds.
