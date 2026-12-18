@@ -1,0 +1,16 @@
+# G-SAM · blinded feasibility decision
+
+**Hold validation.** The [aggregate audit](../output/trackA_gsam_schema_2026-12-18.json) used headers, the identifier key, capture designs and the public RNA submission roster. No segment rows or RNA measurements were inspected. No individual identifiers or supplied files belong in Git.
+
+## What is resolved
+
+- [Archive schema](../output/trackA_gsam_schema_2026-12-18.json). All 324 CNS files contain segment log ratios and ancillary fields. None has an absolute copy-number field. The 172 patient identifiers include multiple resections.
+- [Linkage](../output/trackA_gsam_schema_2026-12-18.json). Following the authors' [metadata code](https://github.com/yhoogstrate/gsam/blob/5b2d5bf42349f3f12b66b710c37cd585a946e6a8/scripts/load_G-SAM_metadata.R), join the segment stem to PD_ID and donor_ID to the [RNA sample alias](https://github.com/yhoogstrate/gsam/blob/5b2d5bf42349f3f12b66b710c37cd585a946e6a8/ega/Submit%20sequence%20reads%20and%20experiments.tsv). R1 has 159 segment files for 157 distinct aliases with RNA. Of these, 127 have one file and one run. Neither count establishes primary eligibility. Multiple runs may be technical. The RNA analysis code tracks -new separately and the submission aliases omit that suffix. Require a run-level key or custodian confirmation before assigning tissue matches.
+- [Geometry](../output/trackA_gsam_schema_2026-12-18.json). For [GRCh37 Ensembl CDKN2A](https://grch37.ensembl.org/Homo_sapiens/Gene/Summary?g=ENSG00000147889), 7 targets cover 1,640 of 27,550 bases. Even with the background interval the design leaves 7,645 bases outside bins. Segment inference can bridge gaps. Coverage and breakpoint confidence require separate evidence. GRCh37 annotation also requires harmonization with the original GRCh38 endpoint.
+- [Published methods](https://orca.cardiff.ac.uk/id/eprint/157878/1/PIIS1535610823000478.pdf#page=21) and [purity code](https://github.com/yhoogstrate/gsam/blob/5b2d5bf42349f3f12b66b710c37cd585a946e6a8/scripts/analysis_tumor_percentage_using_cn_data_GSAM.R) use large segments to estimate tumor content. The [artificial example](../output/trackA_gsam_schema_2026-12-18.json) gives log2 ratio −0.415 for both zero copies at 25% purity and one at 50%. Inverting the ratio alone is ambiguous. [CNVkit calling](https://cnvkit.readthedocs.io/en/latest/pipeline.html#call) requires additional assumptions. The publication does not establish calibrated focal zero-copy calls from this export.
+
+## Next decision
+
+Ask for the availability of independently validated DNA calls or a custodian-side determination of full-gene loss, plus the RNA batch linkage. If available, request only assay provenance and aggregate counts first. Verify comparable reference states, minimum coverage, mixed and uncertain calls, pretreatment status, patient separation, RNA preprocessing compatibility and permitted access before a fresh protocol. If no validated reference exists, stop this confirmation route. Never derive truth from the RNA predictor or treat generic panel loss as whole-gene zero.
+
+Reproduce with the original virtual environment and -W ignore on src/trackA_gsam_schema.py with the local download directory as its sole argument. Only the public roster is fetched.
