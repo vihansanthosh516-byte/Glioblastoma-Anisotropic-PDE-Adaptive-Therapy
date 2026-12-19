@@ -1,0 +1,7 @@
+# Mathur spatial feasibility only
+
+[Aggregate design audit](../output/trackA_mathur_design_2026-12-19.json) of [Mathur et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC10832360/) supplement S1, sheet B. Of 95 RNA flags, 93 rows have radial distance and purity across 10 patients. Every patient supports separate intercept, distance and purity terms with residual degrees of freedom. Restricting the adjustment to numeric pathology estimates leaves 86 observations across those same 10 patients. Flags cannot establish RNA quality or access. The independent sample size is patients, not biopsies.
+
+The [authors' repository](https://github.com/radhikamathur/3DSpatiallyMappedGBMs/tree/ce70bad91c5c967212998426b1bca14fc7b50092) contains analysis and app code. I found no standalone expression matrix there. The article lists EGA for sequencing data. Verify permissions, processed RNA identifiers and assay QC before considering use.
+
+Distance and purity were already studied. A future exploratory analysis would need an independently specified RNA signature and direction. Estimate patient-specific distance slopes with purity adjustment, weight patients equally, show every slope and leave each patient out in turn. Repeat using histology and compare against unadjusted slopes on identical rows. Sampling location, composition and imperfect purity measurement can still explain a bulk association. This cannot establish malignant-cell behavior or validate whole-gene DNA loss. No change to A23.
