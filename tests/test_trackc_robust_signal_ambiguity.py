@@ -189,6 +189,21 @@ def test_each_model_gets_own_signal_conditioned_filter_and_scan_updates():
         assert np.any(pf.logw != original)
 
 
+def test_matched_no_signal_control_skips_signal_but_keeps_same_planner():
+    """Bug doc C-2: use_signal=False leaves every model filter at the common prior."""
+    on, off = _policy(_models()), SignalAmbiguityBeliefMPC(
+        _observations(), model_parameters=_models(), use_signal=False, scan_every=1, budget=2,
+        n_particles=64, prediction_particles=4, forecast_cycles=1)
+    on.reset({"sigma": np.full(2, 0.2)}, np.random.default_rng(31))
+    off.reset({"sigma": np.full(2, 0.2)}, np.random.default_rng(31))
+    assert type(on) is type(off) and len(off.model_filters) == 3
+    assert any(np.any(pf.logw != 0.0) for pf in on.model_filters)
+    first = off.model_filters[0].logw
+    for pf in off.model_filters:
+        np.testing.assert_array_equal(pf.logw, first)
+        np.testing.assert_array_equal(pf.theta["f0"], off.model_filters[0].theta["f0"])
+
+
 def test_one_model_matches_fixed_signal_mpc_on_same_random_stream():
     model = _models()[1]
     observations = _observations()

@@ -846,8 +846,13 @@ def run_shared_policy_world(
     filter_ranges=None,
     include_single_signal_controls: bool = False,
     earf_model_parameters=None,
+    include_matched_no_signal: bool = False,
 ) -> dict:
     """Run a three-cohort development comparison in one virtual world.
+
+    include_matched_no_signal (bug doc C-2, 2026-12-20): add finite_set_minimax_no_signal_mpc, the SAME
+    minimax planner and models with the signal likelihood skipped, plus matched no-signal contrasts.
+    Off by default so historical runs are unchanged.
 
     filter_ranges: particle-filter prior for every filter-based arm. None keeps the
     historical behavior (INTEGRATED_BELIEF_RANGES for MPC arms, legacy priors for
@@ -868,6 +873,8 @@ def run_shared_policy_world(
         raise ValueError("minimax primary contrast requires the finite-set controllers")
     if include_single_signal_controls and not include_ambiguity_controller:
         raise ValueError("single-signal controls require the finite-set controllers")
+    if include_matched_no_signal and not include_ambiguity_controller:
+        raise ValueError("matched no-signal control requires the finite-set controllers")
     n_selection = _validate_scenarios(selection_scenarios, "selection_scenarios")
     n_calibration = _validate_scenarios(calibration_scenarios, "calibration_scenarios")
     n_evaluation = _validate_scenarios(evaluation_scenarios, "evaluation_scenarios")
@@ -1040,6 +1047,14 @@ def run_shared_policy_world(
                     **deepcopy(common_mpc),
                 )
             )
+            if include_matched_no_signal:
+                # Bug doc C-2: same minimax planner and models, signal likelihood skipped.
+                policies_for_signals["finite_set_minimax_no_signal_mpc"] = (
+                    ambiguity_module.SignalAmbiguityBeliefMPC(
+                        signal_observations, model_parameters=models, use_signal=False,
+                        **deepcopy(common_mpc),
+                    )
+                )
             if include_single_signal_controls:
                 # Single-channel controls: same models and prior, one signal channel only.
                 for channel in ("molecular", "mri"):
@@ -1181,6 +1196,13 @@ def run_shared_policy_world(
                              ("earf_vs_no_signal", "no_signal_mpc")):
             paired_contrasts[key] = make_paired_contrast(
                 "earf_minimax_mpc", control, f"earf_minimax_mpc minus {control}")
+    if include_matched_no_signal:
+        matched = "finite_set_minimax_no_signal_mpc"
+        paired_contrasts["combined_vs_matched_no_signal"] = make_paired_contrast(
+            "finite_set_minimax_mpc", matched, f"finite_set_minimax_mpc minus {matched}")
+        if earf_model_parameters is not None:
+            paired_contrasts["earf_vs_matched_no_signal"] = make_paired_contrast(
+                "earf_minimax_mpc", matched, f"earf_minimax_mpc minus {matched}")
     primary = paired_contrasts[primary_contrast]
     if primary["robust_utility_difference"].shape != (n_evaluation,):
         raise ArithmeticError("primary paired contrast does not match the evaluation cohort")

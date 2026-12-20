@@ -36,3 +36,10 @@ Lock file names are in `paper/`. Lock-to-test match for rows 1–2 was not re-ch
 They are weak evidence of a real-world gain.
 
 Source of all bug IDs: `paper/BUG_DOC_2026-12-19.md`.
+
+## Update 2026-12-20: test 10 (Phase 5, PBA interval) — FAIL
+Lock `paper/integration_phase5_lock_2026-12-20.md`; output `output/integration_phase5_test_2026-12-20.json` (local only).
+Fair generator (estimated Se/Sp, misspecification, dropout). Ours (PBA interval): coverage 0.932 correct / 0.958 misspec,
+min cell 0.90, width 0.97, 0 failed. MC-SIMEX 0.901 / 0.900 and rc 0.911 / 0.936 NOT valid. logF22 0.933 / 0.949,
+min 0.907 IS valid and narrower, so rule 3 failed. Score now: 10 tests, 2 PASS, 8 FAIL.
+Lesson: our interval is valid under a fair, misspecified world, but so is logF22 (our own code). No unique win.

@@ -129,8 +129,11 @@ class SignalAmbiguityBeliefMPC(_MPC.RobustBeliefMPC):
         model_parameters,
         mri_template=None,
         channels=("molecular", "mri"),
+        use_signal=True,
         **kwargs,
     ):
+        # use_signal=False: matched no-signal control (same minimax planner, signal likelihood skipped).
+        self.use_signal = bool(use_signal)
         self.signal_channels = tuple(sorted(frozenset(channels)))
         if not self.signal_channels or set(self.signal_channels) - {"molecular", "mri"}:
             raise ValueError("channels must be a nonempty subset of ('molecular', 'mri')")
@@ -183,7 +186,8 @@ class SignalAmbiguityBeliefMPC(_MPC.RobustBeliefMPC):
                 raise ArithmeticError("signal likelihood has the wrong shape")
             if not np.isfinite(signal_log_likelihood).all():
                 raise ArithmeticError("signal likelihood contains non-finite values")
-            particle_filter.logw += signal_log_likelihood
+            if self.use_signal:
+                particle_filter.logw += signal_log_likelihood
             filters.append(particle_filter)
         self.model_filters = filters
         self.pf = self.model_filters[0]
