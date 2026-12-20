@@ -17,6 +17,11 @@ OUT = L.OUTPUT / "integration_phase5_test_2026-12-20.json"
 NPZ = L.OUTPUT / "integration_phase5_rows.npz"
 
 
+def job(a):
+    P4.REPS = 150  # set inside each worker (Windows spawn re-imports P4 with REPS 60)
+    return P4.job(a)
+
+
 def wald(arr, b, v, bb, C, R):
     e, s = arr[:, :, b].ravel(), np.sqrt(np.abs(arr[:, :, v].ravel()))
     return H.coverage(e - H.Z * s, e + H.Z * s, bb).reshape(C, R).mean(axis=1)
@@ -30,7 +35,7 @@ def main():
     if OUT.exists() or NPZ.exists():
         raise SystemExit("already used")
     with ProcessPoolExecutor(max_workers=7) as ex:
-        arr = np.array(list(ex.map(P4.job, [(c, P4.SEED + i) for i, c in enumerate(P4.CELLS)])))
+        arr = np.array(list(ex.map(job, [(c, P4.SEED + i) for i, c in enumerate(P4.CELLS)])))
     np.savez_compressed(NPZ, arr=arr)
     C, R = arr.shape[:2]
     bb = np.repeat([c[0] for c in P4.CELLS], R)
