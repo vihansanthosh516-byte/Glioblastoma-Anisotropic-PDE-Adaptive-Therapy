@@ -127,3 +127,12 @@ def write_hash(path: Path, note: str = "") -> str:
     with HASHES.open("a") as f:
         f.write(f"- {date.today().isoformat()} `{Path(path).relative_to(ROOT).as_posix()}` {h} {note}\n")
     return h
+
+
+def mle(arr):
+    """Unshrunk profile MLE (argmax of the fine curve), clipped to [-3, 3]. Bug doc N7."""
+    fz, ok = _curves(arr)
+    return np.where(ok, np.clip(L.FINE[np.argmax(fz, axis=1)], -3, 3), np.nan)
+
+
+REGISTRY["mle"] = lambda arr, se, sp: mle(arr)
