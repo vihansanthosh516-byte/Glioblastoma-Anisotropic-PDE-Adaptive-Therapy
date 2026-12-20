@@ -23,3 +23,23 @@ the simulator is not edited. ASSUMED mechanism; drift is not measured.
 - Also report the drift values of those worlds, and the landmark HR distribution vs drift (does drift move lm_hr toward 1?).
 - Weakest points: one more free axis makes fitting easier (more worlds can match by chance); drift is an assumed
   mechanism; targets are medians and two HRs, not full survival curves; no radiotherapy in the model.
+
+## Result (2026-12-20, dev seeds; SIMULATION; exploratory)
+Verdict by the pre-registered rule: **PARTIAL (2 worlds)**.
+| | mixture (old) | mixture_drift (new) |
+|---|---|---|
+| kept (median anchor) | 110 / 500 | 120 / 500 |
+| landmark 12-vs-6 ok | 14 / 110 | 56 / 120 |
+| controlled (both controls) | 11 | 45 |
+| strictly MGMT-anchored | 5 | 2 |
+| kept + controlled + MGMT-anchored | **0** | **2** (worlds 5 and 284) |
+Sources: `output/trackc_stage2_C_calibration_mixture_drift/results.json`,
+`output/trackc_stage2_D_negative_controls_mixture_drift/controls.csv`,
+`output/trackc_stage2_K_stratified_anchor_mixture_drift/results.json`; old: `..._mixture/`.
+- World 5: drift 0.157, q 0.354, dose-dense HR 0.921, landmark HR 0.895. World 284: drift 0.094, q 0.302, 0.911, 0.812.
+- Drift moves the landmark HR toward the trial value, monotonically (kept worlds, by drift bin):
+  0-0.05: mean lm HR 0.44 (7% ok); 0.05-0.10: 0.51 (26%); 0.10-0.15: 0.65 (42%); 0.15-0.20: 0.73 (65%); 0.20-0.25: 0.82 (86%).
+- The binding constraint is now MGMT: unmethylated median ok 17/120, q ok 10/120 (methylated ok 111/120).
+Weakest points: one more free axis (fits by chance are easier); drift assumed, not measured; 2 worlds is thin;
+targets are medians and two HRs only; no radiotherapy; drift range [0, 0.25] may be too narrow (pass rate still
+rising at 0.25), but widening it now would be a post-hoc change and needs its own pre-registration.

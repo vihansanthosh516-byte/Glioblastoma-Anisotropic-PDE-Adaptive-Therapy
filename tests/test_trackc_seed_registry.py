@@ -83,7 +83,7 @@ def test_check_free_accepts_reserved_block_only_for_its_purpose():
     noise = tuple(reserved["noise_keys"][0])
     assert reg.check_free(scenario=scen, noise=noise, purpose="stage2_dev") == []
     probe = (scen[0], min(scen[0] + 1, scen[1]))
-    assert reg.check_free(scenario=probe, noise=(1895000, 1895000),
+    assert reg.check_free(scenario=probe, noise=(1896000, 1896000),
                           purpose="stage2_dev") == []                  # a free dev block no configuration uses
     # the dev block cannot be spent as a sealed block, and vice versa
     assert reg.check_free(scenario=scen, purpose="stage3_sealed")

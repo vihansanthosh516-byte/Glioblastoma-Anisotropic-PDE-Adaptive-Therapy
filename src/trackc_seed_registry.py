@@ -362,6 +362,18 @@ ENTRIES = [
                 "bootstrap key 2630100, filter seeds 20263200-20263299 (policy stream). Synthetic parameter "
                 "recovery only; no controller, no utility, no policy outcomes.",
            policy=[(20263200, 20263299)]),
+    _entry("192", "Stage 2C calibration of the mixture_drift configuration", "dev_used", [(20262080, 20262081)],
+           [(1895000, 1895000)], [("output/trackc_stage2_C_calibration_mixture_drift/results.json", "20262080")],
+           note="Dev run 2026-12-20 (paper/trackc_calibration_drift_plan_2026-12-20.md). Worlds LHS seed 20262080, "
+                "patients seed [20262081, world index], noise key [1_895_000, chunk]."),
+    _entry("193", "Stage 2D negative controls of the mixture_drift configuration", "dev_used", [(20262082, 20262082)],
+           [(1895100, 1895100)], [("output/trackc_stage2_D_negative_controls_mixture_drift/results.json", "20262082")],
+           note="Dev run 2026-12-20. Patients seed [20262082, world index], noise key [1_895_100, world index]."),
+    _entry("201", "Stage 2K stratified MGMT anchor of the mixture_drift configuration", "dev_used",
+           [(20262087, 20262087)], [(1895400, 1895400)],
+           [("output/trackc_stage2_K_stratified_anchor_mixture_drift/results.json", "20262087")],
+           note="Dev run 2026-12-20. Patients seed [20262087, world index], noise key [1_895_400, world index]. "
+                "Seeds 20262083-20262086 and noise 1_895_200-1_895_300 stay unspent."),
 ]
 ENTRIES.append(_reserved_stage2_dev(ENTRIES))
 ENTRIES.append(_entry("restart", "Stage 3 sealed run (restart plan)", "reserved", [(20262300, 20262499)],
