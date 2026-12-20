@@ -43,3 +43,13 @@ Sources: `output/trackc_stage2_C_calibration_mixture_drift/results.json`,
 Weakest points: one more free axis (fits by chance are easier); drift assumed, not measured; 2 worlds is thin;
 targets are medians and two HRs only; no radiotherapy; drift range [0, 0.25] may be too narrow (pass rate still
 rising at 0.25), but widening it now would be a post-hoc change and needs its own pre-registration.
+
+## Round 2 (pre-registered 2026-12-20, before the run)
+Diagnosis from round 1 (`output/trackc_stage2_K_stratified_anchor_mixture_drift/results.json`): non-responder median
+q50 118 d (target 155-186 d); q median 0.41 (target Wilson 0.289-0.356). Slow pooled anchor + fast non-responders
+forces q up.
+Change: family `mixture_drift_q` = round-1 axes, but q in [0.289, 0.356] (the MGMT-methylated share of RTOG 0525,
+Wilson 95% of 245/762, `MGMT_METHYLATED_FRACTION_CI`; data, not a free fit) and drift in [0, 0.40].
+Seeds 20262088-20262095, noise keys 1_897_000-1_897_400 (fresh). Same three stages, same rules:
+WORKS >= 3 worlds kept + controlled + strictly MGMT-anchored; PARTIAL 1-2; FAILS 0.
+Note: q_ok becomes nearly automatic by construction; the real test is unmeth_ok and meth_ok together with both controls.

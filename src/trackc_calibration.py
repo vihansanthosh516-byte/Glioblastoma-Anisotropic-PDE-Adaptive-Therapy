@@ -56,7 +56,12 @@ MIX_AXES = (("log_r_shift", -0.7, 0.9), ("log_m_scale_non", float(np.log(0.02)),
 # Mixture + per-course efficacy drift (2026-12-20, paper/trackc_calibration_drift_plan_2026-12-20.md): each treated
 # course multiplies the kill strength m by (1 - drift); simulator mechanism src/trackc_sim.py (scen["drift"]). ASSUMED.
 MIX_DRIFT_AXES = MIX_AXES + (("drift", 0.0, 0.25),)
-FAMILY_AXES = {"single": AXES, "mixture": MIX_AXES, "mixture_drift": MIX_DRIFT_AXES}
+# Round 2: q fixed to the MGMT-methylated share (Wilson 95% of 245/762 = MGMT_METHYLATED_FRACTION_CI below) and
+# drift widened to [0, 0.40]. Pre-registered in paper/trackc_calibration_drift_plan_2026-12-20.md (Round 2).
+MIX_DRIFT_Q_AXES = tuple(a for a in MIX_AXES if a[0] != "q") + (("q", 0.28932646954699887, 0.35550863718994336),
+                                                                 ("drift", 0.0, 0.40))
+FAMILY_AXES = {"single": AXES, "mixture": MIX_AXES, "mixture_drift": MIX_DRIFT_AXES,
+               "mixture_drift_q": MIX_DRIFT_Q_AXES}
 SCAN_TIMES = (84, 168, 252, 336, 504)
 
 
@@ -153,6 +158,10 @@ CONFIGS = {
                           world_seed=20262080, patient_seed=20262081, noise_c=1_895_000, d_seed=20262082,
                           noise_d=1_895_100, e_eval_seed=20262083, e_sel_seed=20262084, noise_e=1_895_200,
                           i_seed=20262085, noise_i=1_895_300, j_seed=20262086, k_seed=20262087, noise_k=1_895_400),
+    "mixture_drift_q": dict(family="mixture_drift_q", suffix="_mixture_drift_q", extra_variants=True, std_courses=6,
+                            world_seed=20262088, patient_seed=20262089, noise_c=1_897_000, d_seed=20262090,
+                            noise_d=1_897_100, e_eval_seed=20262091, e_sel_seed=20262092, noise_e=1_897_200,
+                            i_seed=20262093, noise_i=1_897_300, j_seed=20262094, k_seed=20262095, noise_k=1_897_400),
 }
 STAGE_DIRS = {"C": "trackc_stage2_C_calibration", "D": "trackc_stage2_D_negative_controls",
               "E": "trackc_stage2_E_regime_map", "I": "trackc_stage2_I_numerics",
