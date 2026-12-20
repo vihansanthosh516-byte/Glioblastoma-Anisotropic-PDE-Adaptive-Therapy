@@ -280,7 +280,7 @@ def main():
     res.update({"script": "192_trackc_calibration",
                 "label": "SIMULATION; DEVELOPMENT seeds only; exploratory; calibration of the standard arm only",
                 "protocol": protocol, "protocol_sha256": manifest["protocol_sha256"],
-                "weakest_points": WEAKEST + (MIXTURE_WEAKEST if cfg["family"] == "mixture" else [])
+                "weakest_points": WEAKEST + (MIXTURE_WEAKEST if cfg["family"].startswith("mixture") else [])
                 + (MIX36_WEAKEST if cfg["std_courses"] == "mix36" else []),
                 "runtime_s": time.time() - t0})
     (OUT_DIR / "results.json").write_text(json.dumps(res, indent=2, default=float) + "\n", encoding="utf-8")

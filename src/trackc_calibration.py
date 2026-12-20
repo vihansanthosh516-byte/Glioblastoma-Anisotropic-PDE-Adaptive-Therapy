@@ -53,7 +53,10 @@ WORLD_KEYS = [a[0] for a in AXES] + ["mu", "nu"]
 # Mixture family: the kill-scale axis is the scale of the NON-responders; q is the responder fraction.
 MIX_AXES = (("log_r_shift", -0.7, 0.9), ("log_m_scale_non", float(np.log(0.02)), float(np.log(0.3))),
             ("log_f0_shift", -0.7, 2.3), ("B0_center", 0.12, 0.55), ("c", 0.0, 0.25), ("q", 0.1, 0.6))
-FAMILY_AXES = {"single": AXES, "mixture": MIX_AXES}
+# Mixture + per-course efficacy drift (2026-12-20, paper/trackc_calibration_drift_plan_2026-12-20.md): each treated
+# course multiplies the kill strength m by (1 - drift); simulator mechanism src/trackc_sim.py (scen["drift"]). ASSUMED.
+MIX_DRIFT_AXES = MIX_AXES + (("drift", 0.0, 0.25),)
+FAMILY_AXES = {"single": AXES, "mixture": MIX_AXES, "mixture_drift": MIX_DRIFT_AXES}
 SCAN_TIMES = (84, 168, 252, 336, 504)
 
 
@@ -102,6 +105,8 @@ def draw_patients(w, n, seed):
     scen = tc.draw_scenarios(n, seed, ranges=world_ranges(w))
     scen["mu"] = np.full(n, float(w["mu"]))
     scen["nu"] = np.full(n, float(w["nu"]))
+    if "drift" in w:
+        scen["drift"] = np.full(n, float(w["drift"]))
     if "q" in w:
         seq = [int(s) for s in seed] if np.iterable(seed) else [int(seed)]
         responder = np.random.default_rng(seq + [2]).random(n) < float(w["q"])
@@ -143,6 +148,11 @@ CONFIGS = {
                         world_seed=20261840, patient_seed=20261841, noise_c=1_892_000, d_seed=20261842,
                         noise_d=1_892_100, e_eval_seed=20261843, e_sel_seed=20261844, noise_e=1_892_200,
                         i_seed=20261845, noise_i=1_892_300, j_seed=20261846, k_seed=20261847, noise_k=1_892_400),
+    # 2026-12-20: mixture + per-course drift (calibration fix, paper/trackc_calibration_drift_plan_2026-12-20.md)
+    "mixture_drift": dict(family="mixture_drift", suffix="_mixture_drift", extra_variants=True, std_courses=6,
+                          world_seed=20262080, patient_seed=20262081, noise_c=1_895_000, d_seed=20262082,
+                          noise_d=1_895_100, e_eval_seed=20262083, e_sel_seed=20262084, noise_e=1_895_200,
+                          i_seed=20262085, noise_i=1_895_300, j_seed=20262086, k_seed=20262087, noise_k=1_895_400),
 }
 STAGE_DIRS = {"C": "trackc_stage2_C_calibration", "D": "trackc_stage2_D_negative_controls",
               "E": "trackc_stage2_E_regime_map", "I": "trackc_stage2_I_numerics",

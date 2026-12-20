@@ -161,7 +161,7 @@ def main():
     args = ap.parse_args()
     _smoke(args)
     cfg = cal.get_config(args.config)
-    if cfg["family"] != "mixture" or cfg.get("k_seed") is None:
+    if not cfg["family"].startswith("mixture") or cfg.get("k_seed") is None:
         sys.exit(f"config {cfg['name']!r} has no responder class, so there is no stratified check")
     OUT_DIR = cal.stage_dir("K", cfg, args.smoke)
     C_DIR, D_DIR = cal.stage_dir("C", cfg, args.smoke), cal.stage_dir("D", cfg, args.smoke)
