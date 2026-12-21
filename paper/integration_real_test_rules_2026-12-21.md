@@ -1,0 +1,66 @@
+# Rules for the real-data test (2026-12-21)
+
+**Status: rules fixed. The test must NOT be run yet.** The method slot is empty (see "Gate"). No LGG survival data were
+downloaded or read when these rules were written. Any later change goes in a dated note, before survival is opened.
+
+## Question
+A lab call for CDKN2A loss has errors. Does our method, given only the noisy call, get closer to the answer from the
+better call (WGS) than every existing method does, in the same real patients with real survival?
+
+## Why LGG and not GBM
+Simulated outcomes, `output/integration_real_test_power_2026-12-21.json` (80 runs per cell, SE of a share about 0.05):
+- GBM: naive is already close (mean distance 0.059 to 0.076 in log HR). No method separates from it. Earlier work in this
+  repo also opened TCGA-GBM outcomes. GBM is descriptive only.
+- LGG: the loss is rare (45 of 421 WGS samples with known purity), so false calls hurt more. If Sp is 0.912, MC-SIMEX is
+  closer than naive in 92% (log HR 1.0) and 95% (1.5) of runs. If Sp is 0.985, only 54% and 55%.
+- **Our current v10 blend would probably fail.** For log HR 1.0 and 1.5 it beats naive in 41% to 62% of runs at Sp 0.912,
+  and in 2% to 12% at Sp 0.96 or higher. It shrinks strong effects (bug doc N7).
+
+## Data
+- Patients: TCGA-LGG primary tumors with WGS, a GISTIC call from the same sample vial, known purity and ploidy, survival
+  time above 0, and complete age, grade and IDH status. One sample per patient (first barcode in sort order).
+- Better label (reference): WGS tumor copy number below 0.5, exactly as `src/integration_wgs_cdkn2a.py`.
+- Noisy label: GISTIC -2.
+- Endpoint: overall survival, so there is no false-progression term (p_fp = 0 for every method).
+- Covariates in every model: age (standardised), grade 3 vs 2, IDH-wildtype.
+- Planned source for GISTIC, survival and covariates: cBioPortal `lgg_tcga_pan_can_atlas_2018`. Not yet checked.
+- Stop rule: with fewer than 25 WGS losses or fewer than 60 deaths, the result is descriptive only.
+
+## What each method gets
+- The noisy label, survival, and covariates.
+- Se and Sp from a random 100-patient validation subset (Beta(1,1) posterior means). The same subset for every method.
+- This is repeated for 200 random subsets (seed 7_600_000_000). A failed fit counts as the distance of the naive method
+  or its own worst successful distance, whichever is larger.
+
+## Methods
+- Ours: one frozen method that passed the gate.
+- Rivals: naive Cox, MC-SIMEX, regression calibration (rc), logF22, generalized raking, validation-only Cox.
+- rc and logF22 are our own code. No outside package is installed (bug doc I-11).
+
+## Score
+Reference = Cox log HR with the WGS label, all patients. Distance = |method log HR - reference log HR|, averaged over the
+200 subsets.
+
+## PASS needs all three
+1. Ours has the smallest mean distance of all methods.
+2. In 500 patient bootstrap samples (seed 7_700_000_000, one new subset each, reference refitted), ours is closer than
+   the best rival from rule 1 in at least 90%.
+3. Rule 1 also holds with the purity-free WGS rule (raw log2 below -1).
+
+Rule 1 alone is "leaning", not a pass: with nine methods in the simulation, being closest by luck is common.
+
+## Gate: before any LGG survival data are opened
+1. Labels only: measure GISTIC Se and Sp against WGS in LGG.
+2. Freeze a candidate. Simulate with that Se/Sp, the real counts, log HR 0.5, 1.0 and 1.5, at least 200 runs per cell and
+   new seeds. The candidate must have the lowest mean distance averaged over the three cells, must never be more than 5%
+   worse than naive in any cell, and must be closer than naive in at least 75% of runs at log HR 1.0.
+3. Do a full prior-art search on the candidate and write what stays unverified.
+4. Commit and push the script and the frozen candidate.
+If no candidate passes, LGG survival stays closed.
+
+## Weakest points
+- One data set gives one answer. A pass is evidence, not proof.
+- WGS is not FISH. Its purity input comes from array data.
+- TCGA-LGG survival and CDKN2A are widely published. "Fresh" means not used in this repo, found by text search only.
+- The simulation assumes Se 0.923 (the GBM value) and label errors unrelated to purity. LGG values are not measured yet.
+- Prior ledger score is 2 passes and 8 fails. A pass here must be reported with all of them.

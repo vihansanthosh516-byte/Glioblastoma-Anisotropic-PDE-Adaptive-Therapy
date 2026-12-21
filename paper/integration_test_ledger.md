@@ -71,3 +71,8 @@ Script `src/integration_wgs_cdkn2a.py` (rules committed in ad22e5e before the co
 - Weakest points: WGS is not FISH. Purity comes from ABSOLUTE (array data), which favors ABSOLUTE and is not independent.
   Both tests use the same vial, so shared tissue errors are not seen. GBM only.
 - Meaning: less label error than assumed, so a correction has less to gain (bug doc M-2). Score unchanged: 2 PASS, 8 FAIL.
+
+## Update 2026-12-21: rules for a real-data test (not run)
+Rules `paper/integration_real_test_rules_2026-12-21.md`; simulation `src/integration_real_test_power.py`, output
+`output/integration_real_test_power_2026-12-21.json`. TCGA-LGG is the test set; its survival data are unopened. In the
+simulation the v10 blend is mostly worse than naive for strong effects at Sp 0.96 or higher, so it is not sent to the test.
