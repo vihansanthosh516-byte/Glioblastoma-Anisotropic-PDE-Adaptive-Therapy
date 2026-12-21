@@ -387,6 +387,9 @@ ENTRIES = [
     _entry("194", "Stage 2E regime map of the mixture_drift_q configuration", "dev_used", [(20262091, 20262092)],
            [(1897200, 1897200)], [("output/trackc_stage2_E_regime_map_mixture_drift_q/results.json", "20262091")],
            note="Dev run 2026-12-20, policy rerun on the calibrated worlds (plan paper/trackc_policy_rerun_plan_2026-12-20.md)."),
+    _entry("225", "Controller test timing check (world 119, N=4)", "dev_used", [(20262094, 20262094)], [],
+           [("output/trackc_controller_calibrated_2026-12-20/timing.json", "20262094")],
+           note="Timing only, outcomes not saved. Run seeds 20262093, 20262096-20262099 registered at the result commit."),
 ]
 ENTRIES.append(_reserved_stage2_dev(ENTRIES))
 ENTRIES.append(_entry("restart", "Stage 3 sealed run (restart plan)", "reserved", [(20262300, 20262489)],
