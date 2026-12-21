@@ -157,3 +157,25 @@ most; then the two-phase likelihood with the yes/no call.
 ## Update 2026-12-21: prior-art check for `impact_100_call`: NOT NEW
 The choice rule matches Tao, Zeng and Lin 2020 (Theorem 2, proportional hazards case). Details and the open points:
 `paper/integration_prior_art_targeted_check_2026-12-21.md`. LGG survival stays closed.
+
+## Update 2026-12-21: one limited try at the strong-effect gap: FAIL by the pre-set rule. Method search stops.
+Lock `paper/integration_gap_try_lock_2026-12-21.md` (6999620; frozen ae57a07). Script `src/integration_gap_try.py final`; output
+`output/integration_gap_try_final_2026-12-21.json` (local only). SIMULATED survival, real label errors, 240 runs per cell,
+budgets 50 and 100, log HR 0.5, 1.0, 1.5. Same estimator for all rules (raw signal + checked labels).
+
+| Choice rule | Mean distance | "info" minus this rule, 95% CI |
+|---|---|---|
+| **info (new: most information about the log HR, refitted in rounds)** | **0.0637** | - |
+| impact_seq (Tao, Zeng and Lin idea per patient, in rounds) | 0.0670 | [-0.0061, -0.0006] |
+| impact (same, one step) | 0.0770 | [-0.0166, -0.0102] |
+| unsure | 0.1050 | [-0.0463, -0.0364] |
+| Tao with strata (our code) | 0.1086 | [-0.0501, -0.0398] |
+| random | 0.1304 | [-0.0742, -0.0594] |
+
+- Rule: at least 10% below the best rival. Result: 4.9% below (difference excludes 0). FAIL.
+- The new rule had the lowest average, and the gain over the best rival is real in this simulation but small.
+- Practical result: with 100 chosen checks, "info" was closer than naive in 91% of runs, against 71% for 100 random checks.
+- Weakest points: same 421 label records throughout; our own code for every rival, and our Tao version uses 5 strata and a
+  greedy allocation, so their own software could do better; checks and reference both come from WGS; no interval
+  coverage tested; no full-text novelty check of the information formula was done.
+- Fresh-test score unchanged: 2 PASS, 8 FAIL. LGG survival is still closed.
