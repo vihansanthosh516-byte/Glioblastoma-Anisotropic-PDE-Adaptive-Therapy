@@ -97,3 +97,33 @@ Room to improve, SIMULATED outcomes (`src/integration_lgg_headroom.py`, `output/
   changed here; it may be too strict, and any change needs a dated note before survival is opened.
 - Weakest points: only 45 losses, so Se is uncertain. Raking was not in this run. The last column uses more information
   than MC-SIMEX and logF22 do. Simulated errors do not depend on purity or on the one-copy pattern.
+
+## Update 2026-12-21: simulation gate for candidate `signal_val`: FAIL (2 of 3 rules failed). LGG survival stays closed.
+Frozen in 56fb9cd before the run. Script `src/integration_pavl_gate.py gate`; output
+`output/integration_pavl_gate_2026-12-21.json` (local only). Real label errors, simulated survival, 240 runs per cell.
+This is a simulation gate, not one of the 10 fresh tests; that score stays 2 PASS, 8 FAIL.
+
+| Method | Mean distance (average of 3 cells) | Closer than naive at log HR 1.0 |
+|---|---|---|
+| signal_val_checked (sibling: signal model from checked patients only) | 0.1199 | 71% |
+| **signal_val (candidate)** | **0.1220** | **68%** |
+| yes/no call + checked labels in the likelihood | 0.1539 | 67% |
+| checked labels swapped in, plain Cox | 0.1773 | 66% |
+| purity version (PAVL, dropped) | 0.1900 | 61% |
+| CNVassoc-like (our code) | 0.2096 | 57% |
+| logF22 | 0.2096 | 61% |
+| naive | 0.2206 | - |
+| MC-SIMEX | 0.2229 | 55% |
+| v10 blend | 0.3230 | 13% |
+| raking / validation-only | 0.4061 / 0.5720 | 40% / 31% |
+
+- Rule 1 (lowest average) failed: its own sibling was 0.002 lower; the paired 95% intervals include 0 in all three cells.
+  The frozen candidate is not swapped after the fact.
+- Rule 2 (never 5% worse than naive) passed. Rule 3 (75% closer at log HR 1.0) failed with 68%.
+- Useful signal: the candidate had lower error than naive, MC-SIMEX, logF22 and the yes/no-call likelihood in all three
+  cells (paired 95% intervals exclude 0).
+- NOT NEW: CNVassoc (Subirana 2011, PMC3121578) models raw copy-number signal with censored outcomes and accepts outside
+  label probabilities. Zeng and Lin 2014 and Tao 2017 cover two-phase likelihoods with a costly covariate and cheap
+  surrogates. signal_val is close to a special case of these. Only abstracts were read for the last two.
+- Weakest points: development and gate used the same 421 label records; the CNVassoc, two-phase and rc rivals are our own
+  code, not the published packages; the candidate uses the raw signal, which MC-SIMEX and logF22 do not get.
