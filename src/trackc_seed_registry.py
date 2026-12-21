@@ -374,6 +374,16 @@ ENTRIES = [
            [("output/trackc_stage2_K_stratified_anchor_mixture_drift/results.json", "20262087")],
            note="Dev run 2026-12-20. Patients seed [20262087, world index], noise key [1_895_400, world index]. "
                 "Seeds 20262083-20262086 and noise 1_895_200-1_895_300 stay unspent."),
+    _entry("192", "Stage 2C calibration of the mixture_drift_q configuration", "dev_used", [(20262088, 20262089)],
+           [(1897000, 1897000)], [("output/trackc_stage2_C_calibration_mixture_drift_q/results.json", "20262088")],
+           note="Dev run 2026-12-20, round 2 of paper/trackc_calibration_drift_plan_2026-12-20.md."),
+    _entry("193", "Stage 2D negative controls of the mixture_drift_q configuration", "dev_used", [(20262090, 20262090)],
+           [(1897100, 1897100)], [("output/trackc_stage2_D_negative_controls_mixture_drift_q/results.json", "20262090")],
+           note="Dev run 2026-12-20, round 2."),
+    _entry("201", "Stage 2K stratified MGMT anchor of the mixture_drift_q configuration", "dev_used",
+           [(20262095, 20262095)], [(1897400, 1897400)],
+           [("output/trackc_stage2_K_stratified_anchor_mixture_drift_q/results.json", "20262095")],
+           note="Dev run 2026-12-20, round 2. Seeds 20262091-20262094 and noise 1_897_200-1_897_300 stay unspent."),
 ]
 ENTRIES.append(_reserved_stage2_dev(ENTRIES))
 ENTRIES.append(_entry("restart", "Stage 3 sealed run (restart plan)", "reserved", [(20262300, 20262499)],

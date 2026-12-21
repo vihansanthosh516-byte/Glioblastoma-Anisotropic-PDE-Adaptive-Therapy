@@ -53,3 +53,25 @@ Wilson 95% of 245/762, `MGMT_METHYLATED_FRACTION_CI`; data, not a free fit) and 
 Seeds 20262088-20262095, noise keys 1_897_000-1_897_400 (fresh). Same three stages, same rules:
 WORKS >= 3 worlds kept + controlled + strictly MGMT-anchored; PARTIAL 1-2; FAILS 0.
 Note: q_ok becomes nearly automatic by construction; the real test is unmeth_ok and meth_ok together with both controls.
+
+## Round 2 result (2026-12-20, dev seeds; SIMULATION; exploratory)
+Verdict by the pre-registered rule: **WORKS (8 worlds)**: 119, 217, 306, 307, 359, 366, 448, 471.
+| | mixture | mixture_drift (r1) | mixture_drift_q (r2) |
+|---|---|---|---|
+| kept (median anchor) | 110/500 | 120/500 | 114/500 |
+| landmark ok | 14 | 56 | 78 |
+| controlled | 11 | 45 | 68 |
+| strictly MGMT-anchored | 5 | 2 | 14 |
+| all checks | 0 | 2 | **8** |
+Sources: `output/trackc_stage2_{C_calibration,D_negative_controls,K_stratified_anchor}_mixture_drift_q/`.
+Drift of passing worlds spans 0.05 to 0.39 (e.g. 217: 0.050, landmark HR 0.786; 307: 0.391, 0.972) - the data
+do not pin drift down.
+Weakest points (keep with the result):
+- q_ok is true by construction now (q fixed to the MGMT share), so "strictly anchored" really tests the two
+  stratified medians. Unmethylated median is still the hardest target: ok in 17/114 kept worlds (non-responder
+  median q50 126 d vs target 155-186 d).
+- 8 of 500 worlds (1.6%); dev seeds only; no sealed check yet.
+- The calibration now uses a per-course drift that nobody has measured; drift is weakly identified.
+- Targets: one pooled median, two MGMT medians, two trial HRs. Not full survival curves; no radiotherapy.
+Next (needs its own pre-registration): sealed-seed replication of the 8-world set, and redo the Track C policy
+comparisons (scripts 194, 205) only on these calibrated worlds.
