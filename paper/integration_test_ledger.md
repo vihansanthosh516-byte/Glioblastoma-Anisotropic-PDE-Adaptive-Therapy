@@ -43,3 +43,13 @@ Fair generator (estimated Se/Sp, misspecification, dropout). Ours (PBA interval)
 min cell 0.90, width 0.97, 0 failed. MC-SIMEX 0.901 / 0.900 and rc 0.911 / 0.936 NOT valid. logF22 0.933 / 0.949,
 min 0.907 IS valid and narrower, so rule 3 failed. Score now: 10 tests, 2 PASS, 8 FAIL.
 Lesson: our interval is valid under a fair, misspecified world, but so is logF22 (our own code). No unique win.
+
+## Update 2026-12-21: return to Phase 4 — both options in fix plan 4.3 look closed (design data, not a test)
+Script `src/integration_qba_phase4_rules_check.py` on `output/integration_phase4_rows.npz` (16 cells, 60 reps, n 300).
+- Option (a), never more than 5% worse than naive in any cell AND best mean RMSE: no current method meets it. MC-SIMEX has
+  the best mean (0.217 vs naive 0.236) but its worst cell is 1.42x naive. The v10 blend is 0.219, worst cell 1.14x.
+- Option (b), a rule for which estimate to trust: "naive if |naive| < c, else the correction" was tuned in-sample.
+  Best case with MC-SIMEX is 0.216 vs 0.217 for MC-SIMEX alone (no gain). Any such rule that met the 5% limit had mean
+  RMSE 0.233 or more, close to naive.
+Weakest point: 60 reps per cell, only this one family of switch rules was tried, synthetic data, assumed Se/Sp.
+Score unchanged: 10 tests, 2 PASS, 8 FAIL.
