@@ -127,3 +127,29 @@ This is a simulation gate, not one of the 10 fresh tests; that score stays 2 PAS
   surrogates. signal_val is close to a special case of these. Only abstracts were read for the last two.
 - Weakest points: development and gate used the same 421 label records; the CNVassoc, two-phase and rc rivals are our own
   code, not the published packages; the candidate uses the raw signal, which MC-SIMEX and logF22 do not get.
+
+## Update 2026-12-21: simulation gate for `impact_100_call`: PASS (3 of 3 rules). LGG survival is still closed.
+Frozen in ddd2f12 before the run. Script `src/integration_target_check.py gate`; output
+`output/integration_target_check_gate_2026-12-21.json`. Real label errors, SIMULATED survival, 240 runs per cell. This is a
+simulation gate, not a fresh test; the fresh-test score stays 2 PASS, 8 FAIL.
+Method: check 30 random patients, then the 70 patients where the raw signal is unclear AND survival makes the label matter
+most; then the two-phase likelihood with the yes/no call.
+
+| Method (100 costly checks each, if any) | Mean distance | Closer than naive at log HR 1.0 |
+|---|---|---|
+| **impact choice, call likelihood (candidate)** | **0.0530** | **82%** |
+| "unsure" choice (active-inference idea), signal likelihood | 0.0722 | 83% |
+| random 100, signal likelihood (failed the last gate) | 0.1207 | 66% |
+| random 100, call likelihood | 0.1454 | 65% |
+| logF22 / MC-SIMEX / raking (random 100) | 0.2056 / 0.2320 / 0.3562 | 60% / 55% / 37% |
+| naive (no checks) | 0.2276 | - |
+
+- Paired 95% intervals against "unsure", random, logF22, MC-SIMEX, raking and naive exclude 0 in all three cells.
+- With 50 checks, impact choice + signal likelihood: 0.1019, against 0.1207 for 100 random checks. With 50 or fewer checks
+  the call likelihood does poorly, so the result depends on the budget.
+- NOT NEW as a general idea: Tao, Zeng and Lin 2020 (optimal two-phase designs); Han 2020 (survival, PMC8715910);
+  Shepherd 2023 (multi-wave validation); Zrnic and Candes 2024 (arXiv 2403.03208). Only abstracts were read.
+- Weakest points: second gate try; rule 1 was clarified before the run (it also passes the stricter reading); the same 421
+  label records were used in development; our own code for all rivals, and "impact" is our simple form of the published
+  designs, not their software; checked labels and the reference both come from WGS, so checking the right patients
+  brings the answer closer by construction; no intervals or coverage were tested, and the choice uses survival.

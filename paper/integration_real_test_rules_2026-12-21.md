@@ -90,3 +90,7 @@ model without the label); then the two-phase likelihood with the yes/no call and
 - Development seeds 8_100_000_000+; gate seeds 8_200_000_000+; 240 runs per cell; one run.
 - Not a new idea in general: Tao, Zeng and Lin 2020 (optimal two-phase designs), Han 2020 (survival), Zrnic and Candes 2024.
 - This is the second gate try. The same 421 label records were used in development.
+
+## Note 2026-12-21 (d): gate status
+`impact_100_call` passed gate rule set 2 (simulation). Gate step 3 is only partly done: abstracts were read, not full papers.
+Before survival is opened: finish step 3, and write how the 200 repeats work for this design (200 random pilots of 30).
