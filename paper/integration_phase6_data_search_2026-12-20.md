@@ -26,3 +26,8 @@ GLASS, Kinnersley 2025 WGS (403), CGGA: single CNV method, no reference pairing 
   the assumed 0.92/0.83, which would make correction matter LESS (bug doc M-2).
 - Next step that needs the user: request per-patient tables from the authors of lead 1 or 2 (outside contact,
   user approval required). No email was sent.
+
+## Correction 2026-12-21
+"No open per-patient dataset found" is too strong. GDC has open WGS copy-number segments and open SNP-array calls for the
+same patients: 161 TCGA-GBM and 235 TCGA-LGG (metadata counts only). WGS is not FISH, and sample match and CDKN2A call
+quality are not checked. Details: `paper/cdkn2a_paired_data_options_2026-12-21.md`.
