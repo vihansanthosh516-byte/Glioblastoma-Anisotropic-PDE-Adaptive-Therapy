@@ -58,6 +58,9 @@ def _policy(models):
 
 @pytest.mark.parametrize("probability", [0.5, 1.0])
 def test_multiple_models_share_missing_future_scans_across_patterns(monkeypatch, probability):
+    # Counts one call per (model, pattern): this checks the loop path. The batched path is
+    # checked against the loop by test_batched_forecast_matches_loop_exactly.
+    monkeypatch.setattr(_AMBIGUITY, "BATCHED_FORECAST", False)
     policy = SignalAmbiguityBeliefMPC(
         _observations(), model_parameters=_models(), scan_every=1, budget=2,
         n_particles=16, prediction_particles=4, forecast_cycles=2,
@@ -317,3 +320,37 @@ def test_model_input_order_does_not_change_policy_or_outcomes():
     np.testing.assert_array_equal(first_outcome["ttp_baseline"], second_outcome["ttp_baseline"])
     np.testing.assert_array_equal(first_outcome["ttp_rano"], second_outcome["ttp_rano"])
     np.testing.assert_array_equal(first_outcome["courses"], second_outcome["courses"])
+
+
+@pytest.mark.parametrize(
+    "stop_endpoint,miss", [("either", 0.0), ("observed_two_scan", 0.0), ("observed_two_scan", 0.5)]
+)
+def test_batched_forecast_matches_loop_exactly(monkeypatch, stop_endpoint, miss):
+    """Script 225 speed-up: the batched (model, pattern) forecast gives bit-identical
+    plans and outcomes to the original loop on the same seeds."""
+    scenarios = tc.draw_scenarios(3, seed=20261109)
+    observations = SignalObservations(
+        molecular_report=np.asarray([True, False, True]),
+        mri_score=np.asarray([0.4, -0.3, 0.1], dtype=float),
+    )
+    results = {}
+    for batched in (False, True):
+        monkeypatch.setattr(_AMBIGUITY, "BATCHED_FORECAST", batched)
+        policy = SignalAmbiguityBeliefMPC(
+            observations,
+            model_parameters=_models(),
+            scan_every=2,
+            budget=4,
+            n_particles=64,
+            prediction_particles=4,
+            forecast_cycles=4,
+            stop_endpoint=stop_endpoint,
+            assumed_future_scan_miss_probability=miss,
+        )
+        outcome = tc.simulate_two_endpoints(
+            scenarios, policy, seed=[20261109, 3], stop_endpoint=stop_endpoint, budget=4
+        )
+        results[batched] = (outcome, policy.plan.copy())
+    for key in ("ttp_baseline", "ttp_rano", "courses"):
+        np.testing.assert_array_equal(results[False][0][key], results[True][0][key])
+    np.testing.assert_array_equal(results[False][1], results[True][1])

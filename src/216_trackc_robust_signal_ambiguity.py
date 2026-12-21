@@ -35,6 +35,10 @@ def _load_sibling(name: str, filename: str):
 
 _MPC = _load_sibling("trackc_robust_signal_base_mpc", "208_trackc_robust_belief_mpc.py")
 
+# Script 225 speed-up (2026-12-21): score all (model, pattern) blocks in one batched forecast.
+# False restores the original per-model, per-pattern loop; both must give identical scores.
+BATCHED_FORECAST = True
+
 
 def maximin_action_index(model_action_values) -> int:
     """Choose action with greatest worst-case value; ties go to lowest index."""
@@ -237,6 +241,68 @@ class SignalAmbiguityBeliefMPC(_MPC.RobustBeliefMPC):
         finally:
             self.pf = previous
 
+    def _replan_scores_batched(self, rows, j, previous_nadir, uniforms, scores):
+        """Fill scores[model, pattern, row] in one forecast call over all (model, pattern)
+        blocks stacked on the draw axis. Every forecast step is elementwise per draw, and the
+        row mean is over the same 16 contiguous draws, so the scores equal the loop version."""
+        n_models, n_patterns = len(self.model_filters), self.patterns.shape[0]
+        n_draws = self.prediction_particles
+        blocks = n_models * n_patterns
+        S_parts, R_parts, nadir_parts, tb_parts, tr_parts = [], [], [], [], []
+        theta_parts = None
+        for model_index, particle_filter in enumerate(self.model_filters):
+            state = self._sample_from_filter(particle_filter, rows, uniforms=uniforms)
+            carrying_capacity = state["theta"]["B0"]
+            burden = state["S"] + state["R"]
+            t_base_now = np.where(burden >= tc.PROG_FACTOR * carrying_capacity, 0.0, np.nan)
+            if j > 0 and j % self.scan_every == 0:
+                threshold = tc.RANO_FACTOR * np.maximum(
+                    previous_nadir[model_index, :, None], tc.RANO_FLOOR * carrying_capacity
+                )
+                has_prior_nadir = np.isfinite(previous_nadir[model_index, :, None])
+                t_rano_now = np.where(has_prior_nadir & (burden >= threshold), 0.0, np.nan)
+            else:
+                t_rano_now = np.full(burden.shape, np.nan)
+            nadir_block = np.broadcast_to(
+                self.model_nadir_est[model_index, rows][:, None], burden.shape
+            )
+            if theta_parts is None:
+                theta_parts = {name: [] for name in state["theta"]}
+            for _ in range(n_patterns):
+                S_parts.append(state["S"])
+                R_parts.append(state["R"])
+                nadir_parts.append(nadir_block)
+                tb_parts.append(t_base_now)
+                tr_parts.append(t_rano_now)
+                for name, value in state["theta"].items():
+                    theta_parts[name].append(value)
+        stacked = {
+            "S": np.concatenate(S_parts, axis=1),
+            "R": np.concatenate(R_parts, axis=1),
+            "theta": {name: np.concatenate(v, axis=1) for name, v in theta_parts.items()},
+        }
+        on_blocks = np.repeat(
+            np.tile(self.patterns.astype(bool), (n_models, 1)).T[:, None, :], n_draws, axis=2
+        )  # (scan_every, 1, blocks * draws), block order = (model, pattern)
+        on_mask = np.broadcast_to(on_blocks, (self.scan_every, rows.size, blocks * n_draws))
+        saved = (self._planning_observation_noise, self._planning_scan_available)
+        try:
+            if saved[0] is not None:
+                self._planning_observation_noise = np.tile(saved[0], (1, blocks, 1))
+            if saved[1] is not None:
+                self._planning_scan_available = np.tile(saved[1], (1, blocks, 1))
+            utility = self._forecast_pattern(
+                stacked, rows, j, None,
+                np.concatenate(nadir_parts, axis=1),
+                np.concatenate(tb_parts, axis=1),
+                np.concatenate(tr_parts, axis=1),
+                on_mask=on_mask, return_draws=True,
+            )
+        finally:
+            self._planning_observation_noise, self._planning_scan_available = saved
+        means = np.ascontiguousarray(utility).reshape(rows.size, n_models, n_patterns, n_draws).mean(axis=3)
+        scores[...] = np.transpose(means, (1, 2, 0))
+
     def _replan(self, rows, j, nadir_prev):
         """Choose one shared plan using worst-case utility across signal models."""
         if rows.size == 0:
@@ -281,7 +347,9 @@ class SignalAmbiguityBeliefMPC(_MPC.RobustBeliefMPC):
             cycle=j,
             n_draws=self.prediction_particles,
         )
-        for model_index, particle_filter in enumerate(self.model_filters):
+        if BATCHED_FORECAST:
+            self._replan_scores_batched(rows, j, previous_nadir, uniforms, scores)
+        for model_index, particle_filter in enumerate(self.model_filters if not BATCHED_FORECAST else ()):
             self.pf = particle_filter
             state = self._sample_from_filter(particle_filter, rows, uniforms=uniforms)
             carrying_capacity = state["theta"]["B0"]

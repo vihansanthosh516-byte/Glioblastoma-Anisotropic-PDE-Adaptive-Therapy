@@ -242,8 +242,13 @@ class RobustBeliefMPC:
         }
         return state
 
-    def _forecast_pattern(self, state, rows, j, pattern, nadir_start, t_base_now, t_rano_now):
-        """Predict both endpoint times on one shared treatment path."""
+    def _forecast_pattern(self, state, rows, j, pattern, nadir_start, t_base_now, t_rano_now,
+                          *, on_mask=None, return_draws=False):
+        """Predict both endpoint times on one shared treatment path.
+
+        Batched use (script 225 speed-up): ``nadir_start`` may be 2-D (rows, draws),
+        ``on_mask`` (scan_every, rows, draws) replaces ``pattern`` per draw, and
+        ``return_draws`` returns per-draw utility instead of the row mean."""
         theta = state["theta"]
         S, R = state["S"].copy(), state["R"].copy()
         burden = S + R
@@ -251,7 +256,8 @@ class RobustBeliefMPC:
         ttp_base = t_base_now.copy()
         ttp_rano = t_rano_now.copy()
         courses = np.zeros_like(ttp_base, dtype=float)
-        nadir = np.minimum(nadir_start[:, None], B0)
+        nadir_start = np.asarray(nadir_start, dtype=float)
+        nadir = np.minimum(nadir_start if nadir_start.ndim == 2 else nadir_start[:, None], B0)
         observed_stopped = None
         observed_baseline = None
         observed_nadir = None
@@ -277,7 +283,7 @@ class RobustBeliefMPC:
 
         for h in range(self.forecast_cycles):
             cycle = j + h
-            on = bool(pattern[h % self.scan_every])
+            on = on_mask[h % self.scan_every] if on_mask is not None else bool(pattern[h % self.scan_every])
             if self.stop_endpoint == "observed_two_scan":
                 still_treat = ~observed_stopped
             elif self.stop_endpoint == "baseline":
@@ -337,6 +343,8 @@ class RobustBeliefMPC:
             tau=forecast_days,
             course_penalty=self.course_penalty,
         )
+        if return_draws:
+            return utility
         return utility.mean(axis=1)
 
     def _replan(self, rows, j, nadir_prev):
