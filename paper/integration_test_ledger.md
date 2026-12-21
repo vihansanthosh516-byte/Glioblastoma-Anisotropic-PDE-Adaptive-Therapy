@@ -153,3 +153,7 @@ most; then the two-phase likelihood with the yes/no call.
   label records were used in development; our own code for all rivals, and "impact" is our simple form of the published
   designs, not their software; checked labels and the reference both come from WGS, so checking the right patients
   brings the answer closer by construction; no intervals or coverage were tested, and the choice uses survival.
+
+## Update 2026-12-21: prior-art check for `impact_100_call`: NOT NEW
+The choice rule matches Tao, Zeng and Lin 2020 (Theorem 2, proportional hazards case). Details and the open points:
+`paper/integration_prior_art_targeted_check_2026-12-21.md`. LGG survival stays closed.
