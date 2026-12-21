@@ -15,3 +15,8 @@ Question: does a choice rule that updates with the current effect estimate beat 
 - At most two development versions (seeds 8_300_000_000+). If the final run fails, the search for a new Integration method
   stops, and the user decides about the real test with the published rule.
 - Survival is simulated. LGG survival stays closed. Label records are the same 421 used before.
+
+## Freeze note (before the final run)
+Both development versions are used. Version 1: 0.0681, version 2 (adds signal-model learning): 0.0681, best rival impact_seq
+0.0713 (`output/integration_gap_try_dev_v1_2026-12-21.json`, `output/integration_gap_try_dev_2026-12-21.json`). Neither met the 10% rule in development. The
+frozen candidate is `info` (version 2), as coded in `src/integration_gap_try.py`. No rule is changed.

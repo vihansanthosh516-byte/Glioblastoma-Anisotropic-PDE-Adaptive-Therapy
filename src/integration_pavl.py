@@ -88,6 +88,8 @@ def mixture(S, val=None, x=None, iters=300, lam=1.0, array=None, want=False):
         w = n / n.sum()
         if np.max(np.abs(np.r_[m, sd, w] - old)) < 1e-6:
             break
+    if want == "all":
+        return m, sd, w
     if want:
         return m, sd
     d = _norm(S[:, None], m, sd)
