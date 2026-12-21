@@ -69,3 +69,12 @@ If no candidate passes, LGG survival stays closed.
 Measured GISTIC error in LGG: Se 0.844, Sp 0.979 (`output/integration_lgg_labels_2026-12-21.json`). GISTIC IDs in cBioPortal
 do not name the vial. The array vial comes from the ABSOLUTE table, and must equal the WGS vial. The primary set has 421
 patients and 45 WGS losses, before the survival and covariate filters. No rule is changed. LGG survival is still closed.
+
+## Note 2026-12-21 (b): candidate frozen before its gate run
+Candidate `signal_val` (`src/integration_pavl.py`): a three-class normal mixture on the raw array log2 signal, fitted on all
+patients with the 100 checked labels fixed, then a latent-label hazard model with the checked labels known and a
+logF(2,2) penalty. Development used seeds 7_800_000_000+ and the TCGA-LGG label records
+(`output/integration_pavl_dev_2026-12-21.json`, `output/integration_pavl_labelcheck_2026-12-21.json`). A purity version and a
+GBM-trained version were tried and dropped. The gate uses new seeds (7_900_000_000+), 240 runs per cell, all rivals, one run.
+The gate rules are not changed. In development the candidate was closer than naive in 70% of runs at log HR 1.0, so rule
+"75%" may fail. The gate resamples the same 421 label records that development used, so it is not fresh for label errors.
