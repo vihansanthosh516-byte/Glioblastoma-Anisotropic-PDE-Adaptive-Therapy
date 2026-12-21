@@ -64,3 +64,8 @@ If no candidate passes, LGG survival stays closed.
 - TCGA-LGG survival and CDKN2A are widely published. "Fresh" means not used in this repo, found by text search only.
 - The simulation assumes Se 0.923 (the GBM value) and label errors unrelated to purity. LGG values are not measured yet.
 - Prior ledger score is 2 passes and 8 fails. A pass here must be reported with all of them.
+
+## Note 2026-12-21 (a): gate step 1 is done
+Measured GISTIC error in LGG: Se 0.844, Sp 0.979 (`output/integration_lgg_labels_2026-12-21.json`). GISTIC IDs in cBioPortal
+do not name the vial. The array vial comes from the ABSOLUTE table, and must equal the WGS vial. The primary set has 421
+patients and 45 WGS losses, before the survival and covariate filters. No rule is changed. LGG survival is still closed.

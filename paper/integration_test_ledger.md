@@ -76,3 +76,24 @@ Script `src/integration_wgs_cdkn2a.py` (rules committed in ad22e5e before the co
 Rules `paper/integration_real_test_rules_2026-12-21.md`; simulation `src/integration_real_test_power.py`, output
 `output/integration_real_test_power_2026-12-21.json`. TCGA-LGG is the test set; its survival data are unopened. In the
 simulation the v10 blend is mostly worse than naive for strong effects at Sp 0.96 or higher, so it is not sent to the test.
+
+## Update 2026-12-21: gate step 1 done, LGG label error measured (labels only, no survival data requested)
+Script `src/integration_lgg_labels.py`, output `output/integration_lgg_labels_2026-12-21.json`. GISTIC from cBioPortal, WGS
+from GDC, reference rules unchanged (ad22e5e). TCGA-LGG n 421, 45 WGS losses:
+Se 0.844 [0.712, 0.923], Sp 0.979 [0.959, 0.989]; 8 of 46 GISTIC losses are false; 7 of 45 real losses are missed, and
+GISTIC called all 7 a one-copy loss (-1). Other WGS rules: Se 0.826 to 0.875, Sp 0.971 to 0.982.
+
+Room to improve, SIMULATED outcomes (`src/integration_lgg_headroom.py`, `output/integration_lgg_headroom_2026-12-21.json`,
+240 runs per cell). Mean distance to the reference log HR, and share of runs closer than naive:
+
+| True log HR | naive | MC-SIMEX | logF22 | logF22, true Se/Sp given | logF22 + known labels of the 100 validated |
+|---|---|---|---|---|---|
+| 0.5 | 0.171 | 0.227 (42%) | 0.204 (47%) | 0.179 (52%) | 0.152 (55%) |
+| 1.0 | 0.213 | 0.212 (57%) | 0.207 (62%) | 0.170 (73%) | 0.151 (65%) |
+| 1.5 | 0.303 | 0.255 (66%) | 0.223 (72%) | 0.172 (83%) | 0.161 (77%) |
+
+- Best lead: use the true labels of the validated patients inside the model. This is a known idea, not a new method.
+- The gate asks for 75% closer than naive at log HR 1.0. Even with perfect Se/Sp, logF22 reaches 73%. The gate is NOT
+  changed here; it may be too strict, and any change needs a dated note before survival is opened.
+- Weakest points: only 45 losses, so Se is uncertain. Raking was not in this run. The last column uses more information
+  than MC-SIMEX and logF22 do. Simulated errors do not depend on purity or on the one-copy pattern.
