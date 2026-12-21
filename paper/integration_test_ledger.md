@@ -53,3 +53,21 @@ Script `src/integration_qba_phase4_rules_check.py` on `output/integration_phase4
   RMSE 0.233 or more, close to naive.
 Weakest point: 60 reps per cell, only this one family of switch rules was tried, synthetic data, assumed Se/Sp.
 Score unchanged: 10 tests, 2 PASS, 8 FAIL.
+
+## Update 2026-12-21: Se/Sp of array CDKN2A calls measured against WGS (a measurement, not a method test)
+Script `src/integration_wgs_cdkn2a.py` (rules committed in ad22e5e before the comparison); output
+`output/integration_wgs_cdkn2a_2026-12-21.json`. TCGA-GBM, same sample vial, WGS deletion = tumor copy number below 0.5.
+
+| Array call | n | Se [95% CI] | Sp [95% CI] |
+|---|---|---|---|
+| GISTIC | 281 | 0.923 [0.872, 0.954] | 0.912 [0.845, 0.951] |
+| ASCAT3 | 265 | 0.918 [0.865, 0.952] | 0.962 [0.907, 0.985] |
+| ASCAT2 | 276 | 0.945 [0.900, 0.971] | 0.964 [0.911, 0.986] |
+| ABSOLUTE | 281 | 0.982 [0.949, 0.994] | 0.956 [0.901, 0.981] |
+
+- The tests assumed GISTIC-like Se 0.92 and Sp 0.83. Measured Se agrees. Measured Sp is higher under the primary rule.
+- The WGS signal is clear: 7 of 281 samples have a copy number from 0.3 to 0.7.
+- GISTIC Sp depends on the WGS rule: 0.841 (raw log2 < -1, no purity) to 0.945 (copy number < 0.7). Se is 0.921 to 0.924.
+- Weakest points: WGS is not FISH. Purity comes from ABSOLUTE (array data), which favors ABSOLUTE and is not independent.
+  Both tests use the same vial, so shared tissue errors are not seen. GBM only.
+- Meaning: less label error than assumed, so a correction has less to gain (bug doc M-2). Score unchanged: 2 PASS, 8 FAIL.

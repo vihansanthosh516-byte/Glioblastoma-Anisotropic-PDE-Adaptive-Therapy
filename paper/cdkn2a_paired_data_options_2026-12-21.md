@@ -8,8 +8,8 @@ GDC metadata query, open files only, patient-level counts (https://api.gdc.cance
 
 | Project | Patients with open tumor WGS copy-number segments (GATK4 CNV) | Of these, also open SNP-array gene calls |
 |---|---|---|
-| TCGA-GBM | 164 | 161 |
-| TCGA-LGG | 235 | 235 |
+| TCGA-GBM | 323 (first count said 164) | not recounted (was 161) |
+| TCGA-LGG | 432 (first count said 235) | not recounted (was 235) |
 
 - CHECKED: access level and patient counts. Also open: ready-made WGS gene-level calls (AscatNGS), 12 GBM and 23 LGG.
 - NOT CHECKED: whether both tests used the same tumor sample; WGS depth; whether CDKN2A can be called well.
@@ -46,3 +46,8 @@ join an eligible person's project (https://www.cancerimagingarchive.net/nih-cont
 - Wolf 2025, PMC12337364: 25 BRAF-altered gliomas with FISH, ddPCR, NGS and methylation array. Has an open xlsx, not opened.
 - Li 2025, PMC12143045: 100 gliomas with FISH, NGS, p16 and MTAP. Per-patient data on request. No array.
 - Vij 2023, PMC10155323: 100 gliomas with NGS and p16. Open xlsx described as per-patient, not opened. No array.
+
+## Update 2026-12-21: downloaded and checked
+The first count was too low: it missed files that list the blood sample first. All 755 primary-tumor files were downloaded
+and pass the GDC checksum (`src/integration_wgs_cnv_download.py`). In TCGA-GBM, 297 to 310 of 323 samples have an array
+call from the same sample vial (`output/integration_wgs_cdkn2a_2026-12-21.json`). Results: `paper/integration_test_ledger.md`.
