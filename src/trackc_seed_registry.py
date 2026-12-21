@@ -386,9 +386,15 @@ ENTRIES = [
            note="Dev run 2026-12-20, round 2. Seeds 20262091-20262094 and noise 1_897_200-1_897_300 stay unspent."),
 ]
 ENTRIES.append(_reserved_stage2_dev(ENTRIES))
-ENTRIES.append(_entry("restart", "Stage 3 sealed run (restart plan)", "reserved", [(20262300, 20262499)],
-                      [(2300000, 2399999)], purpose="stage3_sealed",
-                      note="Reserved 2026-11-03. Spend only after the Stage 3 gate and the user's OK."))
+ENTRIES.append(_entry("restart", "Stage 3 sealed run (restart plan)", "reserved", [(20262300, 20262489)],
+                      [(2300000, 2389999)], purpose="stage3_sealed",
+                      note="Reserved 2026-11-03. Spend only after the Stage 3 gate and the user's OK. "
+                           "Shrunk 2026-12-20: 20262490-20262491 / 2_390_000-2_390_100 spent by script 223."))
+ENTRIES.append(_entry("223", "Sealed replication of the 8 calibrated mixture_drift_q worlds", "spent",
+                      [(20262490, 20262491)], [(2390000, 2390100)],
+                      [("output/trackc_calibration_sealed_2026-12-20/results.json", "20262490")],
+                      note="Run 2026-12-20 under paper/trackc_calibration_sealed_lock_2026-12-20.md with the user's OK. "
+                           "Verdict REPLICATES (7 of 8 worlds pass)."))
 
 # Track C integrated v2 research run (paper/trackc_amendment_unblock_2026-11-12.md, decision D3 and C-9).
 # Separate, contiguous blocks far from every earlier seed. The development pilot estimates variance

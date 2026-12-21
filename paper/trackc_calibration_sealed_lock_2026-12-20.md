@@ -24,3 +24,10 @@ Script: `src/223_trackc_calibration_sealed.py`. Run once.
   target edge.
 - Weakest points: 8 worlds; same simulator and same targets (this checks Monte Carlo luck, not model truth);
   drift is assumed.
+
+## Result (2026-12-20; SIMULATION; sealed seeds)
+Verdict: **REPLICATES — 7 of 8 worlds pass** (`output/trackc_calibration_sealed_2026-12-20/results.json`).
+Passing: 119, 217, 306, 307, 366, 448, 471. World 359 fails only the unmethylated median (153.0 d vs 155-186 d).
+Landmark 12-vs-6 HR on sealed seeds: 0.75 to 0.98, all inside the trial CI 0.71-1.38. Non-responder medians 153-185 d.
+Weakest points: this checks Monte Carlo stability of the selected worlds, not whether the simulator is true; the
+same targets were used to select them; drift is assumed; several worlds sit near target edges (217: 156.6 d, 366: 156.1 d).

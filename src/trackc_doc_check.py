@@ -196,7 +196,7 @@ def main() -> int:
     check("registry evidence text is found in the saved output files", not failures,
           "; ".join(failures) or f"{len(skipped)} files skipped")
     check("stage 2 dev block is free", reg.check_free((20261800, 20262099), (1800000, 1899999), "stage2_dev") == [])
-    check("stage 3 sealed block is free", reg.check_free((20262300, 20262499), (2300000, 2399999),
+    check("stage 3 sealed block is free", reg.check_free((20262300, 20262489), (2300000, 2389999),
                                                          "stage3_sealed") == [])
 
     print(f"\n{len(FAILS)} failed" if FAILS else "\nall checks passed")
