@@ -78,3 +78,15 @@ logF(2,2) penalty. Development used seeds 7_800_000_000+ and the TCGA-LGG label 
 GBM-trained version were tried and dropped. The gate uses new seeds (7_900_000_000+), 240 runs per cell, all rivals, one run.
 The gate rules are not changed. In development the candidate was closer than naive in 70% of runs at log HR 1.0, so rule
 "75%" may fail. The gate resamples the same 421 label records that development used, so it is not fresh for label errors.
+
+## Note 2026-12-21 (c): second candidate frozen before its gate run
+`signal_val` failed its gate (see the ledger). New candidate `impact_100_call` (`src/integration_target_check.py`): check 30 random
+patients, then the 70 patients with the largest o(1-o) * M^2 (o = P(loss | raw signal), M = martingale residual of a Cox
+model without the label); then the two-phase likelihood with the yes/no call and the checked labels.
+- Clarified before the run: gate rule 1 compares the candidate with methods that do not use its choice rule. Sibling versions
+  (names starting `impact_`) are reported but do not decide. Rules 2 and 3 are unchanged.
+- Changed design: the candidate chooses its 100 patients, and the choice uses survival. Rivals get a random 100 or the
+  "unsure" choice. The number of costly checks is equal.
+- Development seeds 8_100_000_000+; gate seeds 8_200_000_000+; 240 runs per cell; one run.
+- Not a new idea in general: Tao, Zeng and Lin 2020 (optimal two-phase designs), Han 2020 (survival), Zrnic and Candes 2024.
+- This is the second gate try. The same 421 label records were used in development.
