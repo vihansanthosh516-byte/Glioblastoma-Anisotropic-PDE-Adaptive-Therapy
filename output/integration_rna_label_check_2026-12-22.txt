@@ -1,0 +1,11 @@
+GBM (cut chosen here) n 127 loss 73 AUC 0.943 cut 7.22 Se 0.986 Sp 0.833
+LGG (same cut) n 421 loss 45 AUC 0.915 cut 7.22 Se 1.0 Sp 0.508
+CGGA 325 rows 325 with survival 313 deaths 218 GBM 137 ['OS', 'Censor (alive=0; dead=1)']
+  CDKN2A row present True
+CGGA 693 rows 693 with survival 657 deaths 394 GBM 237 ['OS', 'Censor (alive=0; dead=1)']
+  CDKN2A row present True
+gbm_cptac_2021 ['gbm_cptac_2021_acetylprotein_quantification', 'gbm_cptac_2021_crna_quantification', 'gbm_cptac_2021_gistic', 'gbm_cptac_2021_lipidome_negative_quantification', 'gbm_cptac_2021_lipidome_positive_quantification', 'gbm_cptac_2021_log2CNA', 'gbm_cptac_2021_methylation_epic', 'gbm_cptac_2021_mirna', 'gbm_cptac_2021_mirna_median_Zscores', 'gbm_cptac_2021_mrna', 'gbm_cptac_2021_mrna_seq_fpkm_Zscores', 'gbm_cptac_2021_mrna_seq_fpkm_all_sample_Zscores', 'gbm_cptac_2021_mutations', 'gbm_cptac_2021_phosphoproteome', 'gbm_cptac_2021_protein_quantification', 'gbm_cptac_2021_protein_quantification_zscores', 'gbm_cptac_2021_single_cell_cycle_phases', 'gbm_cptac_2021_single_cell_type_fractions']
+difg_glass ['difg_glass_cna', 'difg_glass_mrna_seq_tpm_all_sample_Zscores', 'difg_glass_mutations', 'difg_glass_rna_seq_mrna']
+glioma_mskcc_2019 ['glioma_mskcc_2019_gistic', 'glioma_mskcc_2019_mutations', 'glioma_mskcc_2019_structural_variants']
+gbm_cptac_2021 patients with DNA call and RNA: 96 and survival: 0
+difg_glass patients with DNA call and RNA: 139 and survival: 138
