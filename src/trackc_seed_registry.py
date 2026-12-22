@@ -389,7 +389,15 @@ ENTRIES = [
            note="Dev run 2026-12-20, policy rerun on the calibrated worlds (plan paper/trackc_policy_rerun_plan_2026-12-20.md)."),
     _entry("225", "Controller test timing check (world 119, N=4)", "dev_used", [(20262094, 20262094)], [],
            [("output/trackc_controller_calibrated_2026-12-20/timing.json", "20262094")],
-           note="Timing only, outcomes not saved. Run seeds 20262093, 20262096-20262099 registered at the result commit."),
+           note="Timing only, outcomes not saved. Run seeds 20262093, 20262096-20262099 are in the next entry."),
+    _entry("225", "Controller test on 7 calibrated worlds (N=20)", "dev_used",
+           [(20262093, 20262093), (20262096, 20262099)], [],
+           [("src/225_trackc_controller_calibrated.py", "20262093"),
+            ("src/225_trackc_controller_calibrated.py", "20262096")],
+           note="Spent 2026-12-22. Do not retune on these worlds and seeds."),
+    _entry("226", "Branch-trained policy: training and practice check", "dev_used", [(20262083, 20262084)], [],
+           [("src/226_trackc_branch_policy_dev.py", "20262083")],
+           note="61 practice worlds only. The locked test (script 227) uses 20262085, registered after the run."),
 ]
 ENTRIES.append(_reserved_stage2_dev(ENTRIES))
 ENTRIES.append(_entry("restart", "Stage 3 sealed run (restart plan)", "reserved", [(20262300, 20262489)],

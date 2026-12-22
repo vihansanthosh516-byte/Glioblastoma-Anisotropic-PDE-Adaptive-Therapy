@@ -105,7 +105,7 @@ def test_remainder_helper_and_reserved_entry_follow_the_used_entries():
     again = reg._reserved_stage2_dev(used)
     assert again["scenario_seeds"] == reserved["scenario_seeds"] and again["noise_keys"] == reserved["noise_keys"]
     lo, hi = reg.STAGE2_DEV_SCENARIO_BLOCK
-    assert reserved["scenario_seeds"][0][0] > 20261806 and reserved["scenario_seeds"][-1][1] == hi
+    assert reserved["scenario_seeds"][0][0] > 20261806 and reserved["scenario_seeds"][-1][1] <= hi  # top of block spent by script 225
     assert reserved["noise_keys"][0] == [1800000, 1800000]            # the one free key before the 190 block
 
 
