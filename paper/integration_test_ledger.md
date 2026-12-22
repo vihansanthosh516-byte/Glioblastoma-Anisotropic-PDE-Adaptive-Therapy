@@ -260,3 +260,7 @@ Rules and full result: `paper/integration_rna_hard_sim_rules_2026-12-22.md`; out
 - After a post hoc shrinkage check the gain is 6.6 to 8.4% (`output/integration_rna_hard_sim_shrink_check_2026-12-22.json`).
 - It is not the best method in the largest, strongest-effect cells (0.124 against 0.112) and is biased low there.
 - Not tested on real survival. Novelty unverified. Fresh-test score unchanged: 2 PASS, 8 FAIL.
+
+## Update 2026-12-22: novelty check of `adapt`: main idea NOT new, one addition not found elsewhere
+`paper/integration_adapt_novelty_check_2026-12-22.md`. Closest: VIBP (PMC13130471, March 2026). In simulation the gain comes from age, grade and IDH in the
+model and a label share that may move; the two-part RNA shape adds nothing. The real VIBP software was not run. Score unchanged: 2 PASS, 8 FAIL.
