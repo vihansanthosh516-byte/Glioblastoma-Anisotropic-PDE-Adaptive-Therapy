@@ -204,3 +204,33 @@ cell, log HR 0.5, 1.0, 1.5. Primary method: published choice idea (Tao, Zeng and
 - Weakest points: simulated survival; assumed links between the loss, IDH, grade and age; same 421 label records as in
   development; only 20 bootstraps and 30 random orders per world, so 32% is rough; checks and reference both use WGS.
 - Fresh-test score unchanged: 2 PASS, 8 FAIL. LGG survival never opened.
+
+## Update 2026-12-22: one real run on TCGA-LGG survival. DESCRIPTIVE ONLY, mixed result
+Script `src/integration_real_test.py` (lock de7c029, no change after the lock); output `output/integration_real_test_2026-12-21.json` (local only).
+n 415, 107 deaths, 44 WGS losses (24 of these patients died), 45 GISTIC loss calls. Distance = |method log HR - Cox log HR with the WGS label|.
+
+| Method | Mean distance, main WGS rule (reference log HR 0.770) | Mean distance, raw log2 rule (reference 1.228) | Bootstraps where the primary is closer (main rule) |
+|---|---|---|---|
+| **impact_seq_100 (primary; Tao, Zeng and Lin 2020 idea)** | **0.024** | 0.069 | - |
+| info_100 (our rule, reported only) | 0.039 | 0.076 | 42.2% |
+| tao_100 (strata, our code) | 0.060 | 0.208 | 65.0% |
+| unsure_100 | 0.060 | 0.163 | 71.0% |
+| random_100 (best rival, main rule) | 0.263 | 0.160 | 88.4% |
+| naive (no checks) | 0.415 | **0.042** (closest) | 86.4% |
+| rc | 0.870 | 0.419 | 97.4% |
+| MC-SIMEX | 0.979 | 0.506 | 98.8% |
+| logF22 | 0.990 | 0.555 | 98.4% |
+| validation-only / raking | 1.695 / 1.738 | 1.584 / 1.620 | 99.0% / 98.8% |
+
+- Rule 1 held. Rule 2 did not (88.4%, limit 90%). Rule 3 did not: with the raw log2 rule, naive was the closest.
+- By note (g) this is not a pass and not a fail. The fresh-test score is unchanged: 2 PASS, 8 FAIL.
+- Main weak point: the reference is not firm. Post hoc check (`src/integration_real_test_posthoc.py`,
+  `output/integration_real_test_posthoc_2026-12-22.json`): the two WGS rules disagree on 8 of 415 patients (3 deaths). The reference
+  log HR is 0.770 (bootstrap 95% 0.07 to 1.51) or 1.228 (0.48 to 1.79). The change between the two references (0.458) is larger than
+  the naive error (0.415).
+- The methods that use only the average error rates (rc, MC-SIMEX, logF22) moved away from both references. Naive was closer than all
+  three under both WGS rules. This is one cohort.
+- Other weak points: 44 losses; checks and reference use the same WGS label, so a checking method has an advantage; own code for every
+  rival; 325 failed fits in the bootstraps (about 1.5% of 22,000; the split by method was not saved) and 1 each for raking and validation-only
+  in the 200 repeats; no test of confidence intervals; TCGA-LGG is widely published.
+- The primary method is a published idea, not a new method. info_100 did not beat it here.

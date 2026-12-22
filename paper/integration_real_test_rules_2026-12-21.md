@@ -147,3 +147,8 @@ is not called a pass or a fail. No rule is changed. LGG survival is still closed
 
 ## Note (h): survival opened
 USER OK TO OPEN LGG SURVIVAL: 2026-12-21 (user reply in chat: "Yes, run it once"). One run. Descriptive only, by note (g).
+
+## Note 2026-12-22 (i): the one real run is done; the data are spent
+Output `output/integration_real_test_2026-12-21.json` (local only). Descriptive only, by note (g): not a pass and not a fail. For the
+record, the rules gave: rule 1 held, rule 2 did not (88.4%, limit 90%), rule 3 did not (naive was closer with the raw log2 rule).
+Do not tune on this survival data and do not use it as a fresh test again. Details are in `paper/integration_test_ledger.md`.
