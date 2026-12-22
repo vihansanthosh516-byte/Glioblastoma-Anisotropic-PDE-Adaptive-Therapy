@@ -139,3 +139,8 @@ Only the rehearsal is made closer to the real test: 30 random orders for the che
 MC-SIMEX, raking, validation-only, `tao_100`, `unsure_100` and `info_100` keep 6. The bootstraps now include logF22 and rc.
 The rehearsal still has fewer orders and only 20 bootstraps, so its pass rate is rough.
 The gate runs once, after this note is pushed.
+
+## Note 2026-12-21 (g): rehearsal gate result: FAIL on item 4, so the real result is descriptive only
+`output/integration_real_test_rehearsal_gate_2026-12-21.json` (local only; simulated survival; 72 worlds). Items 1, 2, 3 and 5 hold. Item 4
+fails: the primary method passes all three rules in 32% of worlds (needed 50%). By note (e), a real run gives numbers but
+is not called a pass or a fail. No rule is changed. LGG survival is still closed and needs the user's OK.

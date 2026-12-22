@@ -179,3 +179,28 @@ budgets 50 and 100, log HR 0.5, 1.0, 1.5. Same estimator for all rules (raw sign
   greedy allocation, so their own software could do better; checks and reference both come from WGS; no interval
   coverage tested; no full-text novelty check of the information formula was done.
 - Fresh-test score unchanged: 2 PASS, 8 FAIL. LGG survival is still closed.
+
+## Update 2026-12-21: real LGG test prepared; rehearsal gate FAIL (test too weak for a verdict)
+Script `src/integration_real_test.py` (lock de7c029); rules, notes (e) to (g) in `paper/integration_real_test_rules_2026-12-21.md`; output
+`output/integration_real_test_rehearsal_gate_2026-12-21.json` (local only). SIMULATED survival on the 421 real label records, 24 worlds per
+cell, log HR 0.5, 1.0, 1.5. Primary method: published choice idea (Tao, Zeng and Lin 2020) per patient and in rounds.
+
+| Method (100 costly checks each, if any) | Mean distance |
+|---|---|
+| info_100 (our rule, reported only) | 0.0350 |
+| **impact_seq_100 (primary)** | **0.0418** |
+| unsure_100 | 0.0884 |
+| tao_100 (strata, our code) | 0.0946 |
+| random_100 (best rival in the rules) | 0.1269 |
+| logF22 / MC-SIMEX / rc | 0.1919 / 0.2043 / 0.2079 |
+| naive (no checks) | 0.2434 |
+| raking / validation-only | 0.7407 / 0.8998 |
+
+- Primary closer than naive in 79%, 96% and 96% of worlds (log HR 0.5, 1.0, 1.5).
+- It passes all three real-test rules in 32% of worlds; the limit was 50%. FAIL. A second random choice passes in 0%.
+- Meaning: one cohort with 45 losses is too small for the 90% bootstrap rule. A real run is descriptive only.
+- Rule 2 and the rival list were changed before the gate, because the first rehearsal passed in 0 of 24 worlds. Both
+  changes make a pass easier. The gate still failed.
+- Weakest points: simulated survival; assumed links between the loss, IDH, grade and age; same 421 label records as in
+  development; only 20 bootstraps and 30 random orders per world, so 32% is rough; checks and reference both use WGS.
+- Fresh-test score unchanged: 2 PASS, 8 FAIL. LGG survival never opened.
