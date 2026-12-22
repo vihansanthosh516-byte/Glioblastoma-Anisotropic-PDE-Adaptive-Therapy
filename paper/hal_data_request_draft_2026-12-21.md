@@ -11,33 +11,33 @@
 - Email, as printed on the journal page (read 2026-12-21, https://academic.oup.com/jnen/article/84/10/847/8154080):
   a.tauziede-espariat@ghu-paris.fr
 - Data statement on the same page: data are available from the corresponding author upon reasonable request.
-- Check first: the journal page has a supplementary data zip. It was not opened. It may already hold the table.
+- Checked 2026-12-22: the journal's supplementary zip holds Table S1, with one row per patient (40 patients): FISH, NGS, SNP array,
+  p16 and MTAP. So the email now asks only for what is missing. The old request for the full table was removed.
 
 ## Email
 
-**Subject:** Data request: per-patient CDKN2A results from your 2025 JNEN glioma study
+**Subject:** Question about Table S1 in your 2025 JNEN glioma study (CDKN2A)
 
 Dear Dr. Tauziède-Espariat,
 
 My name is [name], [affiliation, or "an independent researcher"]. I am doing independent computational research on
 errors in CDKN2A deletion calls in glioma.
 
-I read your 2025 paper comparing FISH, NGS and SNP array in 40 adult-type gliomas (doi:10.1093/jnen/nlaf062). I found
-few studies that test the same tumors with several methods.
+I read your 2025 paper comparing FISH, NGS and SNP array in 40 adult-type gliomas (doi:10.1093/jnen/nlaf062). Thank you for
+publishing the per-patient results in Table S1. They are very useful to me.
 
-Could you share a de-identified table with one row per patient? I would need:
+Could you share a few more de-identified columns, using the same case numbers (1 to 40)?
 
-1. The SNP array CDKN2A result.
-2. The FISH and NGS results.
-3. The p16 and MTAP immunostaining results.
-4. If possible, tumor grade, IDH status, and survival time and status.
+1. Tumor grade and IDH status.
+2. Survival time and status, if you have them.
+3. The SNP array signal (log2 ratio) at CDKN2A, if it is easy to export.
 
-I would use the table to measure how often array calls disagree with the other methods. This would inform a statistical
-method that adjusts for label errors. The method is not yet validated, and it is not for clinical use.
+I am also looking for larger groups. Do you know of other glioma patients who had both SNP array and FISH or NGS for CDKN2A?
+
+I am studying how often array calls disagree with the other methods. This would inform a statistical method that adjusts
+for label errors. The method is not yet validated, and it is not for clinical use.
 
 I am happy to sign a data-use agreement. I would cite your paper and would not share the data further.
-
-If you cannot share the table, a count of how the methods agree would also help.
 
 Thank you for your time.
 

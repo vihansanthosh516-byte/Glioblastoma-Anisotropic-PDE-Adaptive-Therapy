@@ -234,3 +234,22 @@ n 415, 107 deaths, 44 WGS losses (24 of these patients died), 45 GISTIC loss cal
   rival; 325 failed fits in the bootstraps (about 1.5% of 22,000; the split by method was not saved) and 1 each for raking and validation-only
   in the 200 repeats; no test of confidence intervals; TCGA-LGG is widely published.
 - The primary method is a published idea, not a new method. info_100 did not beat it here.
+
+## Update 2026-12-22: HAL/JNEN study, patient table found in the public supplement (counts only)
+Source: Table S1, supplementary zip of doi 10.1093/jnen/nlaf062. The user approved the download. The table stays local
+(`data/external/hal_jnen_2025_supp/`, git-ignored). Script `src/integration_hal_supp.py`; output `output/integration_hal_supp_2026-12-22.json`. n 40.
+
+| SNP array compared with | Array positive when the other is positive | Array negative when the other is negative |
+|---|---|---|
+| FISH (2 failed) | 17/17 | 15/21 (71%, 95% CI 48 to 89) |
+| NGS, log2 at or below -1 | 18/19 | 15/21 (71%, 48 to 89) |
+| p16 protein | 24/25 | 15/15 |
+| Study reference status | 23/23 | 16/17 |
+
+- FISH, NGS (log2 at or below -1) and array all agree in 26 of 38 patients.
+- The study reference equals a 2-of-3 vote of FISH, NGS and array in 38 of 38 patients. The array is part of its own reference, so the last row
+  is too kind to the array.
+- When the array disagrees with FISH or NGS, p16 mostly agrees with the array. So a disagreement does not show that the array is wrong.
+- Weakest points: 40 patients, wide intervals; selected cases (24 of 40 array-positive), so rates may not carry over; the array is not TCGA's
+  GISTIC pipeline. No survival, grade or IDH in the table, so no survival test is possible.
+- No method was run. Fresh-test score unchanged: 2 PASS, 8 FAIL.
