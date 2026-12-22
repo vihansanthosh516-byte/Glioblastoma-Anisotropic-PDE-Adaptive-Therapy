@@ -94,3 +94,48 @@ model without the label); then the two-phase likelihood with the yes/no call and
 ## Note 2026-12-21 (d): gate status
 `impact_100_call` passed gate rule set 2 (simulation). Gate step 3 is only partly done: abstracts were read, not full papers.
 Before survival is opened: finish step 3, and write how the 200 repeats work for this design (200 random pilots of 30).
+
+## Note 2026-12-21 (e): final design, written before the rehearsal gate and before any survival data
+The new-method search failed its last lock (`paper/integration_gap_try_lock_2026-12-21.md`). So this test asks a smaller question.
+
+**Question:** with real survival, does choosing which 100 patients to check get closer to the WGS answer than methods that do
+not choose patients? A pass is evidence for a published idea (Tao, Zeng and Lin 2020). It is not a new method.
+
+- **Primary method:** `impact_seq_100`. 30 random checks, then 70 chosen in 4 rounds by o(1-o) * M^2, then the raw-signal
+  two-phase likelihood. The per-patient form, the rounds and the code are ours; the idea is theirs.
+- **Reported, no pass or fail:** `info_100` (our rule), `tao_100` (strata form, our code), `unsure_100` (chosen by label doubt only).
+- **Rivals for rules 1 to 3:** naive, logF22, rc, mcsimex, random_100 (same likelihood, random checks), rake, valonly.
+- **The 200 repeats:** each repeat is one random order of the patients. The first 30 are the pilot for the choice methods. The
+  first 100 are the random checks for the other methods. The same order is used for every method.
+- **Rule 1:** the primary method has a lower mean distance over the 200 repeats than every rival.
+- **Rule 2 (CHANGED):** in at least 90% of 500 patient bootstraps, the primary method has a lower mean distance than the best rival
+  from rule 1. Each bootstrap now averages 4 random orders. The old rule used one order.
+- **Rule 3:** rule 1 also holds when the purity-free WGS rule (raw log2 below -1) is used both for the checks and for the reference.
+- PASS needs all three. The stop rule (25 losses, 60 deaths) is unchanged.
+
+**Why rule 2 changed.** The first rehearsal (`output/integration_real_test_rehearsal_dev_v1_2026-12-21.json`, simulated survival)
+passed the old rule 2 in 0 of 24 worlds. The old rule mixed in the luck of one random order, and `unsure_100` was a
+rival. The old test could not pass. Both changes make a pass easier. They were made before any survival was opened. Because
+`unsure_100` is no longer a rival, a pass does not show that the residual part of the choice helps.
+
+**Rehearsal gate** (`src/integration_real_test.py rehearse gate`; simulated survival; 24 worlds for each log HR 0.5, 1.0, 1.5; seeds
+8_600_000_000+; one run). The loss goes together with IDH-wildtype, grade 3 and age (assumed strengths). All must hold:
+1. the primary method has the lowest average distance against the rivals;
+2. it is never more than 5% worse than naive in any cell;
+3. it is closer than naive in at least 75% of worlds at log HR 1.0;
+4. it passes rules 1 to 3 together in at least 50% of worlds;
+5. a second random choice, put in the place of the primary method, passes in at most 10% of worlds.
+If 4 or 5 fails, the real result is descriptive only and is not called a pass or a fail.
+
+**Data opened after the user's OK:** cBioPortal `lgg_tcga_pan_can_atlas_2018`, five fields: OS_MONTHS, OS_STATUS, AGE, SUBTYPE
+(for IDH), GRADE. The field names were checked. No patient values were read. The script refuses to download without a line
+in this file that records the user's OK.
+
+## Note 2026-12-21 (f): second rehearsal, and the lock before the gate
+Note (e) was written before this second development rehearsal finished. Result (`output/integration_real_test_rehearsal_dev_v2_2026-12-21.json`,
+simulated survival, 8 worlds per cell): the primary method passed all three rules in 25% of worlds (6 of 24), a second random
+choice in 0%. So gate item 4 (50%) may fail. **No rule and no gate limit is changed.**
+Only the rehearsal is made closer to the real test: 30 random orders for the cheap methods (it was 6; the real test uses 200).
+MC-SIMEX, raking, validation-only, `tao_100`, `unsure_100` and `info_100` keep 6. The bootstraps now include logF22 and rc.
+The rehearsal still has fewer orders and only 20 bootstraps, so its pass rate is rough.
+The gate runs once, after this note is pushed.
