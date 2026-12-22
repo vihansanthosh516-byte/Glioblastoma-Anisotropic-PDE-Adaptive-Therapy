@@ -253,3 +253,10 @@ Source: Table S1, supplementary zip of doi 10.1093/jnen/nlaf062. The user approv
 - Weakest points: 40 patients, wide intervals; selected cases (24 of 40 array-positive), so rates may not carry over; the array is not TCGA's
   GISTIC pipeline. No survival, grade or IDH in the table, so no survival test is possible.
 - No method was run. Fresh-test score unchanged: 2 PASS, 8 FAIL.
+
+## Update 2026-12-22: RNA-label correction `adapt`, simulation gate PASS (simulated survival only)
+Rules and full result: `paper/integration_rna_hard_sim_rules_2026-12-22.md`; output `output/integration_rna_hard_sim_gate_2026-12-22.json`.
+- Mean error 0.135, best rival 0.155: 13.2% lower (95% interval 10.9 to 15.4). All four locked rules hold.
+- After a post hoc shrinkage check the gain is 6.6 to 8.4% (`output/integration_rna_hard_sim_shrink_check_2026-12-22.json`).
+- It is not the best method in the largest, strongest-effect cells (0.124 against 0.112) and is biased low there.
+- Not tested on real survival. Novelty unverified. Fresh-test score unchanged: 2 PASS, 8 FAIL.

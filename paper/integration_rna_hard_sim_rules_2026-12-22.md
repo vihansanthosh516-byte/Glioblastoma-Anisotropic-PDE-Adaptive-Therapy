@@ -27,3 +27,34 @@ failed. Two more practice comparisons of variants; the full version stayed best.
 cell, now per group, because the failing cells changed from run to run. This makes a pass easier. The 10% limit in rule 1 was not changed.
 **Known weak point before the run:** `adapt` is biased low by about 0.1 when the log HR is 1.
 **After the run.** FAIL: stop, GLASS stays unused, output stays local. PASS: next is a full-text novelty check and a GLASS plan. No real survival yet.
+
+## Result (2026-12-22): PASS on all four locked rules. SIMULATED SURVIVAL ONLY
+Output `output/integration_rna_hard_sim_gate_2026-12-22.json`; code unchanged since the lock (0d5cbf1); 3,360 worlds; no failed fits.
+
+| Method | Mean error, all cells |
+|---|---|
+| **adapt (candidate)** | **0.135** |
+| soft_z (best rival, regression calibration) | 0.155 |
+| em_transport | 0.156 |
+| em_transport_r / em_transport_z | 0.163 / 0.164 |
+| em_target_mix | 0.183 |
+| rc_cut / latent_cut | 0.213 / 0.214 |
+| MC-SIMEX | 0.240 |
+| standardized / raw RNA cutoff | 0.282 / 0.288 |
+
+1. 13.2% below the best rival (95% interval 10.9 to 15.4). Limit 10%. Holds.
+2. Worst group 0.82 of the standardized cutoff. Holds. The older, stricter per-cell version also holds (worst cell 0.86).
+3. Closer than the standardized cutoff in 82.5% of worlds at n 119, log HR 1. Limit 75%. Holds.
+4. Largest mean bias with no effect 0.017. Holds.
+
+**Post hoc check: is it only shrinkage?** (`src/integration_rna_hard_sim_shrink_check.py`,
+`output/integration_rna_hard_sim_shrink_check_2026-12-22.json`, new seeds.) As is, the gain is 10.1%. If each rival is multiplied by its own best factor,
+the gain falls to 6.6% (`adapt` as is) or 8.4% (`adapt` also with its best factor). So part of the 13.2% is shrinkage.
+
+**Weak points**
+- Made-up survival and assumed effects. Source and target are halves of the same TCGA pool; only the lab differences are invented.
+- At n 970 and log HR 1 `adapt` is NOT the best (0.124; rivals 0.112). It is biased low there by 0.11 (0.13 at n 119).
+- All rivals are our own code. CNAPE, RCANE, PPI and MIME were not run. No interval coverage was tested.
+- Its parts are known (EM, latent label, mixture, batch shift). Novelty of the combination is UNVERIFIED: only abstracts were searched. Closest found so
+  far: Ross 2024 (PMC10841744, moving error rates between cohorts) and Wang and Song 2013 (PMC3590925, EM for Cox with a misclassified covariate).
+- The fresh-test score (2 PASS, 8 FAIL) is not changed. This is a simulation gate, like the earlier `impact_100_call` gate.
