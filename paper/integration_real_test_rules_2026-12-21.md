@@ -144,3 +144,6 @@ The gate runs once, after this note is pushed.
 `output/integration_real_test_rehearsal_gate_2026-12-21.json` (local only; simulated survival; 72 worlds). Items 1, 2, 3 and 5 hold. Item 4
 fails: the primary method passes all three rules in 32% of worlds (needed 50%). By note (e), a real run gives numbers but
 is not called a pass or a fail. No rule is changed. LGG survival is still closed and needs the user's OK.
+
+## Note (h): survival opened
+USER OK TO OPEN LGG SURVIVAL: 2026-12-21 (user reply in chat: "Yes, run it once"). One run. Descriptive only, by note (g).
