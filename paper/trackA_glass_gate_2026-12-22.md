@@ -1,0 +1,9 @@
+# GLASS feasibility · 2026-12-22
+
+Hold assay downloads. Public Synapse column metadata identifies a plausible alternative DNA source. It cannot establish eligibility under the [frozen protocol](trackA_a23_prereg_R_2026-12-12.md).
+
+- [Analyte sets](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn69931152/column) expose case, sample, DNA, RNA, type and portion. Use these before restricting to [longitudinal pairs](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn69930903/column), which could select for repeat surgery. Anonymous aggregate count on the latter returned unmet access requirements. Self-sign requirement listed. Account status unknown.
+- [TITAN segments](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn69930930/column) include copy_number, corrected_copy_number and allele fields. [Parameters](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn69931093/column) include purity and ploidy. [Sequenza](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn69931111/column) includes copy_number and allele fields. [GATK](https://repo-prod.prod.sagebase.org/repo/v1/entity/syn69930913/column) reports log ratios. Schema alone establishes neither coverage nor absolute zero semantics. None of these is AscatNGS.
+- The [publication](https://pmc.ncbi.nlm.nih.gov/articles/PMC9189056/) describes estimated counts and TPM. Verify unstranded STAR and GENCODE v36 provenance independently before scoring.
+
+Only pursue metadata with permitted access. Require primary pretreatment GBM, nonoverlap including TCGA and prior cohorts, same specimen and verified workflows. Count distinct patients after exclusions without querying gene values. If only alternative callers exist, require a separately approved validation design before reading outcomes. No agreement accepted, no access application or scoring.
