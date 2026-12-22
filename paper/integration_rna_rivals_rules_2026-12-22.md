@@ -27,3 +27,24 @@ A failed fit gets the worst error of that world and is counted.
 
 **Fairness limits.** VIBP was made for a continuous marker; here the marker is yes/no, so it is used outside its design. CNVassoc was made for DNA signals, not RNA.
 Both get age, grade and IDH in the survival part only, because they have no place for them in the RNA part. Their failure here does not mean they are bad in general.
+
+## Result (2026-12-22): FAIL on rule 2. SIMULATED SURVIVAL ONLY
+Output `output/integration_rna_rivals_gate_2026-12-22.json` (local only); code unchanged since the lock (1c113ab); no failed fits.
+
+| Method | Mean error | Ours lower by (95% interval) |
+|---|---|---|
+| **Ours** | **0.070** | - |
+| Latent-label EM, raw RNA (standard) | 0.070 | 0.4% (-2.4 to 3.1): tie |
+| Latent-label EM, standardized RNA (standard) | 0.071 | 1.9% (-1.2 to 4.9): tie |
+| Regression calibration (standard) | 0.071 | 2.3% (-0.2 to 4.7): tie |
+| CNVassoc 2.2, real software (same 20 worlds: ours 0.070) | 0.097 | 27.6% (23.1 to 32.2) |
+| VIBP, real software (same 20 worlds: ours 0.070) | 0.132 | 46.8% (42.7 to 50.2) |
+| Source patients only | 0.148 | 53.1% (51.3 to 54.8) |
+| Standardized RNA cutoff | 0.172 | 59.4% (58.4 to 60.4) |
+
+- Rule 1 holds, rule 3 holds (largest mean bias with no effect 0.024), rule 2 does not. By the locked rules this is a FAIL.
+- **Meaning.** When every method may use the source survival data, simple standard corrections are as good as ours. The earlier 13.2% gain was in a setting
+  where the source survival was not used. In practice TCGA has survival, so that setting is rare.
+- At n 970 and log HR 1 ours is worse than the standard methods (0.118 against 0.087 to 0.096), because it is biased low (-0.107).
+- The wins over VIBP and CNVassoc must be read with the fairness limits above. The simple standard methods beat those two programs as well.
+- Do not tune `ours` and rerun on these worlds. GLASS and CGGA survival were not opened by this work.

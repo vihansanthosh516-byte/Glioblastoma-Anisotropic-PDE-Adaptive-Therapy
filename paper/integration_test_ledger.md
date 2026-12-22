@@ -264,3 +264,10 @@ Rules and full result: `paper/integration_rna_hard_sim_rules_2026-12-22.md`; out
 ## Update 2026-12-22: novelty check of `adapt`: main idea NOT new, one addition not found elsewhere
 `paper/integration_adapt_novelty_check_2026-12-22.md`. Closest: VIBP (PMC13130471, March 2026). In simulation the gain comes from age, grade and IDH in the
 model and a label share that may move; the two-part RNA shape adds nothing. The real VIBP software was not run. Score unchanged: 2 PASS, 8 FAIL.
+
+## Update 2026-12-22: our correction against real VIBP and CNVassoc: FAIL (simulated survival)
+Rules and result: `paper/integration_rna_rivals_rules_2026-12-22.md`; output `output/integration_rna_rivals_gate_2026-12-22.json` (local only).
+- Ours 0.070; VIBP 0.132; CNVassoc 0.097; no correction (RNA cutoff) 0.172.
+- But standard corrections tie with ours: latent-label EM 0.070, regression calibration 0.071 (all intervals include 0). Rule 2 fails.
+- No claim of a better or new method. This is a simulation gate; the fresh-test score stays 2 PASS, 8 FAIL.
+- What stands, in simulation: any proper standard correction cuts the error of a plain RNA cutoff by more than half (0.172 to about 0.071).
