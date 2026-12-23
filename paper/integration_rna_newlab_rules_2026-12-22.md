@@ -26,3 +26,9 @@ Loss = deep-deletion call (-2). Patients without age, grade or IDH are left out.
 - The DNA calls are not one uniform WGS test, and in TCGA the loss rule is different (WGS copies below 0.5).
 - CPTAC and GLASS were used in this project before for other questions; the CDKN2A RNA and DNA link in CPTAC has been seen by Track A. Neither was used to build this method.
 - VIBP and CNVassoc are not rerun here; they lost clearly to the simple methods in tests 1 and 2.
+
+## Before the test (2026-12-23, mode `check` only, no method was run on the new labs)
+- Counts: TCGA 504 (96 losses), GLASS 119 (41 losses), CPTAC 96 (56 losses). No patient was dropped for missing fields.
+- Field fix: CPTAC has no IDH field. IDH is read from the same study's mutation calls (IDH1 R132 or IDH2 R172 = mutant): 6 mutant, 90 wild type of the 96 used. Code: `src/integration_rna_newlab_idh.py`. The test code and the method did not change.
+- RNA units differ. Median log2 RNA: TCGA 7.0, GLASS 2.6, CPTAC 12.9. In CPTAC much of the lab difference is the unit (FPKM-UQ), so methods on raw RNA (`em_pool`, and so `avg_simple`) are handicapped there. The fair rival is `em_pool_z`.
+- GLASS: the first sample by name is often a recurrence sample, and 114 of 119 are grade 4.
