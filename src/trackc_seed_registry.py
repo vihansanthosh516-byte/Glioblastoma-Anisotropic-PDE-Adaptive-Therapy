@@ -398,6 +398,9 @@ ENTRIES = [
     _entry("226", "Branch-trained policy: training and practice check", "dev_used", [(20262083, 20262084)], [],
            [("src/226_trackc_branch_policy_dev.py", "20262083")],
            note="61 practice worlds only. The locked test (script 227) uses 20262085, registered after the run."),
+    _entry("227", "Locked test of the branch-trained policy on the 7 primary worlds", "dev_used", [(20262085, 20262085)], [],
+           [("src/227_trackc_branch_policy_test.py", "20262085")],
+           note="Run once 2026-12-22 (paper/trackc_branch_policy_test_plan_2026-12-22.md). Do not rerun or retune."),
 ]
 ENTRIES.append(_reserved_stage2_dev(ENTRIES))
 ENTRIES.append(_entry("restart", "Stage 3 sealed run (restart plan)", "reserved", [(20262300, 20262489)],
