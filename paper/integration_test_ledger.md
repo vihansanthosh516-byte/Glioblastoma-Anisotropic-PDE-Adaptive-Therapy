@@ -277,3 +277,11 @@ Rules and result: `paper/integration_rna_rivals2_rules_2026-12-22.md`; outputs `
 - Test A, lab changes like those in practice: passed. Ours 0.061, best simple rival 0.067 (9.2% lower, 7.0 to 11.4), CNVassoc 0.095, VIBP 0.131.
 - Test B, new kinds of lab change: ours 0.082, EM on standardized RNA 0.083: tie (1.7%, -1.5 to 4.6). So the whole test is a FAIL.
 - Second try at this comparison, about 20 versions tried in practice. No third version on this design. Fresh-test score unchanged: 2 PASS, 8 FAIL.
+
+## Update 2026-12-23: blended correction in real new labs (GLASS, CPTAC), third locked test: FAIL (simulated survival)
+Rules and result: `paper/integration_rna_newlab_rules_2026-12-22.md`; output `output/integration_rna_newlab_test_2026-12-22.json` (local only).
+- Ours 0.086, EM on standardized RNA 0.071: ours 20.4% worse (18.6 to 22.0). Better in CPTAC (0.049 against 0.055), much worse in GLASS (0.123 against 0.088).
+- Reason: RNA tracks the deletion much less well in GLASS (AUC 0.770 against 0.920 in TCGA). Test spent. Fresh-test score unchanged: 2 PASS, 8 FAIL (simulation tests are not counted there).
+- Practice probe after the fail (spent labs, simulated survival, random patients; `src/integration_rna_fewlabels_probe.py`, output `output/integration_rna_fewlabels_probe_2026-12-23.json`, local only):
+  with 20 true DNA results, GLASS error: standard EM without them 0.066, with them 0.060, with perfect recalibration 0.057. With 40: 0.070, 0.050, 0.049. CPTAC gives the same picture.
+  So a few DNA results help, but a better recalibration can beat the standard EM by only about 3 to 6%. Choosing WHICH patients to test was not tried.

@@ -32,3 +32,18 @@ Loss = deep-deletion call (-2). Patients without age, grade or IDH are left out.
 - Field fix: CPTAC has no IDH field. IDH is read from the same study's mutation calls (IDH1 R132 or IDH2 R172 = mutant): 6 mutant, 90 wild type of the 96 used. Code: `src/integration_rna_newlab_idh.py`. The test code and the method did not change.
 - RNA units differ. Median log2 RNA: TCGA 7.0, GLASS 2.6, CPTAC 12.9. In CPTAC much of the lab difference is the unit (FPKM-UQ), so methods on raw RNA (`em_pool`, and so `avg_simple`) are handicapped there. The fair rival is `em_pool_z`.
 - GLASS: the first sample by name is often a recurrence sample, and 114 of 119 are grade 4.
+
+## Result (2026-12-23, one run, SIMULATED survival): FAIL
+Source: `output/integration_rna_newlab_test_2026-12-22.json` (local only, failed test). Mean error in log HR, lower is better.
+
+| Method | GLASS | CPTAC | Both |
+|---|---|---|---|
+| blend (ours) | 0.123 | **0.049** | 0.086 |
+| EM on standardized RNA (best simple) | **0.088** | 0.055 | **0.071** |
+| average of the two EMs | 0.088 | 0.064 | 0.076 |
+| source only | 0.096 | 0.090 | 0.093 |
+
+- Rule 1 failed, rule 2 failed (error 20.4% higher than the best simple method, 18.6 to 22.0), rule 3 failed (GLASS: 40.3% higher). Rule 4 passed (largest null bias 0.007).
+- In CPTAC `blend` was 11.4% lower (9.2 to 13.3). In GLASS it was also worse than using TCGA alone. The CPTAC win does not count as a pass.
+- This is not a tie. The robust part (`flex`) had error 0.170 in GLASS. This test is spent. No rerun.
+- Reason (`src/integration_rna_newlab_diagnose.py`, after the test): RNA separates loss from no loss with AUC 0.920 in TCGA, 0.895 in CPTAC, only 0.770 in GLASS. All methods carry over how good RNA was in TCGA. The joint fit trusts RNA most, so it is hurt most. Nothing in RNA alone was shown to reveal this.
