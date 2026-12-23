@@ -401,6 +401,16 @@ ENTRIES = [
     _entry("227", "Locked test of the branch-trained policy on the 7 primary worlds", "dev_used", [(20262085, 20262085)], [],
            [("src/227_trackc_branch_policy_test.py", "20262085")],
            note="Run once 2026-12-22 (paper/trackc_branch_policy_test_plan_2026-12-22.md). Do not rerun or retune."),
+    _entry("228", "Published-rival comparison: training and practice checks (scripts 228-230, 232)", "dev_used",
+           [(20262070, 20262073)], [],
+           [("src/228_trackc_published_rivals_dev.py", "20262070"), ("src/232_trackc_final_controller_train.py", "20262072")],
+           note="61 practice worlds only. The locked test (script 231) uses 20261985, registered after the run."),
+    _entry("192", "Stage 2C calibration, new worlds for the published-rival test", "dev_used", [(20261980, 20261981)],
+           [(1898000, 1898000)], [("output/trackc_stage2_C_calibration_mixture_drift_q_new/results.json", "20261980")],
+           note="Run 2026-12-22."),
+    _entry("193", "Stage 2D negative controls, new worlds for the published-rival test", "dev_used", [(20261982, 20261982)],
+           [(1898100, 1898100)], [("output/trackc_stage2_D_negative_controls_mixture_drift_q_new/results.json", "20261982")],
+           note="Run 2026-12-22. 77 controlled worlds are the test worlds of script 231."),
 ]
 ENTRIES.append(_reserved_stage2_dev(ENTRIES))
 ENTRIES.append(_entry("restart", "Stage 3 sealed run (restart plan)", "reserved", [(20262300, 20262489)],
