@@ -16,8 +16,10 @@ from __future__ import annotations
 
 import numpy as np
 import torch
+from numba import njit
 
 import trackc_branch_policy as bp
+import trackc_planner as pl
 
 SIZE_ONLY = ("gallagher", "partial")
 N_KERNELS, KERNEL_SD = 32, 0.2
@@ -83,40 +85,57 @@ class RNNPolicy:
             return self.net(torch.as_tensor(x))[0][:, -1].argmax(1).numpy()
 
 
-def episode(net, kind, scen, rng, penalty, adv=None, kernels=None, rho=0.0):
-    n, T = len(scen["r"]), bp.N_EPOCHS
-    st = bp.State(scen, rng.standard_normal((n, T)))
-    shape = (n, T)
+@njit(cache=True, fastmath=pl.FAST)
+def _scan_all(st, P, k, e, sigma, o):
+    y = np.empty(len(P))
+    for i in range(len(P)):
+        y[i] = pl._true_scan(st[i], P[i], k) + sigma[i] * e[i]
+        pl._obs(y[i], k, o[i])
+    return y
+
+
+@njit(cache=True, fastmath=pl.FAST)
+def _step_all(st, P, a, k, o):
+    for i in range(len(P)):
+        pl._epoch(st[i], P[i], a[i] if o[i, 3] == 0 else 0, k)
+
+
+def episode(net, kind, bank, sigma, rng, penalty, adv=None, kernels=None, rho=0.0):
+    """One episode per patient in the fast engine (tests/test_trackc_planner.py checks it against the training engine)."""
+    n, T = len(bank), bp.N_EPOCHS
+    P, st, o, noise = bank.copy(), pl.init_particles(bank), np.zeros((n, 4)), rng.standard_normal((n, T))
+    shape, row = (n, T), np.arange(n)
+    y, acts = np.zeros(shape), np.zeros(shape)
     x, act, lp, val, live, cost = [], np.zeros(shape, int), np.zeros(shape), np.zeros(shape), np.zeros(shape, bool), np.zeros(shape)
-    xa, aact, alp, aval = [], np.zeros(shape, int), np.zeros(shape), np.zeros(shape)
+    aact, alp, aval = np.zeros(shape, int), np.zeros(shape), np.zeros(shape)
     h = ha = None
-    r0, base_r = st.p["r"].copy(), st.p["r"]
     gumbel = lambda lo: (lo + rng.gumbel(size=lo.shape)).argmax(1)
     for k in range(T):
-        st.scan(k)
-        f = inputs(kind, k, st.y, np.nan_to_num(st.acts), st.sigma)
+        y[:, k] = _scan_all(st, P, k, noise[:, k], sigma, o)
+        f = inputs(kind, k, y, acts, sigma)
         with torch.no_grad():
             lo, v, h = net(torch.as_tensor(f)[:, None], h)
             lo = torch.log_softmax(lo[:, 0], 1).numpy()
         a = gumbel(lo)
         x.append(f)
-        act[:, k], lp[:, k], val[:, k], live[:, k] = a, lo[np.arange(n), a], v[:, 0].numpy(), ~st.obs[3]
-        used = st.used.copy()
+        act[:, k], lp[:, k], val[:, k], live[:, k] = a, lo[row, a], v[:, 0].numpy(), o[:, 3] == 0
+        used = st[:, pl.USED].copy()
+        acts[:, k] = a
         if adv is not None:
             with torch.no_grad():
                 alo, av, ha = adv(torch.as_tensor(f)[:, None], ha)
                 alo = torch.log_softmax(alo[:, 0], 1).numpy()
             c = gumbel(alo)
-            aact[:, k], alp[:, k], aval[:, k] = c, alo[np.arange(n), c], av[:, 0].numpy()
+            aact[:, k], alp[:, k], aval[:, k] = c, alo[row, c], av[:, 0].numpy()
             kern = kernels[np.where(rng.random(n) < rho, c, rng.integers(0, len(kernels), n))]
-            m0 = st.p["m"].copy()
-            st.p["r"], st.p["m"] = r0 * kern[:, 0], m0 * kern[:, 1]
-            st.step(k, a)
-            st.p["r"], st.p["m"] = r0, st.p["m"] / kern[:, 1]
+            P[:, 0] = bank[:, 0] * kern[:, 0]
+            st[:, pl.M_] *= kern[:, 1]
+            _step_all(st, P, a, k, o)
+            st[:, pl.M_] /= kern[:, 1]
         else:
-            st.step(k, a)
-        cost[:, k] = st.used - used
-    end = np.minimum(np.minimum(np.where(np.isnan(st.tb), bp.TAU, st.tb), np.where(np.isnan(st.tr), bp.TAU, st.tr)), bp.TAU)
+            _step_all(st, P, a, k, o)
+        cost[:, k] = st[:, pl.USED] - used
+    end = np.minimum(np.nan_to_num(st[:, pl.TB], nan=bp.TAU), np.nan_to_num(st[:, pl.TR], nan=bp.TAU)).clip(max=bp.TAU)
     rew = (np.clip(end[:, None] - 84.0 * np.arange(T), 0, 84) - penalty * cost) / 100
     return np.stack(x, 1), (act, lp, val), (aact, alp, aval), live, rew
 
@@ -166,8 +185,12 @@ def a2c_update(net, opt, x, act, val, rew, live, entropy=0.01):
         opt.step()
 
 
-def train(kind, batch, updates, penalty, rho, seed, log, lr=3e-4, decay=False):
-    """batch(update) -> scenarios. Returns the policy after the last update (as in Xie et al.)."""
+def as_policy(kind, net):
+    return RNNPolicy(kind, {k: p.detach().numpy().copy() for k, p in net.state_dict().items()})
+
+
+def train(kind, batch, updates, penalty, rho, seed, log, lr=3e-4, decay=False, save=None, resume=None):
+    """batch(update) -> (parameter bank, scan noise sd). Returns the policy after the last update (as in Xie et al.)."""
     torch.manual_seed(seed)
     rng = np.random.default_rng([seed, 5])
     net = Net(kind)
@@ -177,11 +200,21 @@ def train(kind, batch, updates, penalty, rho, seed, log, lr=3e-4, decay=False):
         adv = Net(kind, N_KERNELS)
         aopt = torch.optim.Adam(adv.parameters(), lr=3e-4)
         kernels = np.exp(np.random.default_rng([seed, 6]).normal(0, KERNEL_SD, (N_KERNELS, 2)))
-    hist = []
-    for u in range(updates):
+    start, hist = 0, []
+    if resume:                                              # continue an interrupted run
+        start = resume["update"]
+        net.load_state_dict({k: torch.as_tensor(v) for k, v in resume["net"].items()})
+        if resume.get("opt"):
+            opt.load_state_dict(resume["opt"])
+        if adv is not None and resume.get("adv"):
+            adv.load_state_dict(resume["adv"])
+            aopt.load_state_dict(resume["aopt"])
+        rng = np.random.default_rng([seed, 5, start])
+        torch.manual_seed(seed + start)
+    for u in range(start, updates):
         if decay:
             opt.param_groups[0]["lr"] = lr * max(0.05, 1 - u / updates)
-        x, (a, lp, v), (c, clp, cv), live, rew = episode(net, kind, batch(u), rng, penalty, adv, kernels, rho)
+        x, (a, lp, v), (c, clp, cv), live, rew = episode(net, kind, *batch(u), rng, penalty, adv, kernels, rho)
         hist.append(100 * rew.sum(1).mean())
         if kind == "gallagher":
             a2c_update(net, opt, x, a, v, rew, live)
@@ -191,4 +224,8 @@ def train(kind, batch, updates, penalty, rho, seed, log, lr=3e-4, decay=False):
             ppo_update(adv, aopt, x, c, clp, cv, -rew, np.ones_like(live))
         if (u + 1) % 100 == 0:
             log(f"{kind} rho {rho} update {u + 1}: mean return {np.mean(hist[-100:]):.2f}")
-    return RNNPolicy(kind, {k: p.detach().numpy().copy() for k, p in net.state_dict().items()})
+            if save:
+                save(as_policy(kind, net), dict(update=u + 1, net=net.state_dict(), opt=opt.state_dict(),
+                                                adv=adv.state_dict() if adv is not None else None,
+                                                aopt=aopt.state_dict() if adv is not None else None))
+    return as_policy(kind, net)

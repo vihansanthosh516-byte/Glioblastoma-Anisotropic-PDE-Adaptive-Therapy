@@ -134,3 +134,40 @@ class GainNet:
 
     def choose(self, k, X, n):
         return self.gains(k, X).argmax(1)
+
+
+def fit_trees(X, D, seed=0, **kw):
+    """Boosted trees on the same gains, one set per scan; columns that are constant at a scan are ignored by the trees."""
+    from sklearn.ensemble import HistGradientBoostingRegressor
+    par = dict(max_iter=300, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=400, l2_regularization=10.0)
+    par.update(kw)
+    out, epoch = [], X[:, 23:23 + K].argmax(1)
+    for k in range(K):
+        r = epoch == k
+        out.append([HistGradientBoostingRegressor(random_state=seed, **par).fit(X[r], D[r, a]) for a in range(3)])
+    return out
+
+
+class GainTrees:
+    def __init__(self, trees, penalty=5.0):
+        self.trees, self.penalty = trees, penalty
+
+    def gains(self, k, X):
+        Z = np.column_stack([ppo.pad(k, X), np.full(len(X), self.penalty / 5, np.float32)])
+        return np.column_stack([np.zeros(len(X))] + [m.predict(Z) for m in self.trees[k]])
+
+    def choose(self, k, X, n):
+        return self.gains(k, X).argmax(1)
+
+
+class Mean:
+    """Average of the gains of several models."""
+
+    def __init__(self, models):
+        self.models = models
+
+    def gains(self, k, X):
+        return np.mean([m.gains(k, X) for m in self.models], 0)
+
+    def choose(self, k, X, n):
+        return self.gains(k, X).argmax(1)

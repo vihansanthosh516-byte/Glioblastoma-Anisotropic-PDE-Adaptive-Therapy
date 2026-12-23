@@ -16,7 +16,6 @@ import numpy as np
 
 SRC = Path(__file__).resolve().parent
 sys.path.insert(0, str(SRC))
-import trackc_calibration as cal  # noqa: E402
 import trackc_rl_rivals as rl  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("trackc_226_for_230", SRC / "226_trackc_branch_policy_dev.py")
@@ -39,6 +38,7 @@ def main():
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--decay", action="store_true")
     ap.add_argument("--tag", required=True)
+    ap.add_argument("--resume-at", type=int, default=0)
     ap.add_argument("--final", action="store_true")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -46,17 +46,28 @@ def main():
     if not a.final:
         worlds = dev.split(worlds)[0]
     t0 = time.time()
-    # a pool of practice patients made once; every update draws new ones from it
-    pool = dev.mixed_batch(worlds, 1_500_000, [SEED, a.seed])
-    size = len(pool["r"])
+    bank = np.load(OUT / f"train_bank_{len(worlds)}.npy", mmap_mode="r")            # made by script 229 from the same worlds
     rng = np.random.default_rng([SEED, a.seed, 9])
 
     def batch(u):
-        idx = rng.integers(0, size, a.n)
-        return {k: v[idx] for k, v in pool.items()}
+        return np.asarray(bank[np.sort(rng.integers(0, len(bank), a.n))]), rng.choice([0.05, 0.10, 0.20], a.n)
     log = lambda s: print(f"{time.time() - t0:6.0f} s {s}", flush=True)
-    model = rl.train(a.kind, batch, a.updates, a.penalty, a.rho if a.kind == "robust" else 0.0, a.seed, log, a.lr, a.decay)
-    (OUT / f"model_{a.tag}.pkl").write_bytes(pickle.dumps(model))
+    ckpt, mpath, resume = OUT / f"ckpt_{a.tag}.pkl", OUT / f"model_{a.tag}.pkl", None
+    if ckpt.exists():
+        resume = pickle.loads(ckpt.read_bytes())
+    elif a.resume_at:                                       # weights only: older runs saved no optimizer state
+        resume = dict(update=a.resume_at, net=pickle.loads(mpath.read_bytes()).state)
+    if resume:
+        rng = np.random.default_rng([SEED, a.seed, 9, resume["update"]])
+        log(f"continue at update {resume['update']}")
+
+    def save(model, state):
+        for path, obj in ((mpath, model), (ckpt, state)):
+            tmp = path.with_suffix(".tmp")
+            tmp.write_bytes(pickle.dumps(obj))
+            tmp.replace(path)
+    model = rl.train(a.kind, batch, a.updates, a.penalty, a.rho if a.kind == "robust" else 0.0, a.seed, log, a.lr, a.decay, save, resume)
+    mpath.write_bytes(pickle.dumps(model))
     log("done")
 
 
