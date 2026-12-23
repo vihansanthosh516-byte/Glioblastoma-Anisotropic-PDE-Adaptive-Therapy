@@ -51,5 +51,5 @@ The older arms count course cost separately for each endpoint; the new policy pa
   training run and 300 updates were used; a better tuned rival could close the gap.
 - Training and test worlds come from the same assumed family. Seeds come from the development block, not the sealed Stage 3 block.
 - The script 225 test of the older controller did not meet its rule. This result does not change that.
-- Novelty is NOT established. Only search snippets were read (see the plan).
+- The method core is NOT new (paper/trackc_branch_policy_prior_art_2026-12-22.md).
 - The 128-setting particle-filter grid was not rerun at large n.
