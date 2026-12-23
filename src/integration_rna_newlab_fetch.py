@@ -11,13 +11,13 @@ BLOCK = ("OS", "SURV", "VITAL", "DEATH", "PFS", "DFS", "DSS", "STATUS_OS", "FOLL
 
 
 def call(path, body=None):
-    for k in range(200):
+    for k in range(360):
         try:
             r = urllib.request.Request(API + path, json.dumps(body).encode() if body else None, {"Content-Type": "application/json", "Accept": "application/json"})
             return json.load(urllib.request.urlopen(r, timeout=60))
         except Exception as e:
             err = e
-            time.sleep(20)
+            time.sleep(120)
     raise err
 
 
