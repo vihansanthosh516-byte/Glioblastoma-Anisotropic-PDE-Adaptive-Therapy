@@ -162,6 +162,11 @@ CONFIGS = {
                             world_seed=20262088, patient_seed=20262089, noise_c=1_897_000, d_seed=20262090,
                             noise_d=1_897_100, e_eval_seed=20262091, e_sel_seed=20262092, noise_e=1_897_200,
                             i_seed=20262093, noise_i=1_897_300, j_seed=20262094, k_seed=20262095, noise_k=1_897_400),
+    # 2026-12-22: the same family with fresh seeds; new test worlds for the comparison with published methods (script 231)
+    "mixture_drift_q_new": dict(family="mixture_drift_q", suffix="_mixture_drift_q_new", extra_variants=False, std_courses=6,
+                                world_seed=20261980, patient_seed=20261981, noise_c=1_898_000, d_seed=20261982,
+                                noise_d=1_898_100, e_eval_seed=20261983, e_sel_seed=20261984, noise_e=1_898_200,
+                                i_seed=20261987, noise_i=1_898_300, j_seed=20261988, k_seed=20261989, noise_k=1_898_400),
 }
 STAGE_DIRS = {"C": "trackc_stage2_C_calibration", "D": "trackc_stage2_D_negative_controls",
               "E": "trackc_stage2_E_regime_map", "I": "trackc_stage2_I_numerics",
