@@ -271,3 +271,9 @@ Rules and result: `paper/integration_rna_rivals_rules_2026-12-22.md`; output `ou
 - But standard corrections tie with ours: latent-label EM 0.070, regression calibration 0.071 (all intervals include 0). Rule 2 fails.
 - No claim of a better or new method. This is a simulation gate; the fresh-test score stays 2 PASS, 8 FAIL.
 - What stands, in simulation: any proper standard correction cuts the error of a plain RNA cutoff by more than half (0.172 to about 0.071).
+
+## Update 2026-12-22: robust version of our correction, second locked test: FAIL on rule 5 (simulated survival)
+Rules and result: `paper/integration_rna_rivals2_rules_2026-12-22.md`; outputs `output/integration_rna_rivals_gate2_2026-12-22.json`, `output/integration_rna_rivals2_unseen_2026-12-22.json` (local only).
+- Test A, lab changes like those in practice: passed. Ours 0.061, best simple rival 0.067 (9.2% lower, 7.0 to 11.4), CNVassoc 0.095, VIBP 0.131.
+- Test B, new kinds of lab change: ours 0.082, EM on standardized RNA 0.083: tie (1.7%, -1.5 to 4.6). So the whole test is a FAIL.
+- Second try at this comparison, about 20 versions tried in practice. No third version on this design. Fresh-test score unchanged: 2 PASS, 8 FAIL.
