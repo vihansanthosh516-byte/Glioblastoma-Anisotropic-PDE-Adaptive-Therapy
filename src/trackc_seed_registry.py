@@ -411,6 +411,10 @@ ENTRIES = [
     _entry("193", "Stage 2D negative controls, new worlds for the published-rival test", "dev_used", [(20261982, 20261982)],
            [(1898100, 1898100)], [("output/trackc_stage2_D_negative_controls_mixture_drift_q_new/results.json", "20261982")],
            note="Run 2026-12-22. 77 controlled worlds are the test worlds of script 231."),
+    _entry("231", "Locked test against published dosing methods", "dev_used", [(20261985, 20261985)], [],
+           [("src/231_trackc_published_rivals_test.py", "20261985")],
+           note="Run once 2026-12-23 on 77 new worlds. Patients seed [20261985, world, k], noise key [20261985, world, 11-13]. "
+                "Do not rerun or retune."),
 ]
 ENTRIES.append(_reserved_stage2_dev(ENTRIES))
 ENTRIES.append(_entry("restart", "Stage 3 sealed run (restart plan)", "reserved", [(20262300, 20262489)],
