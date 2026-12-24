@@ -45,3 +45,13 @@ Source: `output/integration_rna_choice_test_2026-12-23.json`. Mean error in log 
   pick single patients, in waves, that most lower the variance of the log HR in a survival model. That is close to published design theory.
 - The best rival is simple (test the patients with the most surprising survival) and the absolute gap to it is small: 0.003 to 0.004 in log HR.
 - Rivals are our own versions with our estimator. No claim against the published packages. Not real survival. Same consortium as the source.
+
+## After the test (2026-12-24, post hoc)
+**A rival was missing.** Tao, Zeng and Lin 2020 (optimal two-phase design; survival version as described in PMC12052069) was not in the locked test. Our own simple version was run afterwards on the same patients
+with new survival draws (`src/integration_rna_choice_tao.py 40`, seed 8_960_000_000, 40 draws per cell, printed only): ours 19.2% lower (14.2 to 23.9) than one wave, 22.5% lower (17.4 to 27.4) than waves.
+It is not their software, and this check was not locked.
+
+**Novelty: the core step is NOT new.** Reinikainen and Karvanen 2016 (arXiv 1609.01547, read in parts) already pick people one by one, step by step, with a Bayesian criterion that minimizes the variance
+of the effect in a survival model, for repeated measurements. Reinikainen 2014 and Karvanen 2009 are earlier. Tao 2020 and Lotspeich 2024 give the theory for a costly covariate.
+What we did not find (10 searches, mostly abstracts): doing this for a hidden yes/no label with a cheap signal whose quality is carried over from another lab and is uncertain.
+But that is the part that added nothing in the locked test (0.6%, -2.3 to 3.4). It helped only in practice in GLASS. So today there is no proven new method, only a useful combination.

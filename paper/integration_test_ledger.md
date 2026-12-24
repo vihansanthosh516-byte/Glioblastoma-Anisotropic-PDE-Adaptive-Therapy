@@ -291,3 +291,4 @@ Rules and result: `paper/integration_rna_choice_rules_2026-12-23.md`; output `ou
 - Ours 17.0% (14.6 to 19.3) lower error than the best rival (extreme residuals), 18.2% lower than influence waves, 55.2% lower than random.
 - Secondary question FAILED: planning for unknown RNA quality added nothing (0.6%, -2.3 to 3.4), nor did the 20% doubt. So the special parts are not shown to help; the base rule is close to published theory.
 - Real-survival fresh-test score unchanged: 2 PASS, 8 FAIL. This follows three failed simulation tests of an earlier method.
+- 2026-12-24, post hoc: also 19.2% (14.2 to 23.9) below our version of the Tao 2020 design, which was missing from the locked test. Prior art: the core step is published (Reinikainen and Karvanen 2016). The possibly new part gave no gain in the locked test.
