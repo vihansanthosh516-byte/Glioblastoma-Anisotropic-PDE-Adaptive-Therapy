@@ -167,6 +167,11 @@ CONFIGS = {
                                 world_seed=20261980, patient_seed=20261981, noise_c=1_898_000, d_seed=20261982,
                                 noise_d=1_898_100, e_eval_seed=20261983, e_sel_seed=20261984, noise_e=1_898_200,
                                 i_seed=20261987, noise_i=1_898_300, j_seed=20261988, k_seed=20261989, noise_k=1_898_400),
+    # 2026-12-23: fresh seeds again; test worlds for the Houy/Zade comparison (script 234)
+    "mixture_drift_q_new2": dict(family="mixture_drift_q", suffix="_mixture_drift_q_new2", extra_variants=False, std_courses=6,
+                                 world_seed=20261992, patient_seed=20261993, noise_c=1_899_000, d_seed=20261994,
+                                 noise_d=1_899_100, e_eval_seed=20261995, e_sel_seed=20261996, noise_e=1_899_200,
+                                 i_seed=20261997, noise_i=1_899_300, j_seed=20261998, k_seed=20261999, noise_k=1_899_400),
 }
 STAGE_DIRS = {"C": "trackc_stage2_C_calibration", "D": "trackc_stage2_D_negative_controls",
               "E": "trackc_stage2_E_regime_map", "I": "trackc_stage2_I_numerics",
