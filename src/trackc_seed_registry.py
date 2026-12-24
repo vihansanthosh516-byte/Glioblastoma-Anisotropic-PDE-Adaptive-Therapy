@@ -415,6 +415,15 @@ ENTRIES = [
            [("src/231_trackc_published_rivals_test.py", "20261985")],
            note="Run once 2026-12-23 on 77 new worlds. Patients seed [20261985, world, k], noise key [20261985, world, 11-13]. "
                 "Do not rerun or retune."),
+    _entry("233", "Development of the Houy 2018 and Zade 2020 rebuilds", "dev_used", [(20261986, 20261986), (20261991, 20261991)], [],
+           [("src/233_trackc_tmz_rivals_dev.py", "20261986")],
+           note="Run 2026-12-23. 20261986 Q-learning training draws, 20261991 practice patients on the 12 held-out practice worlds."),
+    _entry("192", "Stage 2C calibration, second set of new worlds (script 234)", "dev_used", [(20261992, 20261993)],
+           [(1899000, 1899000)], [("output/trackc_stage2_C_calibration_mixture_drift_q_new2/results.json", "20261992")],
+           note="Run 2026-12-23. Config mixture_drift_q_new2."),
+    _entry("193", "Stage 2D negative controls, second set of new worlds (script 234)", "dev_used", [(20261994, 20261994)],
+           [(1899100, 1899100)], [("output/trackc_stage2_D_negative_controls_mixture_drift_q_new2/results.json", "20261994")],
+           note="Run 2026-12-23. The controlled worlds are the test worlds of script 234."),
 ]
 ENTRIES.append(_reserved_stage2_dev(ENTRIES))
 ENTRIES.append(_entry("restart", "Stage 3 sealed run (restart plan)", "reserved", [(20262300, 20262489)],
