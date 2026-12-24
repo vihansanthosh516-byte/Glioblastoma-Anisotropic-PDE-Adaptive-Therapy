@@ -26,3 +26,22 @@ Practice (best rival = residuals, `output/` files local): clear gain in GLASS; w
 
 **Novelty: small and not settled.** Choosing patients to minimize the variance, in waves, is published (Tao 2020, Lotspeich 2024). Lotspeich 2024 names censored outcomes as future work.
 Not found in 6 searches (abstracts, one full text): this for survival, patient by patient, with RNA quality carried over from another lab and distrusted. A full search is still needed.
+
+## Result (one run, 155 fresh patients, SIMULATED survival): PASS on all four rules; the secondary question FAILED
+Source: `output/integration_rna_choice_test_2026-12-23.json`. Mean error in log HR, average of 20 and 40 tests.
+
+| Way of choosing | 20 tests | 40 tests | ours lower by (95% interval) |
+|---|---|---|---|
+| ours | 0.0215 | 0.0121 | |
+| residuals (best rival) | 0.0248 | 0.0156 | 17.0% (14.6 to 19.3) |
+| influence, waves | 0.0260 | 0.0150 | 18.2% (16.0 to 20.5) |
+| strata, waves (Lotspeich idea) | 0.0332 | 0.0203 | 37.2% (34.9 to 39.3) |
+| random | 0.0430 | 0.0319 | 55.2% (53.4 to 57.0) |
+| fixed_waves (not a rival in the rule) | 0.0213 | 0.0125 | 0.6% (-2.3 to 3.4) |
+| no_doubt (ours without the 20%) | 0.0208 | 0.0127 | -0.4% (-3.4 to 2.4) |
+
+- Ours was below every rival on both machines. Largest null bias of ours: 0.004.
+- **Weakest point:** planning for the new lab's RNA quality, and the 20% doubt, added nothing here. They helped in practice in GLASS, where RNA is a weak sign. Here the gain comes from the basic step:
+  pick single patients, in waves, that most lower the variance of the log HR in a survival model. That is close to published design theory.
+- The best rival is simple (test the patients with the most surprising survival) and the absolute gap to it is small: 0.003 to 0.004 in log HR.
+- Rivals are our own versions with our estimator. No claim against the published packages. Not real survival. Same consortium as the source.

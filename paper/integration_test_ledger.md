@@ -285,3 +285,9 @@ Rules and result: `paper/integration_rna_newlab_rules_2026-12-22.md`; output `ou
 - Practice probe after the fail (spent labs, simulated survival, random patients; `src/integration_rna_fewlabels_probe.py`, output `output/integration_rna_fewlabels_probe_2026-12-23.json`, local only):
   with 20 true DNA results, GLASS error: standard EM without them 0.066, with them 0.060, with perfect recalibration 0.057. With 40: 0.070, 0.050, 0.049. CPTAC gives the same picture.
   So a few DNA results help, but a better recalibration can beat the standard EM by only about 3 to 6%. Choosing WHICH patients to test was not tried.
+
+## Update 2026-12-23: choosing which 20 or 40 patients of a new lab get a DNA test: locked test PASS (simulated survival)
+Rules and result: `paper/integration_rna_choice_rules_2026-12-23.md`; output `output/integration_rna_choice_test_2026-12-23.json`. 155 fresh TCGA array patients.
+- Ours 17.0% (14.6 to 19.3) lower error than the best rival (extreme residuals), 18.2% lower than influence waves, 55.2% lower than random.
+- Secondary question FAILED: planning for unknown RNA quality added nothing (0.6%, -2.3 to 3.4), nor did the 20% doubt. So the special parts are not shown to help; the base rule is close to published theory.
+- Real-survival fresh-test score unchanged: 2 PASS, 8 FAIL. This follows three failed simulation tests of an earlier method.
