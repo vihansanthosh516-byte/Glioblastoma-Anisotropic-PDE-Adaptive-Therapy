@@ -292,3 +292,9 @@ Rules and result: `paper/integration_rna_choice_rules_2026-12-23.md`; output `ou
 - Secondary question FAILED: planning for unknown RNA quality added nothing (0.6%, -2.3 to 3.4), nor did the 20% doubt. So the special parts are not shown to help; the base rule is close to published theory.
 - Real-survival fresh-test score unchanged: 2 PASS, 8 FAIL. This follows three failed simulation tests of an earlier method.
 - 2026-12-24, post hoc: also 19.2% (14.2 to 23.9) below our version of the Tao 2020 design, which was missing from the locked test. Prior art: the core step is published (Reinikainen and Karvanen 2016). The possibly new part gave no gain in the locked test.
+
+## Note 2026-12-24: strength check before a real-survival test of patient choice (simulated survival only; no real survival opened)
+`src/integration_rna_choice_real.py power 8980000 24 60` (printed only; 24 made-up data sets, 60 groups of 100 from the 155 patients).
+- Even when our rule is better on average (mean error 0.066; best rival 0.079, the Tao idea), it was below every rival in only 50% of the data sets, and all three draft pass rules held in only 17%.
+- Ours was below random choice (0.182) in all 24, but with a 95% interval in only 29% (60 groups is few for that interval).
+- So 155 patients cannot settle "best of all rules" on real survival. They may settle "better than random". The draft rules must change before any lock.
