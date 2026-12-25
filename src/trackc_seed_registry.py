@@ -424,6 +424,9 @@ ENTRIES = [
     _entry("193", "Stage 2D negative controls, second set of new worlds (script 234)", "dev_used", [(20261994, 20261994)],
            [(1899100, 1899100)], [("output/trackc_stage2_D_negative_controls_mixture_drift_q_new2/results.json", "20261994")],
            note="Run 2026-12-23. The controlled worlds are the test worlds of script 234."),
+    _entry("234", "Locked test against 10 rebuilt published methods", "dev_used", [(20261975, 20261975)], [],
+           [("src/234_trackc_tmz_rivals_test.py", "20261975")],
+           note="Run once 2026-12-24 on 70 new worlds. Primary rule FAILED (history rival). Do not rerun or retune."),
 ]
 ENTRIES.append(_reserved_stage2_dev(ENTRIES))
 ENTRIES.append(_entry("restart", "Stage 3 sealed run (restart plan)", "reserved", [(20262300, 20262489)],
