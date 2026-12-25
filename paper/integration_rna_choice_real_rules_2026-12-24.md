@@ -18,3 +18,19 @@ Patients without a survival time above 0 or without a status are left out. The 5
 
 **Weak points known now.** One data set, one consortium, one real survival pattern. Beating random is a low bar; most published ways should also do it. The groups overlap. A pass does not make the method new
 (core idea: Reinikainen and Karvanen 2016).
+
+## Result (one run, 2026-12-25, REAL survival): FAIL
+Source: `output/integration_rna_choice_real_2026-12-24.json` (local only, failed test). 154 patients (1 had no survival data), 128 deaths, 86 losses, 3,000 groups.
+Log HR with all true labels: 0.215.
+
+| Way of choosing | 20 tests | 40 tests | ours lower by | difference (95% interval) |
+|---|---|---|---|---|
+| ours | 0.140 | 0.069 | | |
+| random | 0.312 | 0.203 | 59.4% | -0.153 (-0.317 to +0.011) |
+| residuals, waves | 0.088 | 0.079 | -25.6% | +0.021 (-0.062 to +0.104) |
+| residuals, one wave | 0.087 | 0.081 | -24.9% | +0.021 (-0.057 to +0.098) |
+| Tao idea, one wave | 0.137 | 0.097 | 10.8% | -0.013 (-0.090 to +0.065) |
+
+- Rule 1 failed: the interval against random just includes 0. Rule 2 held (59.4% lower, at least 20% needed).
+- Described only: the simple residual rule had the lowest average error, lower than ours with 20 tests and higher with 40. None of the differences between the smart ways is clear.
+- The survival of these patients is now spent for this question. No rerun and no change of the rule on it.

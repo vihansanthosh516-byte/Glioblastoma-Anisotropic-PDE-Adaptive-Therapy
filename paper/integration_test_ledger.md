@@ -298,3 +298,9 @@ Rules and result: `paper/integration_rna_choice_rules_2026-12-23.md`; output `ou
 - Even when our rule is better on average (mean error 0.066; best rival 0.079, the Tao idea), it was below every rival in only 50% of the data sets, and all three draft pass rules held in only 17%.
 - Ours was below random choice (0.182) in all 24, but with a 95% interval in only 29% (60 groups is few for that interval).
 - So 155 patients cannot settle "best of all rules" on real survival. They may settle "better than random". The draft rules must change before any lock.
+
+## Update 2026-12-25: patient choice on REAL survival of 154 TCGA array patients: FAIL
+Rules and result: `paper/integration_rna_choice_real_rules_2026-12-24.md`; output `output/integration_rna_choice_real_2026-12-24.json` (local only).
+- Main question was only "better than random". Ours had 59.4% lower error, but the 95% interval just includes 0 (-0.317 to +0.011). Too few patients for a clear answer.
+- The simple published-type residual rule had the lowest average error (0.083 against 0.104 for ours), not clearly different. The simulated win over it was not seen here.
+- Real-survival fresh-test score: 2 PASS, 9 FAIL.
