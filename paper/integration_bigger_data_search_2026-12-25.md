@@ -16,3 +16,15 @@ Needed for the same patients: CDKN2A RNA, a true DNA call, survival, age. Open a
 - cBioPortal: no further adult glioma study with both RNA and DNA calls beyond TCGA, GLASS, CPTAC and mouse-grown tumors (list of 2026-12-23).
 
 This was a targeted search (5 paper searches, 1 web search, the cBioPortal study list), not an exhaustive one.
+
+## Is it big enough? (SIMULATED survival, printed only: `src/integration_rna_choice_size.py`, seeds 8991000 and 8992000)
+Real RNA odds, labels, age and IDH from 370 already used patients; 18 made-up data sets per size; 60 groups each.
+
+| Patients | clearly better than random | clearly better than the residual rule |
+|---|---|---|
+| 240 | 61% | 17% |
+| 360 | 67% | 28% |
+
+- 18 data sets is rough. 60 groups makes the intervals too wide, so a full run (3,000 groups) should do somewhat better. This was not checked.
+- The simulation assumes RNA, DNA truth and IDH as good as in the used patients. REMBRANDT is worse on DNA truth and has no measured IDH, so its real chance is probably lower.
+- Conclusion: REMBRANDT may settle "better than random" but is unlikely to settle "better than the simple residual rule".
