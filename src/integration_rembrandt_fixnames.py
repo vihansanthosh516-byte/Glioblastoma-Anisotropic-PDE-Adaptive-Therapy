@@ -1,6 +1,7 @@
 """REMBRANDT RNA table on GEO (GSE108474): gene names are attached to the wrong rows, both in the authors' table and in the series matrix. Found 2026-12-25.
 Rule found from sex genes only: the values are in chip-set order (62 control probes, old U133A probes, U133B probes, then the newer 155xxxx to 157xxxx probes),
 while the names were sorted as text and the control probes were dropped from the names only.
+WARNING: checked against raw files (src/integration_rembrandt_rawcheck.py): right for the U133A and U133B probes, NOT right for the 155xxxx to 157xxxx probes. Do not use those.
 This rebuilds the order, tests it on genes NOT used to find it (own DNA copy number, same-gene probe pairs), and writes rna_fixed.json. No survival is read."""
 import gzip
 import json
