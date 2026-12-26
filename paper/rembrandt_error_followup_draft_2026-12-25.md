@@ -1,4 +1,4 @@
-# DRAFT, NOT SENT: follow-up email to the REMBRANDT data owners
+# SENT 2026-12-25 (evening, local time) with the author's OK: follow-up email to the REMBRANDT data owners
 
 **To:** Krithika Bhuvaneshwar, kb472@georgetown.edu (send as a reply in the same thread as the first email)
 **Subject:** Re: Possible row-label shift in the GSE108474 (REMBRANDT) expression table
@@ -43,4 +43,4 @@ Independent student researcher
 
 ## Notes (not part of the email)
 - Numbers: `paper/rembrandt_gene_name_error_2026-12-25.md`, section "Check against the RAW chip files"; scripts `src/integration_rembrandt_rawcheck.py` and `src/integration_rembrandt_rawtail.py`.
-- Do not send without the author's clear OK.
+- Sent as a reply in Gmail thread 1a2b08a84747e852. Wait for their answer before telling others that the data is wrong.
