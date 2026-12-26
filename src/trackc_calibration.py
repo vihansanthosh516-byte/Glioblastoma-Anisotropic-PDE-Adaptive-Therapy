@@ -172,6 +172,15 @@ CONFIGS = {
                                  world_seed=20261992, patient_seed=20261993, noise_c=1_899_000, d_seed=20261994,
                                  noise_d=1_899_100, e_eval_seed=20261995, e_sel_seed=20261996, noise_e=1_899_200,
                                  i_seed=20261997, noise_i=1_899_300, j_seed=20261998, k_seed=20261999, noise_k=1_899_400),
+    # 2026-12-26: two more fresh sets for the larger locked test (script 236); seeds checked free in the registry
+    "mixture_drift_q_new3": dict(family="mixture_drift_q", suffix="_mixture_drift_q_new3", extra_variants=False, std_courses=6,
+                                 world_seed=20262500, patient_seed=20262501, noise_c=1_900_000, d_seed=20262502,
+                                 noise_d=1_900_100, e_eval_seed=20262503, e_sel_seed=20262504, noise_e=1_900_200,
+                                 i_seed=20262505, noise_i=1_900_300, j_seed=20262506, k_seed=20262507, noise_k=1_900_400),
+    "mixture_drift_q_new4": dict(family="mixture_drift_q", suffix="_mixture_drift_q_new4", extra_variants=False, std_courses=6,
+                                 world_seed=20262510, patient_seed=20262511, noise_c=1_901_000, d_seed=20262512,
+                                 noise_d=1_901_100, e_eval_seed=20262513, e_sel_seed=20262514, noise_e=1_901_200,
+                                 i_seed=20262515, noise_i=1_901_300, j_seed=20262516, k_seed=20262517, noise_k=1_901_400),
 }
 STAGE_DIRS = {"C": "trackc_stage2_C_calibration", "D": "trackc_stage2_D_negative_controls",
               "E": "trackc_stage2_E_regime_map", "I": "trackc_stage2_I_numerics",
