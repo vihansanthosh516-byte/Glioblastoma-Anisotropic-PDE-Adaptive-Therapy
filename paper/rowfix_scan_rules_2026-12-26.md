@@ -23,3 +23,10 @@ If 3 cannot be done, it stays "possible". A strange sample is looked at by hand 
 **Limits known now.** Three samples can miss a mistake in other samples. Mistakes in fewer than about 800 rows are not seen, and in tables with many low windows fewer than about 2,000 rows can be missed. GPL6244, GPL6480 and GPL8300 have no shared names with other chips, so their reference has fewer series. A series whose names are wrong can also spoil the reference a little, the median limits this. A count of zero does not show that no mistakes exist.
 
 One run. Classes are not changed afterwards.
+
+## Status of the one run (2026-12-26)
+Run once: 550 samples in 212 series. Fits: 487 samples. Strange: 54 samples in 23 series. Suspect: 9 samples in 3 series, from 2 labs (two of the series are from the same lab and show the same shifts). In all 9, the given names have a correlation near 0 with the usual levels, and stretches of rows fit well (0.5 to 0.98) at another place.
+
+These are leads, not proven mistakes: rules 2 and 3 are not done yet. The result file with the series numbers, `output/rowfix_scan_2026-12-26.json`, stays local until the outside check is done and the owners are told.
+
+Weak point: all GPL6480 samples were "strange", so that chip type was not checked in a useful way. Most of its tables are ratios, which spoils the reference.
