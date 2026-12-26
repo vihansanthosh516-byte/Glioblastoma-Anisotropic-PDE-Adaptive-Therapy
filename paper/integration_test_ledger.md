@@ -311,3 +311,9 @@ Rules and result: `paper/integration_rembrandt_rules_2026-12-25.md`; output `out
 - Not clearly better than the simple residual rule, and tied with the published Tao idea. No new-method claim.
 - The GEO RNA table had gene names on the wrong rows; we repaired it before the test (`paper/rembrandt_gene_name_error_2026-12-25.md`). Owners asked by email, no answer yet.
 - Real-survival fresh-test score: 3 PASS, 9 FAIL.
+
+## Update 2026-12-26: rowfix, a tool that puts misplaced gene names back on the right rows: locked test PASS (made-up mistakes in 11 real tables)
+Rules and result: `paper/rowfix_test_rules_2026-12-26.md`; output `output/rowfix_test_2026-12-26.json`; tool `src/rowfix.py`.
+- 94.5% of the rows got the right name and 0.2% a wrong one. Best other method: 83.8% right, 16.1% wrong. Net higher by 0.266 (0.199 to 0.345).
+- The mistakes were made by us; the rivals are our own simple versions; weakest kind is "drift" (84% right). Novelty not proven (limited search).
+- This is not a survival test, so the real-survival score stays 3 PASS, 9 FAIL.
