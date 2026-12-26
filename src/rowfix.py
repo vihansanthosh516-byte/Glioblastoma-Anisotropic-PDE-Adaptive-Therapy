@@ -1,4 +1,4 @@
-"""rowfix: find and repair gene or probe names that sit on the wrong rows of an expression table. No raw files needed.
+"""rowfix: find and repair gene or probe names that sit on the wrong rows of an expression table. No raw files needed. Run with: py -3.14 (needs numpy, scipy, numba)
 Input: the table, its names, and one correct table from the same platform (any lab). The input is never changed; output is a name and a confidence for each row.
 1. Each stretch of rows is searched in several name orders by the usual level of the probes (cross-correlation). This gives the possible shifts.
 2. A hidden Markov model walks down the table. Its state is (name order, shift). Small slips are cheap, far jumps are dear, and "no name" is allowed.
@@ -7,11 +7,13 @@ Input: the table, its names, and one correct table from the same platform (any l
 4. Rows below the wanted confidence get no name."""
 import re
 
+import numba as nb
 import numpy as np
 from scipy.stats import norm
 
 Z = lambda a, ax=-1: (a - a.mean(ax, keepdims=True)) / (a.std(ax, keepdims=True) + 1e-9)
 nscore = lambda m: norm.ppf((np.argsort(np.argsort(m)) + .5) / len(m))
+FULL = ("level", "spread", "partners")
 
 
 def clean(V):
@@ -25,115 +27,169 @@ def clean(V):
 
 
 def orders(names):
-    """name orders seen in practice: as in the correct table, text sort, text sort without upper/lower case, number sort"""
+    """name orders seen in practice: as given, text sort, text sort without upper/lower case, number sort, and the last three backwards"""
     n = [str(k) for k in names]
     first = lambda k: re.match(r"\d+", k)
     num = lambda k: (0, int(first(k).group()), k) if first(k) else (1, 0, k)
-    out = {"reference": n, "text": sorted(n), "nocase": sorted(n, key=str.lower), "number": sorted(n, key=num)}
-    keep = {}
-    for k, o in out.items():
-        if not any(o == q for q in keep.values()):
-            keep[k] = o
-    return keep
+    out = {"given": n, "text": sorted(n), "nocase": sorted(n, key=str.lower), "number": sorted(n, key=num)}
+    out |= {k + " backwards": out[k][::-1] for k in ("text", "nocase", "number")}
+    return out
 
 
-def shifts(x, r, win):
+def shifts(x, r, win, step=2):
     """for stretches of `win` rows of x: best place in the sequence r and its correlation"""
+    if min(len(r), len(x)) < 2 * win:
+        return []
     m, L = len(r), 1 << int(np.ceil(np.log2(len(r) + win)))
     c1, c2 = np.concatenate([[0], np.cumsum(r)]), np.concatenate([[0], np.cumsum(r ** 2)])
-    sd = np.sqrt(np.maximum((c2[win:] - c2[:-win]) / win - ((c1[win:] - c1[:-win]) / win) ** 2, 1e-6))
+    sd = np.sqrt(np.maximum((c2[win:] - c2[:-win]) / win - ((c1[win:] - c1[:-win]) / win) ** 2, 1e-2))
     F, out = np.fft.rfft(r, L), []
-    for a in range(0, len(x) - win + 1, win // 2):
+    for a in range(0, len(x) - win + 1, win // step):
         c = np.fft.irfft(F * np.conj(np.fft.rfft(Z(x[a:a + win]), L)), L)[:m - win + 1] / win / sd
         j = int(np.argmax(c))
         out.append((a, j, float(c[j])))
     return out
 
 
-def bands(x, level, O, wins=(400, 150), band=200, most=8):
-    """possible shifts (row minus place), as bands of states. A shift must be seen twice, or once with a very high correlation."""
-    out = []
+def bands(x, y, O, wins=(400, 150), band=200, most=16):
+    """possible shifts (place minus row), as bands of states. A shift must be seen in two stretches, or in one with a very high correlation,
+    and it must explain stretches that the shifts already chosen do not explain as well."""
+    cand = []
     for o, idx in O.items():
-        r, hit = level[idx], []
+        r, hit = y[idx], []
         for w in wins:
-            # chance level for the best of many places, from the same stretches turned around
-            null = np.quantile([c for _, _, c in shifts(x[::-1], r, w)], .99)
-            hit += [(j - a, c - null) for a, j, c in shifts(x, r, w) if c > null]
-        hit = sorted(hit)
+            s = shifts(x, r, w)
+            if s:
+                null = np.quantile([c for _, _, c in shifts(x[::-1], r, w)], .99)  # chance level for the best of many places: the same stretches turned around
+                if "backwards" in o:
+                    null = max(null, np.quantile([c for _, _, c in shifts(np.random.default_rng(0).permutation(x), r, w)], .99))
+                hit += [(j - a, c - null, (w, a), c) for a, j, c in s if c > null]
+        hit.sort()
         while hit:
             d = np.array([h[0] for h in hit])
-            score = np.array([sum(h[1] for h in hit[np.searchsorted(d, q - band // 2):np.searchsorted(d, q + band // 2 + 1)]) for q in d])
-            c = d[int(np.argmax(score))]
+            cs = np.concatenate([[0], np.cumsum([h[1] for h in hit])])
+            c = d[int(np.argmax(cs[np.searchsorted(d, d + band // 2, "right")] - cs[np.searchsorted(d, d - band // 2)]))]
             near = [h for h in hit if abs(h[0] - c) <= band // 2]
-            if len(near) >= 2 or near[0][1] > .15:
-                out.append((max(score), o, int(np.median([h[0] for h in near]))))
+            cand.append((o, int(np.median([h[0] for h in near])), near))
             hit = [h for h in hit if abs(h[0] - c) > band // 2]
-    out.sort(reverse=True)
-    keep, t = [], np.arange(len(x))
-    # two bands that mean the same names for nearly the same rows are one band
-    at = lambda o, c, d: np.where((t + c + d >= 0) & (t + c + d < len(O[o])), O[o][np.clip(t + c + d, 0, len(O[o]) - 1)], -1)
-    for _, o, c in out:
-        a = at(o, c, 0)
-        if not any(abs(c - c2) <= band and (a == at(o2, c2, c - c2))[a >= 0].mean() > .98 for o2, c2 in keep):
-            keep.append((o, c))
-    return keep[:most]
+    keep, seen = [], {}
+    while cand and len(keep) < most:
+        new = [[h for h in near if h[3] > seen.get(h[2], -1) + .02] for _, _, near in cand]
+        gain = [sum(h[1] for h in q) if len(q) >= 2 or (q and q[0][1] > .15) else 0. for q in new]
+        i = int(np.argmax(gain))
+        if gain[i] <= 0:
+            break
+        o, c, near = cand.pop(i)
+        keep.append((o, c))
+        for h in near:
+            seen[h[2]] = max(seen.get(h[2], -1), h[3])
+    return keep
 
 
-def walk(n, B, O, evid, band, slip=.003, hop=3e-4, jump=2e-5, block=4000):
-    """forward-backward over states (band, shift). evid(rows, names) gives the log evidence that these pairs are right. Returns best name and its probability for each row."""
-    S = [(O[o], c + np.arange(-band, band + 1)) for o, c in B]
-    w, nb = 2 * band + 1, len(B)
-    K = nb * w + 1
+@nb.njit(fastmath=True, cache=True)
+def _emit(t, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, N, E):
+    k = P.shape[1]
+    for q in range(len(cen)):
+        for d in range(w):
+            s, p = q * w + d, t + cen[q] + d - h
+            if p < 0 or p >= olen[q]:
+                N[s], E[s] = -1, 6e-6
+                continue
+            n = OO[q, p]
+            N[s] = n
+            if not known[n]:
+                E[s] = 1.
+                continue
+            u, v = x[t], y[n]
+            e = b[0] + b[1] * (u - v) ** 2 + b[2] * abs(u - v) + b[3] * u * v + b[4] * (u * u + v * v)
+            g = sx[t] - sy[n]
+            e += b[5] * g * g + b[6] * abs(g)
+            if k:
+                c = 0.
+                for i in range(k):
+                    c += P[t, i] * Q[n, i]
+                e += b[7] * c + b[8] * c * max(sx[t], -1.) + b[9] * c * abs(c)
+            E[s] = np.exp(min(max(e, -12.), 12.))
+    N[-1], E[-1] = -1, 1.
 
-    def emit(a, b):
-        t = np.arange(a, b)
-        N, E = np.full((b - a, K), -1), np.zeros((b - a, K), "f4")
-        for q, (idx, d) in enumerate(S):
-            p = t[:, None] + d[None]
-            ok = (p >= 0) & (p < len(idx))
-            nm = np.where(ok, idx[np.clip(p, 0, len(idx) - 1)], -1)
-            N[:, q * w:(q + 1) * w] = nm
-            i, j = np.where(ok)
-            E[i, q * w + j] = evid(t[i], nm[i, j])
-        E[:, :-1][N[:, :-1] < 0] = -12
-        return N, np.exp(np.clip(E, -12, 12))
 
-    def step(f):
-        tot, g = f.sum(), f[:-1].reshape(nb, w)
-        s = np.zeros_like(g)
-        s[:, 1:] += g[:, :-1]
-        s[:, :-1] += g[:, 1:]
-        r = np.empty_like(f)
-        r[:-1] = ((1 - 2 * slip - hop - jump) * g + slip * s + hop / w * g.sum(1, keepdims=True)).ravel()
-        r[-1] = (1 - jump * 5) * f[-1]
-        return r + tot * jump / K + np.concatenate([np.full(K - 1, 5 * jump * f[-1] / (K - 1)), [tot * jump * .5]])
+@nb.njit(fastmath=True, cache=True)
+def _step(f, out, B, w, slip, hop, jump):
+    K = len(f)
+    tot, last = 0., f[-1]
+    for i in range(K):
+        tot += f[i]
+    base = tot * jump / K + 5 * jump * last / (K - 1)
+    for q in range(B):
+        a = q * w
+        s = 0.
+        for i in range(a, a + w):
+            s += f[i]
+        s *= hop / w
+        for i in range(a, a + w):
+            v = (1 - 2 * slip - hop - jump) * f[i] + s + base
+            if i > a:
+                v += slip * f[i - 1]
+            if i < a + w - 1:
+                v += slip * f[i + 1]
+            out[i] = v
+    out[-1] = (1 - 5 * jump) * last + tot * jump * .5
 
-    starts = list(range(0, n, block))
-    f, keep = np.full(K, 1. / K), []
-    for a in starts:
-        keep.append(f.copy())
-        _, E = emit(a, min(n, a + block))
-        for e in E:
-            f = step(f) * e
-            f /= f.sum()
-    name, prob = np.full(n, -1), np.zeros(n)
-    g = np.ones(K)
-    for a, f in zip(starts[::-1], keep[::-1]):
-        b = min(n, a + block)
-        N, E = emit(a, b)
-        A = np.empty((b - a, K))
-        for t, e in enumerate(E):
-            f = step(f) * e
-            f /= f.sum()
-            A[t] = f
-        for t in range(b - a - 1, -1, -1):
-            p = A[t] * g
-            p /= p.sum()
-            j = int(np.argmax(p))
-            name[a + t], prob[a + t] = N[t, j], p[N[t] == N[t, j]].sum()
-            g = step(g * E[t])
-            g /= g.sum()
-    return name, prob
+
+@nb.njit(fastmath=True, cache=True)
+def _walk(n, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, slip, hop, jump, block):
+    B = len(cen)
+    K = B * w + 1
+    nk = (n + block - 1) // block
+    keep, f, g = np.empty((nk, K)), np.full(K, 1. / K), np.empty(K)
+    N, E = np.empty(K, np.int64), np.empty(K)
+    for t in range(n):
+        if t % block == 0:
+            keep[t // block] = f
+        _emit(t, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, N, E)
+        _step(f, g, B, w, slip, hop, jump)
+        s = 0.
+        for i in range(K):
+            g[i] *= E[i]
+            s += g[i]
+        for i in range(K):
+            f[i] = g[i] / s
+    name, prob, band, place = np.full(n, -1), np.zeros(n), np.full(n, -1), np.zeros(n, np.int64)
+    back, tmp = np.ones(K), np.empty(K)
+    A, EE, NN = np.empty((block, K)), np.empty((block, K)), np.empty((block, K), np.int64)
+    for c in range(nk - 1, -1, -1):
+        a, z = c * block, min(n, (c + 1) * block)
+        f[:] = keep[c]
+        for t in range(a, z):
+            _emit(t, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, NN[t - a], EE[t - a])
+            _step(f, g, B, w, slip, hop, jump)
+            s = 0.
+            for i in range(K):
+                g[i] *= EE[t - a, i]
+                s += g[i]
+            for i in range(K):
+                f[i] = g[i] / s
+                A[t - a, i] = f[i]
+        for t in range(z - 1, a - 1, -1):
+            s, j, m = 0., 0, -1.
+            for i in range(K):
+                tmp[i] = A[t - a, i] * back[i]
+                s += tmp[i]
+                if tmp[i] > m:
+                    m, j = tmp[i], i
+            v = 0.
+            for i in range(K):
+                if NN[t - a, i] == NN[t - a, j]:
+                    v += tmp[i]
+            name[t], prob[t], band[t] = NN[t - a, j], v / s, j // w if j < K - 1 else -1
+            place[t] = j % w
+            for i in range(K):
+                tmp[i] = back[i] * EE[t - a, i]
+            _step(tmp, back, B, w, slip, hop, jump)
+            s = back.sum()
+            for i in range(K):
+                back[i] /= s
+    return name, prob, band, place
 
 
 def one_each(name, prob):
@@ -146,73 +202,99 @@ def one_each(name, prob):
     return out
 
 
-def evidence(X, R, x, y, row, nam, use=("level", "spread", "partners"), anchors=1500, seed=0):
-    """learn from sure pairs (row, nam) how much level, spread and partners say about a right pair"""
+def evidence(X, R, x, y, sx, sy, row, nam, use=FULL, anchors=1500, k=40, seed=0):
+    """learn from sure pairs (row, nam) how much level, spread and partners say about a right pair. Returns weights, partner profiles and the AUC on held-out sure pairs."""
     rng = np.random.default_rng(seed)
-    sx, sy = nscore(X.std(1)), nscore(R.std(1))
-    v = sx[row] + sy[nam]
-    a = rng.permutation(np.argsort(-v)[:min(3 * anchors, len(row) // 2)])[:anchors]
-    P, Q = None, None
-    if "partners" in use:
+    P, Q = np.zeros((len(X), 0), "f4"), np.zeros((len(R), 0), "f4")
+    a = np.array([], int)
+    if "partners" in use and min(X.shape[1], R.shape[1]) >= 8:
+        a = rng.permutation(np.argsort(-(sx[row] + sy[nam]))[:min(3 * anchors, len(row) // 2)])[:anchors]
         f = lambda M, i: Z((Z(M) @ Z(M[i]).T) / M.shape[1]).astype("f4")
         P, Q = f(X, row[a]), f(R, nam[a])
-        # the anchors carry overlapping information: turn them into independent directions that both tables share
-        U, s, Wt = np.linalg.svd((P[row].T @ Q[nam]) / len(row), full_matrices=False)
-        k = 40
+        # the anchors carry overlapping information: turn them into a few independent directions that both tables share
+        U, _, Wt = np.linalg.svd((P[row].T @ Q[nam]) / len(row), full_matrices=False)
         P, Q = P @ U[:, :k], Q @ Wt[:k].T
-        w = np.sqrt(np.maximum((P[row] * Q[nam]).mean(0), 0))
-        P, Q = P / P.std(0) , Q / Q.std(0)
-        P, Q = P / (np.linalg.norm(P, axis=1, keepdims=True) + 1e-6), Q / (np.linalg.norm(Q, axis=1, keepdims=True) + 1e-6)
+        unit = lambda M: (M / M.std(0) / (np.linalg.norm(M / M.std(0), axis=1, keepdims=True) + 1e-6)).astype("f4")
+        P, Q = unit(P), unit(Q)
 
     def feats(r, n):
-        c = [np.ones(len(r))]
+        d, g = x[r] - y[n], sx[r] - sy[n]
+        F = np.zeros((len(r), 10))
+        F[:, 0] = 1
         if "level" in use:
-            c += [(x[r] - y[n]) ** 2, np.abs(x[r] - y[n]), x[r] * y[n], x[r] ** 2 + y[n] ** 2]
+            F[:, 1:5] = np.column_stack([d ** 2, np.abs(d), x[r] * y[n], x[r] ** 2 + y[n] ** 2])
         if "spread" in use:
-            c += [(sx[r] - sy[n]) ** 2, np.abs(sx[r] - sy[n])]
-        if P is not None:
+            F[:, 5:7] = np.column_stack([g ** 2, np.abs(g)])
+        if P.shape[1]:
             s = np.einsum("ij,ij->i", P[r], Q[n])
-            c += [s, s * np.maximum(sx[r], -1), s * np.abs(s)]
-        return np.column_stack(c)
+            F[:, 7:] = np.column_stack([s, s * np.maximum(sx[r], -1), s * np.abs(s)])
+        return F
 
-    t = rng.permutation(np.setdiff1d(np.arange(len(row)), a))[:15000]
-    F = np.vstack([feats(row[t], nam[t]), feats(row[t], nam[rng.permutation(t)])])
-    l = np.concatenate([np.ones(len(t)), np.zeros(len(t))])
-    b = np.zeros(F.shape[1])
+    t = rng.permutation(np.setdiff1d(np.arange(len(row)), a))[:20000]
+    t, v = t[len(t) // 4:], t[:len(t) // 4]
+    pair = lambda q: (np.vstack([feats(row[q], nam[q]), feats(row[q], nam[rng.permutation(q)])]), np.repeat([1., 0.], len(q)))
+    F, l = pair(t)
+    b = np.zeros(10)
     for _ in range(25):
         p = 1 / (1 + np.exp(-np.clip(F @ b, -30, 30)))
-        b += np.linalg.solve((F * (p * (1 - p))[:, None]).T @ F + 1e-3 * np.eye(len(b)), F.T @ (l - p) - 1e-3 * b)
-    q = F @ b
-    auc = (np.argsort(np.argsort(q))[:len(t)].mean() - (len(t) - 1) / 2) / len(t)
-    return (lambda r, n: (feats(r, n) @ b).astype("f4")), float(auc)
+        b += np.linalg.solve((F * (p * (1 - p))[:, None]).T @ F + 1e-2 * np.eye(10), F.T @ (l - p) - 1e-2 * b)
+    q = pair(v)[0] @ b
+    return b, P, Q, float((np.argsort(np.argsort(q))[:len(v)].mean() - (len(v) - 1) / 2) / len(v))
 
 
-def repair(X, names, R, rnames, sure=.95, band=200, use=("level", "spread", "partners"), passes=2, say=False):
-    """X: table with doubtful names. R, rnames: correct table of the same platform. Returns dict: name per row (None = not sure), probability, verdict on the given names."""
-    X, R, rnames = clean(X), clean(R), [str(k) for k in rnames]
+def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.002, hop=3e-4, jump=2e-5, say=False):
+    """X: table with doubtful names. R, rnames: correct table of the same platform.
+    Returns dict: name per row (None = not sure), prob, agree (share of named rows where the given name stays), evidence (AUC), shifts tried"""
+    X, R, names, rnames = clean(X), clean(R), [str(k) for k in names], [str(k) for k in rnames]
     at = {k: i for i, k in enumerate(rnames)}
-    x, y = nscore(X.mean(1)), nscore(R.mean(1))
-    O = {k: np.array([at[q] for q in o]) for k, o in orders(rnames).items()}
-    given = np.array([at.get(str(k), -1) for k in names])
-    O["given"] = given[given >= 0]
+    # names that the correct table does not have can still be placed by the names around them
+    extra = [k for k in dict.fromkeys(names) if k not in at]
+    alln = rnames + extra
+    at.update({k: len(rnames) + i for i, k in enumerate(extra)})
+    known = np.arange(len(alln)) < len(rnames)
+    given = np.array([at[k] for k in names])
+    mine = np.zeros(len(alln), bool)
+    mine[given] = True
+    use_scale = mine[:len(rnames)] if mine[:len(rnames)].sum() > 1000 else np.ones(len(rnames), bool)
+    pad = lambda v: np.concatenate([v, np.zeros(len(extra))])
+    def scale(v):  # normal score among the probes that this table has
+        s = np.sort(v[use_scale])
+        return pad(norm.ppf(np.clip((np.searchsorted(s, v, "left") + np.searchsorted(s, v, "right") + 1) / 2 / (len(s) + 1), .5 / len(s), 1 - .5 / len(s))))
+    x, sx, y, sy = nscore(X.mean(1)), nscore(X.std(1)), scale(R.mean(1)), scale(R.std(1))
+    O = {k: np.array([at[q] for q in o]) for k, o in orders(names).items()}
+    if mine.mean() < .999:
+        O |= {"all " + k: np.array([at[q] for q in o]) for k, o in orders(rnames).items()}
     B = bands(x, y, O, band=band)
+    none = dict(first=[None] * len(X), name=[None] * len(X), prob=np.zeros(len(X)), agree=np.nan, evidence=np.nan, shifts=[])
     if say:
-        print("  shifts to try", [(o, -c) for o, c in B])
+        print("  shifts to try", B)
     if not B:
-        return dict(name=[None] * len(X), prob=np.zeros(len(X)), agree=np.nan, evidence=np.nan)
-    rho = .8
-    first = lambda r, n: (-(x[r] - y[n]) ** 2 / (2 * (1 - rho ** 2)) + (1 - rho) * -x[r] * y[n] / (1 - rho ** 2) + (x[r] ** 2 + y[n] ** 2) / 2 - .5 * np.log(1 - rho ** 2)) if False else \
-        (-(x[r] ** 2 - 2 * rho * x[r] * y[n] + y[n] ** 2) / (2 * (1 - rho ** 2)) + (x[r] ** 2 + y[n] ** 2) / 2 - .5 * np.log(1 - rho ** 2)).astype("f4")
-    ev, auc = first, np.nan
+        return none
+    rho, c = .8, 1 / (2 * (1 - .8 ** 2))
+    b, P, Q, auc = np.array([-.5 * np.log(1 - rho ** 2), 0, 0, 2 * rho * c, .5 - c, 0, 0, 0, 0, 0]), np.zeros((len(X), 0), "f4"), np.zeros((len(alln), 0), "f4"), np.nan
     for p in range(passes):
-        name, prob = walk(len(X), B, O, ev, band)
+        m = max(len(O[o]) for o, _ in B)
+        OO = np.array([np.concatenate([O[o], np.zeros(m - len(O[o]), int)]) for o, _ in B])
+        name, prob, bd, place = _walk(len(X), OO, np.array([len(O[o]) for o, _ in B]), np.array([q for _, q in B]), 2 * band + 1, band, x, y, sx, sy, known, P, Q, b, slip, hop, jump, 1000)
         name = one_each(name, prob)
         k = np.where((name >= 0) & (prob > .99))[0]
+        k = k[known[name[k]]]
+        if p == 0:  # level only, kept for comparison
+            first = [alln[q] if q >= 0 and v >= sure else None for q, v in zip(name, prob)]
         if say:
-            print("  pass", p + 1, "sure rows", len(k), "evidence AUC", auc)
+            print("  pass", p + 1, "slip rate", round(slip, 5), "sure rows", len(k), "evidence AUC", auc)
         if len(k) < 1000 or p == passes - 1:
             break
-        ev, auc = evidence(X, R, x, y, k, name[k], use)
+        # how often do names slip in this table? counted between neighbouring sure rows, so a clean table is not cut up
+        off = np.array([q for _, q in B])[bd[k]] + place[k]
+        near = (np.diff(k) <= 3) & (np.diff(bd[k]) == 0)
+        moved = np.abs(np.diff(off))[near]
+        slip = float(np.clip(((moved > 0) & (moved <= 10)).sum() / max(near.sum(), 1), 1e-4, .01))
+        used = np.bincount(bd[k], minlength=len(B)) >= 30  # shifts that no sure row uses are dropped
+        B = [q for q, u in zip(B, used) if u]
+        b, P, Q, auc = evidence(X, R, x, y, sx, sy, k, name[k], use)
+        Q = np.vstack([Q, np.zeros((len(extra), Q.shape[1]), "f4")])
+        if auc < .6:  # the first pass was not real: names of sure rows say nothing about their values
+            return none | dict(evidence=auc, shifts=B)
     ok = (name >= 0) & (prob >= sure)
-    both = ok & (given >= 0) if len(given) == len(X) else ok & False
-    return dict(name=[rnames[q] if o else None for q, o in zip(name, ok)], prob=prob, agree=float((name[both] == given[both]).mean()) if both.any() else np.nan, evidence=auc)
+    return dict(first=first, name=[alln[q] if o else None for q, o in zip(name, ok)], prob=prob, agree=float((name[ok] == given[ok]).mean()) if ok.any() else np.nan, evidence=auc, shifts=B)
