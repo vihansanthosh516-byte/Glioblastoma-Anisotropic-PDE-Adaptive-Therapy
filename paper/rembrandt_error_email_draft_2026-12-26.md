@@ -1,4 +1,4 @@
-# DRAFT, NOT SENT: email to the REMBRANDT data owners
+# SENT 2026-12-26 from the author's Gmail, with the author's OK: email to the REMBRANDT data owners
 
 **To:** Krithika Bhuvaneshwar, kb472@georgetown.edu (the contact named on the GEO page of GSE108474, read 2026-12-25)
 **Subject:** Possible row-label shift in the GSE108474 (REMBRANDT) expression table
@@ -35,9 +35,9 @@ I am happy to send my short Python script that shows the problem and the reorder
 
 Thank you for your time.
 
-[YOUR NAME]
-[YOUR SCHOOL OR "Independent student researcher", only if true]
-[YOUR EMAIL]
+(signed with the author's name)
+Independent student researcher
+(author's email)
 
 ---
 
