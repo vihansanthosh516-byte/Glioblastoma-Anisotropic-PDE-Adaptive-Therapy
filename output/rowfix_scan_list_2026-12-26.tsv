@@ -1,0 +1,627 @@
+series	sample	platform	rows	samples_in_series	title
+GSE318047	GSM9485345	GPL570	54630	12	Whole transcriptome microarray gene expression profiling of human cerebral cortex specimens of glioblastoma patients (Group3)
+GSE318047	GSM9485351	GPL570	54630	12	Whole transcriptome microarray gene expression profiling of human cerebral cortex specimens of glioblastoma patients (Group3)
+GSE318047	GSM9485356	GPL570	54630	12	Whole transcriptome microarray gene expression profiling of human cerebral cortex specimens of glioblastoma patients (Group3)
+GSE318046	GSM9485329	GPL570	54630	16	Whole transcriptome microarray gene expression profiling of cerebral cortex specimens from glioblastoma patients (Group2)
+GSE318046	GSM9485337	GPL570	54630	16	Whole transcriptome microarray gene expression profiling of cerebral cortex specimens from glioblastoma patients (Group2)
+GSE318046	GSM9485344	GPL570	54630	16	Whole transcriptome microarray gene expression profiling of cerebral cortex specimens from glioblastoma patients (Group2)
+GSE318045	GSM9485319	GPL570	54630	10	Whole transcriptome microarray gene expression profiling of cerebral cortex specimens from glioblastoma patients (Group1)
+GSE318045	GSM9485324	GPL570	54630	10	Whole transcriptome microarray gene expression profiling of cerebral cortex specimens from glioblastoma patients (Group1)
+GSE318045	GSM9485328	GPL570	54630	10	Whole transcriptome microarray gene expression profiling of cerebral cortex specimens from glioblastoma patients (Group1)
+GSE279426	GSM8569830	GPL570	54675	33	Expression data from glioblastoma derived xenograft and original glioblastoma tumors
+GSE279426	GSM8569846	GPL570	54675	33	Expression data from glioblastoma derived xenograft and original glioblastoma tumors
+GSE279426	GSM8569862	GPL570	54675	33	Expression data from glioblastoma derived xenograft and original glioblastoma tumors
+GSE186932	GSM5663833	GPL16791	0	44	Transcriptomic characterization of GBM tumor and vascular cells and IBSP on patient-delived gliomasphere culture
+GSE186932	GSM5663855	GPL16791	0	44	Transcriptomic characterization of GBM tumor and vascular cells and IBSP on patient-delived gliomasphere culture
+GSE186932	GSM5663876	GPL570	54675	44	Transcriptomic characterization of GBM tumor and vascular cells and IBSP on patient-delived gliomasphere culture
+GSE179924	GSM5436989	GPL570	54675	16	Identification of Homoharringtonine as a potent inhibitor of glioblastoma cell proliferation and migration.
+GSE179924	GSM5436997	GPL23159	20889	16	Identification of Homoharringtonine as a potent inhibitor of glioblastoma cell proliferation and migration.
+GSE179924	GSM5437004	GPL23159	20889	16	Identification of Homoharringtonine as a potent inhibitor of glioblastoma cell proliferation and migration.
+GSE168457	GSM5140792	GPL570	54675	31	Radiation-induced gliomas represent H3-/IDH-wild type pediatric gliomas with recurrent PDGFRA amplification and loss of CDKN2A/B.
+GSE168457	GSM5140807	GPL570	54675	31	Radiation-induced gliomas represent H3-/IDH-wild type pediatric gliomas with recurrent PDGFRA amplification and loss of CDKN2A/B.
+GSE168457	GSM5140822	GPL570	54675	31	Radiation-induced gliomas represent H3-/IDH-wild type pediatric gliomas with recurrent PDGFRA amplification and loss of CDKN2A/B.
+GSE45117	GSM1097444	GPL570	54675	20	Hypoxia and oxygenation induce a metabolic switch between the pentose phosphate pathway and glycolysis in glioma stem-like cells
+GSE45117	GSM1097454	GPL570	54675	20	Hypoxia and oxygenation induce a metabolic switch between the pentose phosphate pathway and glycolysis in glioma stem-like cells
+GSE45117	GSM1097463	GPL570	54675	20	Hypoxia and oxygenation induce a metabolic switch between the pentose phosphate pathway and glycolysis in glioma stem-like cells
+GSE134404	GSM3946047	GPL570	54675	9	Gene expression data from nine pediatric glioblastoma tumor samples
+GSE134404	GSM3946051	GPL570	54675	9	Gene expression data from nine pediatric glioblastoma tumor samples
+GSE134404	GSM3946055	GPL570	54675	9	Gene expression data from nine pediatric glioblastoma tumor samples
+GSE124145	GSM3521674	GPL570	54675	12	Basic characteristics of glioma stem cell and human glioblastoma
+GSE124145	GSM3521680	GPL570	54675	12	Basic characteristics of glioma stem cell and human glioblastoma
+GSE124145	GSM3521685	GPL570	54675	12	Basic characteristics of glioma stem cell and human glioblastoma
+GSE117905	GSM3314823	GPL570	54613	16	SIGNAL TRANSDUCER AND ACTIVATOR OF TRANSCRIPTION 3-BASED GLIOMA PATIENT STRATIFICATION AND APPLICATION IN PRECISION ONCOLOGY
+GSE117905	GSM3314831	GPL570	54613	16	SIGNAL TRANSDUCER AND ACTIVATOR OF TRANSCRIPTION 3-BASED GLIOMA PATIENT STRATIFICATION AND APPLICATION IN PRECISION ONCOLOGY
+GSE117905	GSM3314838	GPL570	54613	16	SIGNAL TRANSDUCER AND ACTIVATOR OF TRANSCRIPTION 3-BASED GLIOMA PATIENT STRATIFICATION AND APPLICATION IN PRECISION ONCOLOGY
+GSE122498	GSM3472944	GPL570	54675	17	Gene expression data of glioblastoma patients from GAPVAC trial (Glioma Actively Personalized Vaccine Consortium)
+GSE122498	GSM3472952	GPL570	54675	17	Gene expression data of glioblastoma patients from GAPVAC trial (Glioma Actively Personalized Vaccine Consortium)
+GSE122498	GSM3472960	GPL570	54675	17	Gene expression data of glioblastoma patients from GAPVAC trial (Glioma Actively Personalized Vaccine Consortium)
+GSE121723	GSM3444407	GPL11154	0	364	Glioblastoma epigenome profiling identifies SOX10 as a master regulator of molecular tumour subtype
+GSE121723	GSM3444589	GPL11154	0	364	Glioblastoma epigenome profiling identifies SOX10 as a master regulator of molecular tumour subtype
+GSE121723	GSM4321474	GPL13112	0	364	Glioblastoma epigenome profiling identifies SOX10 as a master regulator of molecular tumour subtype
+GSE121718	GSM3444423	GPL570	41941	15	Glioblastoma epigenome profiling identifies SOX10 as a master regulator of molecular tumour subtype - cell line gene expression microarray data
+GSE121718	GSM3444430	GPL570	41941	15	Glioblastoma epigenome profiling identifies SOX10 as a master regulator of molecular tumour subtype - cell line gene expression microarray data
+GSE121718	GSM3991490	GPL570	25679	15	Glioblastoma epigenome profiling identifies SOX10 as a master regulator of molecular tumour subtype - cell line gene expression microarray data
+GSE99996	GSM2666487	GPL570	54675	137	A biobank of 30 molecularly characterized patient-derived xeongraft models of pediatric brain tumors
+GSE99996	GSM2667459	GPL13534	459226	137	A biobank of 30 molecularly characterized patient-derived xeongraft models of pediatric brain tumors
+GSE99996	GSM2667527	GPL13534	459226	137	A biobank of 30 molecularly characterized patient-derived xeongraft models of pediatric brain tumors
+GSE99961	GSM2666514	GPL570	54675	55	A biobank of 30 molecularly characterized patient-derived xeongraft models of pediatric brain tumors [Affymetrix]
+GSE99961	GSM2666541	GPL570	54675	55	A biobank of 30 molecularly characterized patient-derived xeongraft models of pediatric brain tumors [Affymetrix]
+GSE108089	GSM2889232	GPL16131	2749693	84	Comprehensive molecular profiling of children with recurrent cancer
+GSE108089	GSM2889382	GPL570	54675	84	Comprehensive molecular profiling of children with recurrent cancer
+GSE108089	GSM2889423	GPL570	54675	84	Comprehensive molecular profiling of children with recurrent cancer
+GSE108088	GSM2889381	GPL570	54675	43	Comprehensive molecular profiling of children with recurrent cancer II
+GSE108088	GSM2889402	GPL570	54675	43	Comprehensive molecular profiling of children with recurrent cancer II
+GSE101114	GSM2699309	GPL16131	0	102	Detailed Longitudinal Sampling of Glioma Stem Cells In Situ Reveals Chr7 Gain and Chr10 Loss As Repeated Events in Primary Tumor Formation and Recurrence
+GSE101114	GSM2699430	GPL570	54675	102	Detailed Longitudinal Sampling of Glioma Stem Cells In Situ Reveals Chr7 Gain and Chr10 Loss As Repeated Events in Primary Tumor Formation and Recurrence
+GSE101114	GSM2699480	GPL570	54675	102	Detailed Longitudinal Sampling of Glioma Stem Cells In Situ Reveals Chr7 Gain and Chr10 Loss As Repeated Events in Primary Tumor Formation and Recurrence
+GSE101113	GSM2699425	GPL570	54675	56	Detailed Longitudinal Sampling of Glioma Stem Cells In Situ Reveals Chr7 Gain and Chr10 Loss As Repeated Events in Primary Tumor Formation and Recurrence (expression)
+GSE101113	GSM2699453	GPL570	54675	56	Detailed Longitudinal Sampling of Glioma Stem Cells In Situ Reveals Chr7 Gain and Chr10 Loss As Repeated Events in Primary Tumor Formation and Recurrence (expression)
+GSE104291	GSM2794458	GPL570	54675	26	Expression data from glioblastoma derived sphere lines, adherent cell lines and their original glioblastoma tumor
+GSE104291	GSM2794471	GPL570	54675	26	Expression data from glioblastoma derived sphere lines, adherent cell lines and their original glioblastoma tumor
+GSE104291	GSM2794483	GPL570	54675	26	Expression data from glioblastoma derived sphere lines, adherent cell lines and their original glioblastoma tumor
+GSE94349	GSM2473601	GPL570	54675	168	Molecular analyses reveal an inflammatory response in the solid component and cystic fluid of human adamantinomatous craniopharyngioma
+GSE94349	GSM2473685	GPL570	54675	168	Molecular analyses reveal an inflammatory response in the solid component and cystic fluid of human adamantinomatous craniopharyngioma
+GSE94349	GSM2473768	GPL570	54675	168	Molecular analyses reveal an inflammatory response in the solid component and cystic fluid of human adamantinomatous craniopharyngioma
+GSE76018	GSM1972873	GPL570	54675	10	Migrating glioma cells express stem cell markers and give rise to new tumors upon xenografting
+GSE76018	GSM1972878	GPL570	54675	10	Migrating glioma cells express stem cell markers and give rise to new tumors upon xenografting
+GSE76018	GSM1972882	GPL570	54675	10	Migrating glioma cells express stem cell markers and give rise to new tumors upon xenografting
+GSE85615	GSM2279813	GPL570	54675	11	Epigenetic Activation of WNT5A Drives Glioblastoma Stem Cell Differentiation and Invasive Growth
+GSE85615	GSM2279818	GPL570	54675	11	Epigenetic Activation of WNT5A Drives Glioblastoma Stem Cell Differentiation and Invasive Growth
+GSE85615	GSM2279823	GPL570	54675	11	Epigenetic Activation of WNT5A Drives Glioblastoma Stem Cell Differentiation and Invasive Growth
+GSE75003	GSM1940293	GPL570	19520	12	Single and double knock-down of ETV6 and NFKB1 in U251 glioblastoma cell line.
+GSE75003	GSM1940299	GPL570	19520	12	Single and double knock-down of ETV6 and NFKB1 in U251 glioblastoma cell line.
+GSE75003	GSM1940304	GPL570	19520	12	Single and double knock-down of ETV6 and NFKB1 in U251 glioblastoma cell line.
+GSE86574	GSM2306094	GPL570	54675	110	Characterization of Two Novel Ependymoma Cell Lines with Chromosome 1q gain derived from Posterior Fossa Tumors of Childhood
+GSE86574	GSM2306149	GPL570	54675	110	Characterization of Two Novel Ependymoma Cell Lines with Chromosome 1q gain derived from Posterior Fossa Tumors of Childhood
+GSE86574	GSM2306203	GPL570	54675	110	Characterization of Two Novel Ependymoma Cell Lines with Chromosome 1q gain derived from Posterior Fossa Tumors of Childhood
+GSE76786	GSM2037854	GPL570	54675	8	Annexin 2A sustains glioblastoma cell dissemination and proliferation affecting patient prognosis
+GSE76786	GSM2037858	GPL570	54675	8	Annexin 2A sustains glioblastoma cell dissemination and proliferation affecting patient prognosis
+GSE76786	GSM2037861	GPL570	54675	8	Annexin 2A sustains glioblastoma cell dissemination and proliferation affecting patient prognosis
+GSE73038	GSM1881102	GPL570	54675	182	Gene expression data from CNS-PNETs and various other brain tumor samples
+GSE73038	GSM1881193	GPL570	54675	182	Gene expression data from CNS-PNETs and various other brain tumor samples
+GSE73038	GSM1881283	GPL570	54675	182	Gene expression data from CNS-PNETs and various other brain tumor samples
+GSE43378	GSM1061661	GPL570	54675	50	Expression data from glioma patients
+GSE43378	GSM1061686	GPL570	54675	50	Expression data from glioma patients
+GSE43378	GSM1061710	GPL570	54675	50	Expression data from glioma patients
+GSE62802	GSM1533545	GPL570	54675	20	Relative spatial heterogeneity revealed by transcriptional profiling of multi-region high-grade glioma samples
+GSE62802	GSM1533555	GPL570	54675	20	Relative spatial heterogeneity revealed by transcriptional profiling of multi-region high-grade glioma samples
+GSE62802	GSM1533564	GPL570	54675	20	Relative spatial heterogeneity revealed by transcriptional profiling of multi-region high-grade glioma samples
+GSE51395	GSM1244683	GPL570	42250	20	ST3GAL1-Associated Transcriptomic Program in Glioblastoma Tumor Growth, Invasion, and Prognosis
+GSE51395	GSM1244693	GPL570	42250	20	ST3GAL1-Associated Transcriptomic Program in Glioblastoma Tumor Growth, Invasion, and Prognosis
+GSE51395	GSM1244702	GPL570	42250	20	ST3GAL1-Associated Transcriptomic Program in Glioblastoma Tumor Growth, Invasion, and Prognosis
+GSE51413	GSM1245000	GPL14186	18270	50	ST3GAL1-Associated Transcriptomic Program in Glioblastoma Tumor Growth, Invasion, and Prognosis
+GSE51413	GSM1245024	GPL14186	18270	50	ST3GAL1-Associated Transcriptomic Program in Glioblastoma Tumor Growth, Invasion, and Prognosis
+GSE73066	GSM1881628	GPL570	54675	47	Transcriptional profiles of pilocytic astrocytoma
+GSE73066	GSM1881651	GPL570	54675	47	Transcriptional profiles of pilocytic astrocytoma
+GSE73066	GSM1881674	GPL570	54675	47	Transcriptional profiles of pilocytic astrocytoma
+GSE68071	GSM1661381	GPL570	54674	16	Glioblastoma stem cells
+GSE68071	GSM1661389	GPL570	54674	16	Glioblastoma stem cells
+GSE68071	GSM1661396	GPL570	54674	16	Glioblastoma stem cells
+GSE68029	GSM1661387	GPL570	54674	12	Glioblastoma stem cell (GSC) clones survived 500uM Temozolomide (TMZ) treatment
+GSE68029	GSM1661392	GPL570	54674	12	Glioblastoma stem cell (GSC) clones survived 500uM Temozolomide (TMZ) treatment
+GSE51062	GSM1236869	GPL570	54675	52	Expression data from human GBMs
+GSE51062	GSM1236895	GPL570	54675	52	Expression data from human GBMs
+GSE51062	GSM1236920	GPL570	54675	52	Expression data from human GBMs
+GSE68424	GSM1671524	GPL570	54675	18	Expression data from glioblastoma stem-like cells
+GSE68424	GSM1671533	GPL570	54675	18	Expression data from glioblastoma stem-like cells
+GSE68424	GSM1671541	GPL570	54675	18	Expression data from glioblastoma stem-like cells
+GSE68015	GSM1660985	GPL570	19305	112	Identification of targets for rational pharmacological therapy in childhood craniopharyngioma
+GSE68015	GSM1661041	GPL570	19305	112	Identification of targets for rational pharmacological therapy in childhood craniopharyngioma
+GSE68015	GSM1661252	GPL570	19305	112	Identification of targets for rational pharmacological therapy in childhood craniopharyngioma
+GSE66354	GSM1620173	GPL570	18702	149	Investigation of the mechansim underlying the inflammatory phenotype in Group A ependymoma
+GSE66354	GSM1620247	GPL570	18702	149	Investigation of the mechansim underlying the inflammatory phenotype in Group A ependymoma
+GSE66354	GSM1620321	GPL570	18702	149	Investigation of the mechansim underlying the inflammatory phenotype in Group A ependymoma
+GSE65363	GSM1593731	GPL570	54675	12	Expression data from U-87 human glioma cells with proficient and deficient NF-кB after treatment with temozolomide
+GSE65363	GSM1593737	GPL570	54675	12	Expression data from U-87 human glioma cells with proficient and deficient NF-кB after treatment with temozolomide
+GSE65363	GSM1593742	GPL570	54675	12	Expression data from U-87 human glioma cells with proficient and deficient NF-кB after treatment with temozolomide
+GSE65132	GSM1587791	GPL570	54675	9	Integrated genomics identifies a new AT/RT-like yet INI1-positive brain tumor subtype among primary pediatric embryonal tumors
+GSE65132	GSM1587795	GPL570	54675	9	Integrated genomics identifies a new AT/RT-like yet INI1-positive brain tumor subtype among primary pediatric embryonal tumors
+GSE65132	GSM1587799	GPL570	54675	9	Integrated genomics identifies a new AT/RT-like yet INI1-positive brain tumor subtype among primary pediatric embryonal tumors
+GSE55541	GSM1338914	GPL570	54675	16	Human ESC-based modeling of pediatric gliomas by K27M mutation in histone H3.3 variant
+GSE55541	GSM1338922	GPL570	54675	16	Human ESC-based modeling of pediatric gliomas by K27M mutation in histone H3.3 variant
+GSE55541	GSM1338929	GPL570	54675	16	Human ESC-based modeling of pediatric gliomas by K27M mutation in histone H3.3 variant
+GSE60184	GSM1467012	GPL570	54675	23	UCSD GBM Data Set
+GSE60184	GSM1467023	GPL570	54675	23	UCSD GBM Data Set
+GSE60184	GSM1467034	GPL570	54675	23	UCSD GBM Data Set
+GSE50774	GSM1228941	GPL570	54675	66	DNA methylation alteration and gene expression sigature in brainstem, thalamic, and supratentorial gliomas
+GSE50774	GSM1228974	GPL13534	485577	66	DNA methylation alteration and gene expression sigature in brainstem, thalamic, and supratentorial gliomas
+GSE50774	GSM1229006	GPL13534	485577	66	DNA methylation alteration and gene expression sigature in brainstem, thalamic, and supratentorial gliomas
+GSE49822	GSM1207726	GPL570	54675	22	Gene expression data of pHGG tumor samples
+GSE49822	GSM855968	GPL570	40777	22	Gene expression data of pHGG tumor samples
+GSE49822	GSM958493	GPL570	46201	22	Gene expression data of pHGG tumor samples
+GSE39223	GSM958322	GPL570	54675	9	Regulation of gene expressions in vivo by anti-VEGF and anti-Notch therapy [HG-U133_Plus_2]
+GSE39223	GSM958326	GPL570	54675	9	Regulation of gene expressions in vivo by anti-VEGF and anti-Notch therapy [HG-U133_Plus_2]
+GSE39223	GSM958330	GPL570	54675	9	Regulation of gene expressions in vivo by anti-VEGF and anti-Notch therapy [HG-U133_Plus_2]
+GSE53733	GSM1299517	GPL570	54675	70	Expression data from primary Glioblastoma in adults
+GSE53733	GSM1299552	GPL570	54675	70	Expression data from primary Glioblastoma in adults
+GSE53733	GSM1299586	GPL570	54675	70	Expression data from primary Glioblastoma in adults
+GSE40904	GSM1004573	GPL570	54675	26	Gene expression analysis for Il13Ra2-positive and IL13Ra2-negative glioma cell lines
+GSE40904	GSM1004586	GPL570	54675	26	Gene expression analysis for Il13Ra2-positive and IL13Ra2-negative glioma cell lines
+GSE40904	GSM1004598	GPL570	54675	26	Gene expression analysis for Il13Ra2-positive and IL13Ra2-negative glioma cell lines
+GSE46531	GSM1131806	GPL570	54674	12	Expression data from glioblastoma stem cell clones (GSC)
+GSE46531	GSM1131812	GPL570	54674	12	Expression data from glioblastoma stem cell clones (GSC)
+GSE46531	GSM1131817	GPL570	54674	12	Expression data from glioblastoma stem cell clones (GSC)
+GSE28238	GSM699078	GPL570	54675	40	Low grade gliomas
+GSE28238	GSM699098	GPL570	54675	40	Low grade gliomas
+GSE28238	GSM699117	GPL570	54675	40	Low grade gliomas
+GSE44971	GSM1094814	GPL570	54675	58	Gene expression data from pilocytic astrocytoma tumour samples and normal cerebellum controls
+GSE44971	GSM1094843	GPL570	54675	58	Gene expression data from pilocytic astrocytoma tumour samples and normal cerebellum controls
+GSE44971	GSM1094871	GPL570	54675	58	Gene expression data from pilocytic astrocytoma tumour samples and normal cerebellum controls
+GSE46016	GSM1119322	GPL570	54675	58	Epigenomic profiling of glioblastoma stem cells
+GSE46016	GSM1121870	GPL9115	0	58	Epigenomic profiling of glioblastoma stem cells
+GSE46016	GSM1121898	GPL8490	27578	58	Epigenomic profiling of glioblastoma stem cells
+GSE45899	GSM1119328	GPL570	54675	12	Expression profiling of glioblastoma cancer stem cells
+GSE45899	GSM1119333	GPL570	54675	12	Expression profiling of glioblastoma cancer stem cells
+GSE29796	GSM1053419	GPL570	28303	72	Transcriptional Differences between Normal and Glioma-Derived Glial Progenitor Cells Identify a Core Set of Dysregulated Genes.
+GSE29796	GSM738333	GPL570	25175	72	Transcriptional Differences between Normal and Glioma-Derived Glial Progenitor Cells Identify a Core Set of Dysregulated Genes.
+GSE29796	GSM738376	GPL570	25175	72	Transcriptional Differences between Normal and Glioma-Derived Glial Progenitor Cells Identify a Core Set of Dysregulated Genes.
+GSE46538	GSM1131890	GPL570	54675	12	Expression data from PDE1C knockdown glioblastoma short-term cultures
+GSE46538	GSM1131896	GPL570	54675	12	Expression data from PDE1C knockdown glioblastoma short-term cultures
+GSE46538	GSM1131901	GPL570	54675	12	Expression data from PDE1C knockdown glioblastoma short-term cultures
+GSE34152	GSM843183	GPL570	54675	8	Expression data from GBM and normal neural CD133+ and CD133- cells
+GSE34152	GSM843187	GPL570	54675	8	Expression data from GBM and normal neural CD133+ and CD133- cells
+GSE34152	GSM843190	GPL570	54675	8	Expression data from GBM and normal neural CD133+ and CD133- cells
+GSE45921	GSM1119668	GPL570	54675	22	Expression data from human glioma tissues
+GSE45921	GSM1119679	GPL570	54675	22	Expression data from human glioma tissues
+GSE45921	GSM1119689	GPL570	54675	22	Expression data from human glioma tissues
+GSE32100	GSM795820	GPL570	54675	22	Glioma cells oxygen response
+GSE32100	GSM795835	GPL570	54675	22	Glioma cells oxygen response
+GSE32100	GSM795849	GPL570	54675	22	Glioma cells oxygen response
+GSE45200	GSM1098952	GPL570	54675	77	An Inhibitor of Mutant IDH1 Delays Growth and Promotes Differentiation of Glioma Cells
+GSE45200	GSM1098990	GPL13534	485577	77	An Inhibitor of Mutant IDH1 Delays Growth and Promotes Differentiation of Glioma Cells
+GSE45200	GSM1099028	GPL13534	485577	77	An Inhibitor of Mutant IDH1 Delays Growth and Promotes Differentiation of Glioma Cells
+GSE45197	GSM1098968	GPL570	54675	33	An Inhibitor of Mutant IDH1 Delays Growth and Promotes Differentiation of Glioma Cells Expression data for Xenograft Samples
+GSE45197	GSM1098984	GPL570	54675	33	An Inhibitor of Mutant IDH1 Delays Growth and Promotes Differentiation of Glioma Cells Expression data for Xenograft Samples
+GSE44843	GSM1092481	GPL570	54675	23	Involvement of miRNAs in the Differentiation of Human Glioblastoma Multiforme Brain Tumor Stem-Like Cells
+GSE44843	GSM1092492	GPL11432	1410	23	Involvement of miRNAs in the Differentiation of Human Glioblastoma Multiforme Brain Tumor Stem-Like Cells
+GSE44843	GSM1092503	GPL11432	1410	23	Involvement of miRNAs in the Differentiation of Human Glioblastoma Multiforme Brain Tumor Stem-Like Cells
+GSE44841	GSM1092485	GPL570	54675	8	Microarray analysis of differentiation of human glioblastoma neurospheres
+GSE44841	GSM1092488	GPL570	54675	8	Microarray analysis of differentiation of human glioblastoma neurospheres
+GSE43388	GSM1056695	GPL5188	807038	140	Intrinsic glioma subtypes in EORTC 26951
+GSE43388	GSM1056765	GPL5188	807038	140	Intrinsic glioma subtypes in EORTC 26951
+GSE43388	GSM1060860	GPL14951	29377	140	Intrinsic glioma subtypes in EORTC 26951
+GSE43762	GSM1070468	GPL570	54675	8	Expression profiling of glioma initiating cells (GICs) in the sphere and differentiation conditions
+GSE43762	GSM1070472	GPL570	54675	8	Expression profiling of glioma initiating cells (GICs) in the sphere and differentiation conditions
+GSE43762	GSM1070475	GPL570	54675	8	Expression profiling of glioma initiating cells (GICs) in the sphere and differentiation conditions
+GSE35493	GSM869617	GPL570	54674	71	Pediatric rhabdoid tumors of kidney and brain show many differences in gene expression but share dysregulation of cell cycle and epigenetic effector genes
+GSE35493	GSM869689	GPL570	54674	71	Pediatric rhabdoid tumors of kidney and brain show many differences in gene expression but share dysregulation of cell cycle and epigenetic effector genes
+GSE35493	GSM982853	GPL570	54674	71	Pediatric rhabdoid tumors of kidney and brain show many differences in gene expression but share dysregulation of cell cycle and epigenetic effector genes
+GSE43289	GSM1060025	GPL570	54675	40	Gene expression profiles of gliomas with Affymetrix Human Genome U133 Plus 2.0 Array
+GSE43289	GSM1060045	GPL570	54675	40	Gene expression profiles of gliomas with Affymetrix Human Genome U133 Plus 2.0 Array
+GSE43289	GSM1060064	GPL570	54675	40	Gene expression profiles of gliomas with Affymetrix Human Genome U133 Plus 2.0 Array
+GSE35208	GSM862922	GPL570	54675	12	Effects of silencing miR-10b in an U87-2M1 glioma line - an invasive in vivo derived subline of U87 glioma cells
+GSE35208	GSM862928	GPL570	54675	12	Effects of silencing miR-10b in an U87-2M1 glioma line - an invasive in vivo derived subline of U87 glioma cells
+GSE35208	GSM862933	GPL570	54675	12	Effects of silencing miR-10b in an U87-2M1 glioma line - an invasive in vivo derived subline of U87 glioma cells
+GSE34771	GSM854942	GPL570	54675	34	Expression data from primary central nervous system lymphoma (PCNSL) patients
+GSE34771	GSM854959	GPL570	54675	34	Expression data from primary central nervous system lymphoma (PCNSL) patients
+GSE34771	GSM854975	GPL570	54675	34	Expression data from primary central nervous system lymphoma (PCNSL) patients
+GSE35603	GSM871443	GPL570	54675	78	Network Biology of Tumor Stem-like Cells Identified a Regulatory Role of CBX5 in Lung Cancer
+GSE35603	GSM871483	GPL570	54675	78	Network Biology of Tumor Stem-like Cells Identified a Regulatory Role of CBX5 in Lung Cancer
+GSE35603	GSM871521	GPL570	54675	78	Network Biology of Tumor Stem-like Cells Identified a Regulatory Role of CBX5 in Lung Cancer
+GSE36782	GSM900983	GPL570	54675	22	Glioma-propagating cells as an in vitro screening platform: PLK1 as a case study
+GSE36782	GSM900994	GPL570	54675	22	Glioma-propagating cells as an in vitro screening platform: PLK1 as a case study
+GSE36782	GSM901004	GPL570	54675	22	Glioma-propagating cells as an in vitro screening platform: PLK1 as a case study
+GSE31545	GSM782946	GPL570	27832	14	Stem-like glioma-propagating cells contribute to molecular heterogeneity and survival outcome in oligodendroglial tumors
+GSE31545	GSM782953	GPL570	27832	14	Stem-like glioma-propagating cells contribute to molecular heterogeneity and survival outcome in oligodendroglial tumors
+GSE31545	GSM782959	GPL570	27832	14	Stem-like glioma-propagating cells contribute to molecular heterogeneity and survival outcome in oligodendroglial tumors
+GSE34482	GSM849423	GPL570	54675	27	Expression data from transfection of SW1783 and U87 glioma cells with miR-376a* for 24 and 72 hours
+GSE34482	GSM849436	GPL570	54675	27	Expression data from transfection of SW1783 and U87 glioma cells with miR-376a* for 24 and 72 hours
+GSE34482	GSM849449	GPL570	54675	27	Expression data from transfection of SW1783 and U87 glioma cells with miR-376a* for 24 and 72 hours
+GSE34456	GSM849441	GPL570	54675	9	Expression data from transfection of U87 glioma cells with miR-376a* for 72 hours
+GSE34456	GSM849445	GPL570	54675	9	Expression data from transfection of U87 glioma cells with miR-376a* for 72 hours
+GSE34455	GSM849432	GPL570	54675	9	Expression data from transfection of U87 glioma cells with miR-376a* for 24 hours
+GSE34455	GSM849440	GPL570	54675	9	Expression data from transfection of U87 glioma cells with miR-376a* for 24 hours
+GSE34454	GSM849427	GPL570	54675	9	Expression data from transfection of SW1783 glioma cells with microRNA-376a* for 24 hours
+GSE34454	GSM849431	GPL570	54675	9	Expression data from transfection of SW1783 glioma cells with microRNA-376a* for 24 hours
+GSE32374	GSM801462	GPL570	54675	21	Clinical and Molecular Characteristics of  Congenital Glioblastoma Multiforme
+GSE32374	GSM801472	GPL570	54675	21	Clinical and Molecular Characteristics of  Congenital Glioblastoma Multiforme
+GSE32374	GSM801482	GPL570	54675	21	Clinical and Molecular Characteristics of  Congenital Glioblastoma Multiforme
+GSE34824	GSM855942	GPL570	40777	27	Frequent driver mutations in histone H3.3 and chromatin remodeling genes in paediatric glioblastoma
+GSE34824	GSM855955	GPL570	40777	27	Frequent driver mutations in histone H3.3 and chromatin remodeling genes in paediatric glioblastoma
+GSE30339	GSM752089	GPL571	22277	192	IDH1 Mutation is a Master Regulator of Epigenomic Remodeling and is Sufficient to Establish the Glioma Hypermethylator Phenotype
+GSE30339	GSM752198	GPL13534	485577	192	IDH1 Mutation is a Master Regulator of Epigenomic Remodeling and is Sufficient to Establish the Glioma Hypermethylator Phenotype
+GSE30339	GSM752293	GPL13534	485577	192	IDH1 Mutation is a Master Regulator of Epigenomic Remodeling and is Sufficient to Establish the Glioma Hypermethylator Phenotype
+GSE30336	GSM752118	GPL571	22277	58	Expression analysis of 52 glioma clinical samples (36 CIMP+ and 16 CIMP-) and 6 cell line samples
+GSE30336	GSM752146	GPL570	54675	58	Expression analysis of 52 glioma clinical samples (36 CIMP+ and 16 CIMP-) and 6 cell line samples
+GSE33331	GSM824273	GPL570	20722	26	Expression data from high grade astrocytoma surgical samples
+GSE33331	GSM824286	GPL570	20722	26	Expression data from high grade astrocytoma surgical samples
+GSE33331	GSM824298	GPL570	20722	26	Expression data from high grade astrocytoma surgical samples
+GSE32876	GSM813665	GPL570	54675	18	Inferring transcriptional and microRNA-mediated regulatory programs in glioblastoma
+GSE32876	GSM813674	GPL570	54675	18	Inferring transcriptional and microRNA-mediated regulatory programs in glioblastoma
+GSE32876	GSM813682	GPL570	54675	18	Inferring transcriptional and microRNA-mediated regulatory programs in glioblastoma
+GSE26576	GSM488003	GPL570	54675	126	Genome-wide Analyses of Diffuse Intrinsic Pontine Gliomas
+GSE26576	GSM654714	GPL6801	1865843	126	Genome-wide Analyses of Diffuse Intrinsic Pontine Gliomas
+GSE26576	GSM654776	GPL6801	1865843	126	Genome-wide Analyses of Diffuse Intrinsic Pontine Gliomas
+GSE21514	GSM537469	GPL570	54675	8	The mRNA and microRNA expression profile of the RNA-induced silencing complex in human U-87 astrocytoma cells and primary human astrocytes
+GSE21514	GSM537491	GPL10358	886	8	The mRNA and microRNA expression profile of the RNA-induced silencing complex in human U-87 astrocytoma cells and primary human astrocytes
+GSE21514	GSM537494	GPL10358	886	8	The mRNA and microRNA expression profile of the RNA-induced silencing complex in human U-87 astrocytoma cells and primary human astrocytes
+GSE22927	GSM566195	GPL1261	45101	118	Hierarchical synergy of Pten, p53 and Rb pathways in high-grade astrocytoma induced in adult brain
+GSE22927	GSM566899	GPL4714	6082	118	Hierarchical synergy of Pten, p53 and Rb pathways in high-grade astrocytoma induced in adult brain
+GSE22927	GSM648523	GPL1261	45101	118	Hierarchical synergy of Pten, p53 and Rb pathways in high-grade astrocytoma induced in adult brain
+GSE15824	GSM397626	GPL570	54675	45	Gene expression profiling of human gliomas and human glioblastoma cell lines
+GSE15824	GSM397648	GPL570	54675	45	Gene expression profiling of human gliomas and human glioblastoma cell lines
+GSE15824	GSM397670	GPL570	54675	45	Gene expression profiling of human gliomas and human glioblastoma cell lines
+GSE23806	GSM198765	GPL570	54675	92	Expression data of glioblastoma stem-like (GS) cell lines, conventional glioma cell lines and primary tumors
+GSE23806	GSM587184	GPL570	54675	92	Expression data of glioblastoma stem-like (GS) cell lines, conventional glioma cell lines and primary tumors
+GSE23806	GSM587229	GPL570	54675	92	Expression data of glioblastoma stem-like (GS) cell lines, conventional glioma cell lines and primary tumors
+GSE23935	GSM589933	GPL570	54675	22	Gene responses to TGF-beta receptor inhibition in glioblastoma
+GSE23935	GSM589944	GPL570	54675	22	Gene responses to TGF-beta receptor inhibition in glioblastoma
+GSE23935	GSM589954	GPL570	54675	22	Gene responses to TGF-beta receptor inhibition in glioblastoma
+GSE21354	GSM492649	GPL570	54675	18	gene expression profiling of three type of grade II gliomas
+GSE21354	GSM533622	GPL570	54675	18	gene expression profiling of three type of grade II gliomas
+GSE21354	GSM533630	GPL570	54675	18	gene expression profiling of three type of grade II gliomas
+GSE24244	GSM595491	GPL570	54675	8	Gene expression profiling of four subpopulations in GBM
+GSE24244	GSM595495	GPL570	54675	8	Gene expression profiling of four subpopulations in GBM
+GSE24244	GSM595514	GPL570	54675	8	Gene expression profiling of four subpopulations in GBM
+GSE19578	GSM487776	GPL3718	262264	209	Integrated molecular genetic profiling of pediatric-high grade gliomas reveals key differences with adult disease
+GSE19578	GSM487880	GPL3720	238304	209	Integrated molecular genetic profiling of pediatric-high grade gliomas reveals key differences with adult disease
+GSE19578	GSM488042	GPL570	54675	209	Integrated molecular genetic profiling of pediatric-high grade gliomas reveals key differences with adult disease
+GSE18015	GSM450629	GPL570	54675	16	Molecular analysis of ex-vivo CD133+ GBM cells revealed a common invasive and angiogenic profile but different proliferative signatures among high grade gliomas.
+GSE18015	GSM450637	GPL570	54675	16	Molecular analysis of ex-vivo CD133+ GBM cells revealed a common invasive and angiogenic profile but different proliferative signatures among high grade gliomas.
+GSE18015	GSM450644	GPL570	54675	16	Molecular analysis of ex-vivo CD133+ GBM cells revealed a common invasive and angiogenic profile but different proliferative signatures among high grade gliomas.
+GSE17312	GSM1112774	GPL11154	0	633	BI Human Reference Epigenome Mapping Project
+GSE17312	GSM772877	GPL11154	0	633	BI Human Reference Epigenome Mapping Project
+GSE17312	GSM997277	GPL11154	0	633	BI Human Reference Epigenome Mapping Project
+GSE11100	GSM279179	GPL570	54675	22	Dendritic Cell Vaccine against Glioblastoma Multiforme Patients
+GSE11100	GSM280368	GPL570	54675	22	Dendritic Cell Vaccine against Glioblastoma Multiforme Patients
+GSE11100	GSM280378	GPL570	54675	22	Dendritic Cell Vaccine against Glioblastoma Multiforme Patients
+GSE15209	GSM379855	GPL570	54675	20	Expression data from human foetal neural stem (NS) cell lines and human glioma neural stem (GNS) cell lines
+GSE15209	GSM379865	GPL570	54675	20	Expression data from human foetal neural stem (NS) cell lines and human glioma neural stem (GNS) cell lines
+GSE15209	GSM379874	GPL570	54675	20	Expression data from human foetal neural stem (NS) cell lines and human glioma neural stem (GNS) cell lines
+GSE11285	GSM284892	GPL570	54613	18	GSK3 inhibition Induces Glioma Cell Death through c-MYC, NF-kB and Glucose Regulation
+GSE11285	GSM284901	GPL570	54613	18	GSK3 inhibition Induces Glioma Cell Death through c-MYC, NF-kB and Glucose Regulation
+GSE11285	GSM284909	GPL570	54613	18	GSK3 inhibition Induces Glioma Cell Death through c-MYC, NF-kB and Glucose Regulation
+GSE13041	GSM326661	GPL96	22283	267	Gene expression analysis of glioblastomas identifies the major molecular basis for the prognostic benefit of younger age
+GSE13041	GSM326794	GPL96	22283	267	Gene expression analysis of glioblastomas identifies the major molecular basis for the prognostic benefit of younger age
+GSE13041	GSM326927	GPL570	54675	267	Gene expression analysis of glioblastomas identifies the major molecular basis for the prognostic benefit of younger age
+GSE12949	GSM324714	GPL570	54675	12	GBM Xenograft response to 1 hour and 8 hour Cilengitide exposure
+GSE12949	GSM324803	GPL570	54675	12	GBM Xenograft response to 1 hour and 8 hour Cilengitide exposure
+GSE12949	GSM324811	GPL570	54675	12	GBM Xenograft response to 1 hour and 8 hour Cilengitide exposure
+GSE9200	GSM231695	GPL570	54675	41	Feedback Circuit among INK4 Tumor Suppressors Constrains Human Glioblastoma Development
+GSE9200	GSM231715	GPL570	54675	41	Feedback Circuit among INK4 Tumor Suppressors Constrains Human Glioblastoma Development
+GSE9200	GSM231858	GPL4091	226932	41	Feedback Circuit among INK4 Tumor Suppressors Constrains Human Glioblastoma Development
+GSE9171	GSM231710	GPL570	54675	30	Expression profiles of human glioblastoma frozen tumors and cell lines
+GSE9171	GSM231724	GPL570	54675	30	Expression profiles of human glioblastoma frozen tumors and cell lines
+GSE8049	GSM198773	GPL570	54675	17	Expression analyses of glioblastoma derived neurosphere cultures
+GSE8049	GSM198781	GPL570	54675	17	Expression analyses of glioblastoma derived neurosphere cultures
+GSE5675	GSM132714	GPL570	54675	41	Pilocytic astrocytoma
+GSE5675	GSM132751	GPL570	54675	41	Pilocytic astrocytoma
+GSE5675	GSM132780	GPL570	54675	41	Pilocytic astrocytoma
+GSE4219	GSM96262	GPL570	54675	24	Spheroid Formation and Recovery of Human Foreskin Fibroblasts and T98G Glioma Cells at Ambient Temperature
+GSE4219	GSM96274	GPL570	54675	24	Spheroid Formation and Recovery of Human Foreskin Fibroblasts and T98G Glioma Cells at Ambient Temperature
+GSE4219	GSM96285	GPL570	54675	24	Spheroid Formation and Recovery of Human Foreskin Fibroblasts and T98G Glioma Cells at Ambient Temperature
+GSE4218	GSM96280	GPL570	54675	12	Spheroid Formation and Recovery of Human T98G Glioma Cells at Ambient Temperature
+GSE4290	GSM97793	GPL570	54613	180	Expression data of glioma samples from Henry Ford Hospital
+GSE4290	GSM97883	GPL570	54613	180	Expression data of glioma samples from Henry Ford Hospital
+GSE4290	GSM97972	GPL570	54613	180	Expression data of glioma samples from Henry Ford Hospital
+GSE2817	GSM60958	GPL570	54675	30	Wavelet modelling of microarray data provides chromosomal pattern of expression which predicts survival in gliomas
+GSE2817	GSM60975	GPL570	54675	30	Wavelet modelling of microarray data provides chromosomal pattern of expression which predicts survival in gliomas
+GSE2817	GSM61472	GPL570	54675	30	Wavelet modelling of microarray data provides chromosomal pattern of expression which predicts survival in gliomas
+GSE83294	GSM2198275	GPL96	0	170	caArray_nelso-00262: Gene expression profiling of gliomas strongly predicts survival
+GSE83294	GSM2198360	GPL97	0	170	caArray_nelso-00262: Gene expression profiling of gliomas strongly predicts survival
+GSE83294	GSM2198444	GPL96	0	170	caArray_nelso-00262: Gene expression profiling of gliomas strongly predicts survival
+GSE33442	GSM827008	GPL96	22283	8	The target genes of EGFR activity in glioma cells
+GSE33442	GSM827012	GPL96	22283	8	The target genes of EGFR activity in glioma cells
+GSE33442	GSM827015	GPL96	22283	8	The target genes of EGFR activity in glioma cells
+GSE24072	GSM590744	GPL96	22283	32	EXPRESSION OF VAV1 IN GLIOBLASTOMA MULTIFORME
+GSE24072	GSM591796	GPL96	22283	32	EXPRESSION OF VAV1 IN GLIOBLASTOMA MULTIFORME
+GSE24072	GSM591833	GPL96	22283	32	EXPRESSION OF VAV1 IN GLIOBLASTOMA MULTIFORME
+GSE13276	GSM335185	GPL96	22283	15	Candidate genes for the recurrence of glioblastoma multiforme identified by microarray 
+GSE13276	GSM335192	GPL96	22283	15	Candidate genes for the recurrence of glioblastoma multiforme identified by microarray 
+GSE13276	GSM335199	GPL96	22283	15	Candidate genes for the recurrence of glioblastoma multiforme identified by microarray 
+GSE8692	GSM215418	GPL96	22283	12	Endogeneous mRNA level fluctuations in various brain tumor cells
+GSE8692	GSM215424	GPL96	22283	12	Endogeneous mRNA level fluctuations in various brain tumor cells
+GSE8692	GSM215429	GPL96	22283	12	Endogeneous mRNA level fluctuations in various brain tumor cells
+GSE4717	GSM106370	GPL96	22283	12	5`aza-dC demethylation of three short term cultured glioblastomas
+GSE4717	GSM106497	GPL96	22283	12	5`aza-dC demethylation of three short term cultured glioblastomas
+GSE4717	GSM106503	GPL96	22283	12	5`aza-dC demethylation of three short term cultured glioblastomas
+GSE5107	GSM115342	GPL96	21873	83	Distinct Transcription Profiles of Primary and Secondary Glioblastomas
+GSE5107	GSM115383	GPL96	21873	83	Distinct Transcription Profiles of Primary and Secondary Glioblastomas
+GSE5107	GSM115424	GPL96	21873	83	Distinct Transcription Profiles of Primary and Secondary Glioblastomas
+GSE4271	GSM96950	GPL96	22283	200	Molecular subclasses of high-grade glioma: prognosis, disease progression, and neurogenesis
+GSE4271	GSM97050	GPL97	22645	200	Molecular subclasses of high-grade glioma: prognosis, disease progression, and neurogenesis
+GSE4271	GSM97149	GPL97	22645	200	Molecular subclasses of high-grade glioma: prognosis, disease progression, and neurogenesis
+GSE4412	GSM99432	GPL96	22283	170	freij-affy-human-91666
+GSE4412	GSM99517	GPL97	22645	170	freij-affy-human-91666
+GSE4412	GSM99601	GPL97	22645	170	freij-affy-human-91666
+GSE1682	GSM28995	GPL96	22283	12	Global gene expression analysis of human glioma (Hs 683) cell lines exposed to candoxin
+GSE1682	GSM29001	GPL96	22283	12	Global gene expression analysis of human glioma (Hs 683) cell lines exposed to candoxin
+GSE1682	GSM29006	GPL96	22283	12	Global gene expression analysis of human glioma (Hs 683) cell lines exposed to candoxin
+GSE2485	GSM46566	GPL96	22283	18	Gene expression of pseudopalisading cells in human glioblastoma
+GSE2485	GSM47207	GPL96	22283	18	Gene expression of pseudopalisading cells in human glioblastoma
+GSE2485	GSM47215	GPL96	22283	18	Gene expression of pseudopalisading cells in human glioblastoma
+GSE3185	GSM48598	GPL8300	12625	20	Human Glioblastoma
+GSE3185	GSM48608	GPL8300	12625	20	Human Glioblastoma
+GSE3185	GSM48617	GPL8300	12625	20	Human Glioblastoma
+GSE202221	GSM6106609	GPL571	22277	14	Expression data of Glioma Stem Cells sorted for CD133 and PDPN expression
+GSE202221	GSM6106616	GPL571	22277	14	Expression data of Glioma Stem Cells sorted for CD133 and PDPN expression
+GSE202221	GSM6106622	GPL571	22277	14	Expression data of Glioma Stem Cells sorted for CD133 and PDPN expression
+GSE30730	GSM762793	GPL571	22277	32	Argonaute-miRNA complexes reveal concerted action in disease related pathways of a human, glioblastoma cell line
+GSE30730	GSM763681	GPL10993	1557	32	Argonaute-miRNA complexes reveal concerted action in disease related pathways of a human, glioblastoma cell line
+GSE30730	GSM763696	GPL10993	1557	32	Argonaute-miRNA complexes reveal concerted action in disease related pathways of a human, glioblastoma cell line
+GSE57091	GSM1375137	GPL571	22277	18	Gene based expression changes in glioblastoma cells after downregulation of MPS1 kinase
+GSE57091	GSM1375146	GPL571	22277	18	Gene based expression changes in glioblastoma cells after downregulation of MPS1 kinase
+GSE57091	GSM1375154	GPL571	22277	18	Gene based expression changes in glioblastoma cells after downregulation of MPS1 kinase
+GSE63037	GSM1538478	GPL571	22277	12	Expression data from glioblastoma stem-like cells (GSCs) and astrocyte co-cultured GSCs
+GSE63037	GSM1538484	GPL571	22277	12	Expression data from glioblastoma stem-like cells (GSCs) and astrocyte co-cultured GSCs
+GSE63037	GSM1538489	GPL571	22277	12	Expression data from glioblastoma stem-like cells (GSCs) and astrocyte co-cultured GSCs
+GSE50864	GSM1231286	GPL571	16376	12	PARK2 knockdown in 2 glioma cell lines
+GSE50864	GSM1231292	GPL571	16376	12	PARK2 knockdown in 2 glioma cell lines
+GSE50864	GSM1231297	GPL571	16376	12	PARK2 knockdown in 2 glioma cell lines
+GSE53213	GSM1287751	GPL571	22277	12	Expression data from glioma cells exposed to interferon (IFN)-beta
+GSE53213	GSM1287757	GPL571	22277	12	Expression data from glioma cells exposed to interferon (IFN)-beta
+GSE53213	GSM1287762	GPL571	22277	12	Expression data from glioma cells exposed to interferon (IFN)-beta
+GSE49416	GSM1199047	GPL571	22277	16	GBM response to Smo and PI3K inhibitors
+GSE49416	GSM1199055	GPL571	22277	16	GBM response to Smo and PI3K inhibitors
+GSE49416	GSM1199062	GPL571	22277	16	GBM response to Smo and PI3K inhibitors
+GSE40583	GSM997175	GPL571	22277	18	FAT1 knockdown in immortalized astrocyte and glioma cell lines
+GSE40583	GSM997194	GPL571	22277	18	FAT1 knockdown in immortalized astrocyte and glioma cell lines
+GSE40583	GSM997202	GPL571	22277	18	FAT1 knockdown in immortalized astrocyte and glioma cell lines
+GSE37120	GSM911087	GPL571	22277	24	Expression data from glioblastoma stem-like cells and their differentiated progeny co-cultured with astrocytes
+GSE37120	GSM911099	GPL571	22277	24	Expression data from glioblastoma stem-like cells and their differentiated progeny co-cultured with astrocytes
+GSE37120	GSM911110	GPL571	22277	24	Expression data from glioblastoma stem-like cells and their differentiated progeny co-cultured with astrocytes
+GSE27306	GSM675124	GPL571	22277	10	IRE1-dependent transcriptome remodelling upon ER stress in human glioma cells
+GSE27306	GSM675129	GPL571	22277	10	IRE1-dependent transcriptome remodelling upon ER stress in human glioma cells
+GSE27306	GSM675133	GPL571	22277	10	IRE1-dependent transcriptome remodelling upon ER stress in human glioma cells
+GSE26344	GSM646905	GPL571	22277	117	In vitro models of glioblastoma (GBM)
+GSE26344	GSM646963	GPL571	22277	117	In vitro models of glioblastoma (GBM)
+GSE26344	GSM647021	GPL571	22277	117	In vitro models of glioblastoma (GBM)
+GSE24716	GSM609023	GPL571	22277	8	Expression data from CD133+ and CD133- glioma cells
+GSE24716	GSM609027	GPL571	22277	8	Expression data from CD133+ and CD133- glioma cells
+GSE24716	GSM609030	GPL571	22277	8	Expression data from CD133+ and CD133- glioma cells
+GSE13267	GSM334833	GPL571	22277	17	Ependymoma gene expression analysis
+GSE13267	GSM334841	GPL571	22277	17	Ependymoma gene expression analysis
+GSE13267	GSM334849	GPL571	22277	17	Ependymoma gene expression analysis
+GSE7806	GSM189431	GPL571	22277	16	The effect of erstressin and nostressin on cytokine-induced A172 human glioblastoma cells in culture.
+GSE7806	GSM189439	GPL571	22277	16	The effect of erstressin and nostressin on cytokine-induced A172 human glioblastoma cells in culture.
+GSE7806	GSM189446	GPL571	22277	16	The effect of erstressin and nostressin on cytokine-induced A172 human glioblastoma cells in culture.
+GSE82009	GSM2179940	GPL8300	0	50	caArray_louis-00379: Gene Expression-based Classification of Malignant Gliomas Correlates Better with Survival than Histological Classification
+GSE82009	GSM2179965	GPL8300	0	50	caArray_louis-00379: Gene Expression-based Classification of Malignant Gliomas Correlates Better with Survival than Histological Classification
+GSE82009	GSM2179989	GPL8300	0	50	caArray_louis-00379: Gene Expression-based Classification of Malignant Gliomas Correlates Better with Survival than Histological Classification
+GSE12657	GSM317711	GPL8300	12625	25	Expression data from human glioma samples
+GSE12657	GSM317723	GPL8300	12625	25	Expression data from human glioma samples
+GSE12657	GSM317735	GPL8300	12625	25	Expression data from human glioma samples
+GSE1923	GSM34580	GPL8300	12625	15	Identification of PDGF-dependent patterns of gene expression in U87 glioblastoma cells
+GSE1923	GSM34587	GPL8300	12625	15	Identification of PDGF-dependent patterns of gene expression in U87 glioblastoma cells
+GSE1923	GSM34594	GPL8300	12625	15	Identification of PDGF-dependent patterns of gene expression in U87 glioblastoma cells
+GSE302671	GSM9108551	GPL6244	33297	13	Gene expression profiling of human glioblastoma cells under culture with endothelial cell condition media using Affymetrix arrays
+GSE302671	GSM9108557	GPL6244	33297	13	Gene expression profiling of human glioblastoma cells under culture with endothelial cell condition media using Affymetrix arrays
+GSE302671	GSM9108563	GPL6244	33297	13	Gene expression profiling of human glioblastoma cells under culture with endothelial cell condition media using Affymetrix arrays
+GSE153908	GSM4649128	GPL6244	28868	19	Azathioprine Antagonizes Aberrantly Elevated Lipid Metabolism and Induces Apoptosis in Glioblastoma
+GSE153908	GSM4649137	GPL24676	0	19	Azathioprine Antagonizes Aberrantly Elevated Lipid Metabolism and Induces Apoptosis in Glioblastoma
+GSE153908	GSM4658360	GPL24676	0	19	Azathioprine Antagonizes Aberrantly Elevated Lipid Metabolism and Induces Apoptosis in Glioblastoma
+GSE153679	GSM4649132	GPL6244	28868	9	Azathioprine Blocks the Aberrantly Elevated Lipid Metabolism and Induces Apoptosis in Glioblastoma [microarray]
+GSE153679	GSM4649136	GPL6244	28868	9	Azathioprine Blocks the Aberrantly Elevated Lipid Metabolism and Induces Apoptosis in Glioblastoma [microarray]
+GSE134470	GSM3949211	GPL6244	33297	58	Gene expression analysis reveals close resemblance between Glioblastoma (GBM) patient tumors and corresponding patient-derived orthotopic xenografts (PDOXs)
+GSE134470	GSM3949240	GPL6244	33297	58	Gene expression analysis reveals close resemblance between Glioblastoma (GBM) patient tumors and corresponding patient-derived orthotopic xenografts (PDOXs)
+GSE134470	GSM3949268	GPL6244	33297	58	Gene expression analysis reveals close resemblance between Glioblastoma (GBM) patient tumors and corresponding patient-derived orthotopic xenografts (PDOXs)
+GSE140746	GSM4183041	GPL6244	33297	36	Fractionated ionizing radiation evokes diverse patterns of long-term changes in gene expression and tumor-propagating capacity in human glioma stem cells.
+GSE140746	GSM4183059	GPL6244	33297	36	Fractionated ionizing radiation evokes diverse patterns of long-term changes in gene expression and tumor-propagating capacity in human glioma stem cells.
+GSE140746	GSM4183076	GPL6244	33297	36	Fractionated ionizing radiation evokes diverse patterns of long-term changes in gene expression and tumor-propagating capacity in human glioma stem cells.
+GSE108998	GSM2927827	GPL6244	33297	12	Allopregnanolone alters the gene expression profile of human glioblastoma cells
+GSE108998	GSM2927833	GPL6244	33297	12	Allopregnanolone alters the gene expression profile of human glioblastoma cells
+GSE108998	GSM2927838	GPL6244	33297	12	Allopregnanolone alters the gene expression profile of human glioblastoma cells
+GSE100534	GSM2686102	GPL6244	33297	35	Expression profiling in breast cancer brain metastases compared to breast cancers and primary brain tumors
+GSE100534	GSM2686119	GPL6244	33297	35	Expression profiling in breast cancer brain metastases compared to breast cancers and primary brain tumors
+GSE100534	GSM2686136	GPL6244	33297	35	Expression profiling in breast cancer brain metastases compared to breast cancers and primary brain tumors
+GSE54369	GSM1313965	GPL6244	33297	14	Human male and female GBM cells stably transfected with shRNA targeting CDCA7L
+GSE54369	GSM1313972	GPL6244	33297	14	Human male and female GBM cells stably transfected with shRNA targeting CDCA7L
+GSE54369	GSM1313978	GPL6244	33297	14	Human male and female GBM cells stably transfected with shRNA targeting CDCA7L
+GSE82139	GSM2184194	GPL6244	33297	14	Differences in transcriptomic profiles between glioblastoma-initiating cells (GICs) and non-GICs upon radiation treatment
+GSE82139	GSM2184201	GPL6244	33297	14	Differences in transcriptomic profiles between glioblastoma-initiating cells (GICs) and non-GICs upon radiation treatment
+GSE82139	GSM2184207	GPL6244	33297	14	Differences in transcriptomic profiles between glioblastoma-initiating cells (GICs) and non-GICs upon radiation treatment
+GSE66463	GSM1622948	GPL6244	33297	18	Differentially expression profiling in a brain metastasis of a papillary thyroid carcinoma and its technical replicate vs. non-brain metastatic papillary thyroid carcinomas,  and primary brain tumors
+GSE66463	GSM2188828	GPL6244	33297	18	Differentially expression profiling in a brain metastasis of a papillary thyroid carcinoma and its technical replicate vs. non-brain metastatic papillary thyroid carcinomas,  and primary brain tumors
+GSE66463	GSM2188836	GPL6244	33297	18	Differentially expression profiling in a brain metastasis of a papillary thyroid carcinoma and its technical replicate vs. non-brain metastatic papillary thyroid carcinomas,  and primary brain tumors
+GSE64667	GSM1576627	GPL6244	33297	56	A molecular signature for MET-targeted therapy
+GSE64667	GSM1576655	GPL6246	35556	56	A molecular signature for MET-targeted therapy
+GSE64667	GSM1576682	GPL6246	35556	56	A molecular signature for MET-targeted therapy
+GSE67284	GSM1643808	GPL6244	32321	11	Establishment of tractable human iPSC-based models for the study and targeting of glioma initiation (Expression)
+GSE67284	GSM1643813	GPL6244	32321	11	Establishment of tractable human iPSC-based models for the study and targeting of glioma initiation (Expression)
+GSE67284	GSM1643818	GPL6244	32321	11	Establishment of tractable human iPSC-based models for the study and targeting of glioma initiation (Expression)
+GSE67286	GSM1643794	GPL16791	0	25	Establishment of human iPSC-based models for the study and targeting of glioma initiating cells
+GSE67286	GSM1643806	GPL13534	485257	25	Establishment of human iPSC-based models for the study and targeting of glioma initiating cells
+GSE74462	GSM1921076	GPL6244	28869	22	Expression profiling of primary glioma samples
+GSE74462	GSM1921087	GPL6244	28869	22	Expression profiling of primary glioma samples
+GSE74462	GSM1921097	GPL6244	28869	22	Expression profiling of primary glioma samples
+GSE56752	GSM1367143	GPL6244	33297	14	Human Cytomegalovirus in Glioblastoma Stemness--Results from Human, Mouse and HCMV DNA arrays
+GSE56752	GSM889247	GPL6246	35557	14	Human Cytomegalovirus in Glioblastoma Stemness--Results from Human, Mouse and HCMV DNA arrays
+GSE56752	GSM889253	GPL6246	35557	14	Human Cytomegalovirus in Glioblastoma Stemness--Results from Human, Mouse and HCMV DNA arrays
+GSE58401	GSM1410161	GPL6244	32321	130	Translational validation of personalized treatment strategy based on genetic characteristics of glioblastoma
+GSE58401	GSM1410226	GPL6244	32321	130	Translational validation of personalized treatment strategy based on genetic characteristics of glioblastoma
+GSE58401	GSM1410290	GPL6244	32321	130	Translational validation of personalized treatment strategy based on genetic characteristics of glioblastoma
+GSE58400	GSM1410266	GPL6244	32321	25	Translational validation of personalized treatment strategy based on genetic characteristics of glioblastoma [xenograft]
+GSE58400	GSM1410278	GPL6244	32321	25	Translational validation of personalized treatment strategy based on genetic characteristics of glioblastoma [xenograft]
+GSE58399	GSM1410213	GPL6244	32321	105	Translational validation of personalized treatment strategy based on genetic characteristics of glioblastoma [surgical samples]
+GSE58399	GSM1410265	GPL6244	32321	105	Translational validation of personalized treatment strategy based on genetic characteristics of glioblastoma [surgical samples]
+GSE42670	GSM1045365	GPL4091	243430	60	Patient specific orthotopic glioblastoma xenograft models recapitulate the histopathology and biology of human glioblastomas in situ
+GSE42670	GSM1047709	GPL6244	33297	60	Patient specific orthotopic glioblastoma xenograft models recapitulate the histopathology and biology of human glioblastomas in situ
+GSE42670	GSM1047738	GPL6244	33297	60	Patient specific orthotopic glioblastoma xenograft models recapitulate the histopathology and biology of human glioblastomas in situ
+GSE42669	GSM1047681	GPL6244	33297	58	Patient specific orthotopic glioblastoma xenograft models recapitulate the histopathology and biology of human glioblastomas in situ (gene expression)
+GSE42669	GSM1047710	GPL6244	33297	58	Patient specific orthotopic glioblastoma xenograft models recapitulate the histopathology and biology of human glioblastomas in situ (gene expression)
+GSE29494	GSM729727	GPL6244	26947	21	Parkin pathway activation mitigates glioma cell proliferation and predicts patient survival
+GSE29494	GSM729737	GPL6244	26947	21	Parkin pathway activation mitigates glioma cell proliferation and predicts patient survival
+GSE29494	GSM729747	GPL6244	26947	21	Parkin pathway activation mitigates glioma cell proliferation and predicts patient survival
+GSE14581	GSM364511	GPL6244	33297	18	The gamma secretase inhibitor LLNle induces apoptosis of human GBM tumor initiating cells
+GSE14581	GSM364535	GPL6244	33297	18	The gamma secretase inhibitor LLNle induces apoptosis of human GBM tumor initiating cells
+GSE14581	GSM364895	GPL6244	33297	18	The gamma secretase inhibitor LLNle induces apoptosis of human GBM tumor initiating cells
+GSE300765	GSM9068191	GPL10558	47323	18	Acidosis and hypoxia responsive gene expression profiles of U87MG glioblastoma cells
+GSE300765	GSM9068200	GPL10558	47323	18	Acidosis and hypoxia responsive gene expression profiles of U87MG glioblastoma cells
+GSE300765	GSM9068208	GPL10558	47323	18	Acidosis and hypoxia responsive gene expression profiles of U87MG glioblastoma cells
+GSE231595	GSM7291344	GPL10558	47323	12	Short-term gene expression changes induced by malformin C in NCH421k patient-derived glioblastoma stem-like cells
+GSE231595	GSM7291350	GPL10558	47323	12	Short-term gene expression changes induced by malformin C in NCH421k patient-derived glioblastoma stem-like cells
+GSE231595	GSM7291355	GPL10558	47323	12	Short-term gene expression changes induced by malformin C in NCH421k patient-derived glioblastoma stem-like cells
+GSE249289	GSM7933102	GPL10558	47323	47	Gene expression profiles of glioblastoma tumorspheres cultured in diverse platforms
+GSE249289	GSM7933125	GPL10558	47323	47	Gene expression profiles of glioblastoma tumorspheres cultured in diverse platforms
+GSE249289	GSM7933148	GPL10558	47323	47	Gene expression profiles of glioblastoma tumorspheres cultured in diverse platforms
+GSE214832	GSM6616476	GPL10558	47323	24	HeberFERON distinctively targets Cell Cycle in the glioblastoma-derived cell line U-87MG
+GSE214832	GSM6616488	GPL10558	47323	24	HeberFERON distinctively targets Cell Cycle in the glioblastoma-derived cell line U-87MG
+GSE214832	GSM6616499	GPL10558	47323	24	HeberFERON distinctively targets Cell Cycle in the glioblastoma-derived cell line U-87MG
+GSE159609	GSM4835619	GPL21185	58341	20	A novel patient stratification strategy to enhance the therapeutic efficacy of dasatinib in glioblastoma
+GSE159609	GSM4835629	GPL21185	58341	20	A novel patient stratification strategy to enhance the therapeutic efficacy of dasatinib in glioblastoma
+GSE159609	GSM4835650	GPL10558	48107	20	A novel patient stratification strategy to enhance the therapeutic efficacy of dasatinib in glioblastoma
+GSE159607	GSM4835642	GPL10558	48107	9	A novel patient stratification strategy to enhance the therapeutic efficacy of dasatinib in glioblastoma [Illumina]
+GSE159607	GSM4835646	GPL10558	48107	9	A novel patient stratification strategy to enhance the therapeutic efficacy of dasatinib in glioblastoma [Illumina]
+GSE159000	GSM4817125	GPL10558	47311	34	Gene expression profiles of non-recurrent human glioblastoma tumorspheres
+GSE159000	GSM4817142	GPL10558	47311	34	Gene expression profiles of non-recurrent human glioblastoma tumorspheres
+GSE159000	GSM4817158	GPL10558	47311	34	Gene expression profiles of non-recurrent human glioblastoma tumorspheres
+GSE138890	GSM4121347	GPL10558	48107	12	Genome-wide analysis upon ZBTB18 expression and/or CTBP2 silencing in Glioblastoma
+GSE138890	GSM4121353	GPL10558	48107	12	Genome-wide analysis upon ZBTB18 expression and/or CTBP2 silencing in Glioblastoma
+GSE138890	GSM4121358	GPL10558	48107	12	Genome-wide analysis upon ZBTB18 expression and/or CTBP2 silencing in Glioblastoma
+GSE140145	GSM4154897	GPL10558	48107	12	Effects of ALK inhibitory treatment with alectinib in glioblastoma cells
+GSE140145	GSM4154903	GPL10558	48107	12	Effects of ALK inhibitory treatment with alectinib in glioblastoma cells
+GSE140145	GSM4154908	GPL10558	48107	12	Effects of ALK inhibitory treatment with alectinib in glioblastoma cells
+GSE137310	GSM4075051	GPL10558	48107	24	Genome-wide analysis of GBM-derived brain tumor stem cells-like (BTSCs)
+GSE137310	GSM4075063	GPL10558	48107	24	Genome-wide analysis of GBM-derived brain tumor stem cells-like (BTSCs)
+GSE137310	GSM4075074	GPL10558	48107	24	Genome-wide analysis of GBM-derived brain tumor stem cells-like (BTSCs)
+GSE116520	GSM3242216	GPL10558	47229	42	Transcriptome profiling reveals PDZ Binding Kinase as a novel biomarker in Peritumoural Brain Zone of Glioblastoma
+GSE116520	GSM3242237	GPL10558	47229	42	Transcriptome profiling reveals PDZ Binding Kinase as a novel biomarker in Peritumoural Brain Zone of Glioblastoma
+GSE116520	GSM3242257	GPL10558	47229	42	Transcriptome profiling reveals PDZ Binding Kinase as a novel biomarker in Peritumoural Brain Zone of Glioblastoma
+GSE118683	GSM3336596	GPL10558	47219	16	Identification of a prognostic hypoxia- associated gene set in IDH1 mutant glioma
+GSE118683	GSM3336604	GPL10558	47219	16	Identification of a prognostic hypoxia- associated gene set in IDH1 mutant glioma
+GSE118683	GSM3336611	GPL10558	47219	16	Identification of a prognostic hypoxia- associated gene set in IDH1 mutant glioma
+GSE118793	GSM3347669	GPL10558	47322	36	A reference collection of cell line and xenograft models of proneural, classical and mesenchymal GBM
+GSE118793	GSM3347687	GPL10558	47323	36	A reference collection of cell line and xenograft models of proneural, classical and mesenchymal GBM
+GSE118793	GSM3347704	GPL10558	47323	36	A reference collection of cell line and xenograft models of proneural, classical and mesenchymal GBM
+GSE118792	GSM3347693	GPL10558	47323	12	A reference collection of cell line and xenograft models of proneural, classical and mesenchymal GBM [xenograft]
+GSE118792	GSM3347699	GPL10558	47323	12	A reference collection of cell line and xenograft models of proneural, classical and mesenchymal GBM [xenograft]
+GSE118791	GSM3347681	GPL10558	47323	12	A reference collection of cell line and xenograft models of proneural, classical and mesenchymal GBM [tumor tissue]
+GSE118791	GSM3347692	GPL10558	47323	12	A reference collection of cell line and xenograft models of proneural, classical and mesenchymal GBM [tumor tissue]
+GSE118790	GSM3347675	GPL10558	47322	12	A reference collection of cell line and xenograft models of proneural, classical and mesenchymal GBM [cell line]
+GSE118790	GSM3347680	GPL10558	47322	12	A reference collection of cell line and xenograft models of proneural, classical and mesenchymal GBM [cell line]
+GSE114915	GSM3154457	GPL10558	48107	12	Podoplanin is a marker but no driver for malignant progression in glioblastoma
+GSE114915	GSM3154463	GPL10558	48107	12	Podoplanin is a marker but no driver for malignant progression in glioblastoma
+GSE114915	GSM3154468	GPL10558	48107	12	Podoplanin is a marker but no driver for malignant progression in glioblastoma
+GSE97350	GSM2562060	GPL10558	48107	12	ZBTB18 is a repressor of mesenchymal genes in Glioblastoma
+GSE97350	GSM2562068	GPL10558	48107	12	ZBTB18 is a repressor of mesenchymal genes in Glioblastoma
+GSE97350	GSM2562073	GPL10558	48107	12	ZBTB18 is a repressor of mesenchymal genes in Glioblastoma
+GSE84707	GSM2248040	GPL10558	47323	12	Ultrasonic surgical aspirate is a reliable source for culturing glioblastoma stem cells
+GSE84707	GSM2248046	GPL10558	47323	12	Ultrasonic surgical aspirate is a reliable source for culturing glioblastoma stem cells
+GSE84707	GSM2248051	GPL10558	47323	12	Ultrasonic surgical aspirate is a reliable source for culturing glioblastoma stem cells
+GSE73120	GSM1887298	GPL10558	47231	17	Genome-wide analysis of gene expression patterns by osteosarcoma tumor cells with different mtDNA genotypes
+GSE73120	GSM1887313	GPL10558	47231	17	Genome-wide analysis of gene expression patterns by osteosarcoma tumor cells with different mtDNA genotypes
+GSE73120	GSM1887328	GPL10558	47231	17	Genome-wide analysis of gene expression patterns by osteosarcoma tumor cells with different mtDNA genotypes
+GSE83537	GSM2208682	GPL10558	29807	36	Spatial transcriptome analysis reveals Notch pathway-associated prognostic markers in IDH1 wild-type glioblastoma involving the subventricular zone
+GSE83537	GSM2208700	GPL10558	29807	36	Spatial transcriptome analysis reveals Notch pathway-associated prognostic markers in IDH1 wild-type glioblastoma involving the subventricular zone
+GSE83537	GSM2208717	GPL10558	29807	36	Spatial transcriptome analysis reveals Notch pathway-associated prognostic markers in IDH1 wild-type glioblastoma involving the subventricular zone
+GSE74571	GSM1923163	GPL10558	47322	36	Serum Conditions Do Not Abolish The Tumorigenicity of Glioma Stem Cells
+GSE74571	GSM1923181	GPL10558	47322	36	Serum Conditions Do Not Abolish The Tumorigenicity of Glioma Stem Cells
+GSE74571	GSM1923198	GPL10558	47322	36	Serum Conditions Do Not Abolish The Tumorigenicity of Glioma Stem Cells
+GSE81465	GSM2208762	GPL10558	47323	12	BevR-IgG array in glioblastoma xenografts
+GSE81465	GSM2208768	GPL10558	47323	12	BevR-IgG array in glioblastoma xenografts
+GSE81465	GSM2208773	GPL10558	47323	12	BevR-IgG array in glioblastoma xenografts
+GSE79438	GSM2095384	GPL10558	47318	8	PIWI-interacting RNAs function as novel tumor suppressors in glioblastoma multiforme
+GSE79438	GSM2095895	GPL21627	14633	8	PIWI-interacting RNAs function as novel tumor suppressors in glioblastoma multiforme
+GSE79438	GSM2095898	GPL21627	14633	8	PIWI-interacting RNAs function as novel tumor suppressors in glioblastoma multiforme
+GSE60705	GSM1486104	GPL10558	47323	8	Gene expression in glioblastoma (GBM) tissues, glioblastoma stem-like cell (GSC) cultures and neural foetal cell line (NFC)
+GSE60705	GSM1486108	GPL10558	47323	8	Gene expression in glioblastoma (GBM) tissues, glioblastoma stem-like cell (GSC) cultures and neural foetal cell line (NFC)
+GSE60705	GSM1486111	GPL10558	47323	8	Gene expression in glioblastoma (GBM) tissues, glioblastoma stem-like cell (GSC) cultures and neural foetal cell line (NFC)
+GSE60818	GSM1486114	GPL10558	47323	20	Expression and function of NAT12/NAA30 in glioblastoma
+GSE60818	GSM1486123	GPL10558	47323	20	Expression and function of NAT12/NAA30 in glioblastoma
+GSE60706	GSM1486112	GPL10558	47323	12	Knockdown of NAT12/NAA30 decreases glioblastoma stem cell growth and tumorigenicity by regulating hypoxia response, p-MTOR (Ser2448) and p53 pathway
+GSE60706	GSM1486118	GPL10558	47323	12	Knockdown of NAT12/NAA30 decreases glioblastoma stem cell growth and tumorigenicity by regulating hypoxia response, p-MTOR (Ser2448) and p53 pathway
+GSE62153	GSM1520442	GPL10558	47323	43	Implications of the heterogeneous gene expression traits in recurrent glioblastoma
+GSE62153	GSM1520463	GPL10558	47323	43	Implications of the heterogeneous gene expression traits in recurrent glioblastoma
+GSE62153	GSM1520484	GPL10558	47323	43	Implications of the heterogeneous gene expression traits in recurrent glioblastoma
+GSE65576	GSM1600414	GPL10558	47323	12	Identification and molecular characterization of distinct glioblastoma cancer stem cell populations
+GSE65576	GSM1600420	GPL10558	47323	12	Identification and molecular characterization of distinct glioblastoma cancer stem cell populations
+GSE65576	GSM1600425	GPL10558	47323	12	Identification and molecular characterization of distinct glioblastoma cancer stem cell populations
+GSE53800	GSM1301012	GPL10558	47323	36	Targeting PBK/TOPK decreases growth and survival of glioblastoma stem cells in vitro and attenuates tumor growth in vivo
+GSE53800	GSM1301030	GPL10558	47323	36	Targeting PBK/TOPK decreases growth and survival of glioblastoma stem cells in vitro and attenuates tumor growth in vivo
+GSE53800	GSM1301047	GPL10558	47323	36	Targeting PBK/TOPK decreases growth and survival of glioblastoma stem cells in vitro and attenuates tumor growth in vivo
+GSE51441	GSM1245866	GPL10558	47310	8	Sox2 promotes malignancy in glioblastoma by regulating plasticity and astrocytic differentiation
+GSE51441	GSM1245870	GPL10558	47310	8	Sox2 promotes malignancy in glioblastoma by regulating plasticity and astrocytic differentiation
+GSE51441	GSM1245873	GPL10558	47310	8	Sox2 promotes malignancy in glioblastoma by regulating plasticity and astrocytic differentiation
+GSE45874	GSM1116990	GPL6887	45281	144	Human non-GCIMP gioblastoma subtypes evolve from a common proneural-like precursor glioma
+GSE45874	GSM1117062	GPL6887	45281	144	Human non-GCIMP gioblastoma subtypes evolve from a common proneural-like precursor glioma
+GSE45874	GSM1117133	GPL10558	47323	144	Human non-GCIMP gioblastoma subtypes evolve from a common proneural-like precursor glioma
+GSE51253	GSM1241124	GPL10558	47320	9	Discovery of PDE7B as a novel effector of GBM growth by computational deconvolution of an in vitro physical coculture system
+GSE51253	GSM1241128	GPL10558	47320	9	Discovery of PDE7B as a novel effector of GBM growth by computational deconvolution of an in vitro physical coculture system
+GSE51253	GSM1241132	GPL10558	47320	9	Discovery of PDE7B as a novel effector of GBM growth by computational deconvolution of an in vitro physical coculture system
+GSE43452	GSM1062686	GPL10558	47323	12	Gene profile of glioblastoma cells treated with y15 and temozolomide
+GSE43452	GSM1062692	GPL10558	47323	12	Gene profile of glioblastoma cells treated with y15 and temozolomide
+GSE43452	GSM1062697	GPL10558	47323	12	Gene profile of glioblastoma cells treated with y15 and temozolomide
+GSE36426	GSM893131	GPL10558	47300	37	The MET oncogene is a functional marker of a glioblastoma stem cell subtype and drives the invasive phenotype
+GSE36426	GSM893149	GPL10558	47300	37	The MET oncogene is a functional marker of a glioblastoma stem cell subtype and drives the invasive phenotype
+GSE36426	GSM893167	GPL10558	47300	37	The MET oncogene is a functional marker of a glioblastoma stem cell subtype and drives the invasive phenotype
+GSE109857	GSM2971329	GPL6480	41093	225	A model of molecular characteristics to classify WHO Grade III glioma patients
+GSE109857	GSM2971441	GPL6480	41093	225	A model of molecular characteristics to classify WHO Grade III glioma patients
+GSE109857	GSM2971553	GPL6480	41093	225	A model of molecular characteristics to classify WHO Grade III glioma patients
+GSE122586	GSM2971436	GPL6480	41093	89	Immune microenvironments differ in immune characteristics and outcome of glioblastoma multiforme
+GSE122586	GSM2971548	GPL6480	41093	89	Immune microenvironments differ in immune characteristics and outcome of glioblastoma multiforme
+GSE130220	GSM3734085	GPL6480	40985	24	Polysome profiling of a human glioblastoma reveals intratumoral heterogeneity
+GSE130220	GSM3734097	GPL6480	40985	24	Polysome profiling of a human glioblastoma reveals intratumoral heterogeneity
+GSE130220	GSM3734108	GPL6480	40985	24	Polysome profiling of a human glioblastoma reveals intratumoral heterogeneity
+GSE83301	GSM2198656	GPL6480	41000	10	Gene expression profiling of 10 tumor samples from a GBM patient
+GSE83301	GSM2198661	GPL6480	41000	10	Gene expression profiling of 10 tumor samples from a GBM patient
+GSE83301	GSM2198665	GPL6480	41000	10	Gene expression profiling of 10 tumor samples from a GBM patient
+GSE83300	GSM2198606	GPL6480	41093	50	Gene expression profiling of 50 glioblastoma multiforme tissue samples
+GSE83300	GSM2198631	GPL6480	41093	50	Gene expression profiling of 50 glioblastoma multiforme tissue samples
+GSE83300	GSM2198655	GPL6480	41093	50	Gene expression profiling of 50 glioblastoma multiforme tissue samples
+GSE74187	GSM1912920	GPL6480	19503	60	Sixty Glioblastoma Multiforme (GBM) samples obtained from surgical excision with OS and PFS
+GSE74187	GSM1912950	GPL6480	19503	60	Sixty Glioblastoma Multiforme (GBM) samples obtained from surgical excision with OS and PFS
+GSE74187	GSM1912979	GPL6480	19503	60	Sixty Glioblastoma Multiforme (GBM) samples obtained from surgical excision with OS and PFS
+GSE56517	GSM1363121	GPL6480	41000	28	HOXA9 transcriptomic analysis in GBM cell lines (U87MG, U251 and primary GBML18) and in immortalized human astrocytes (hTERT/E6/E7)
+GSE56517	GSM1363135	GPL6480	41000	28	HOXA9 transcriptomic analysis in GBM cell lines (U87MG, U251 and primary GBML18) and in immortalized human astrocytes (hTERT/E6/E7)
+GSE56517	GSM1564237	GPL6480	41000	28	HOXA9 transcriptomic analysis in GBM cell lines (U87MG, U251 and primary GBML18) and in immortalized human astrocytes (hTERT/E6/E7)
+GSE53229	GSM1257481	GPL6480	41091	145	Epigenome analysis of human brain gliomas
+GSE53229	GSM1288045	GPL8490	27578	145	Epigenome analysis of human brain gliomas
+GSE53229	GSM1288117	GPL8490	27578	145	Epigenome analysis of human brain gliomas
+GSE53228	GSM1257498	GPL6480	41091	33	Epigenome analysis of human brain gliomas (part 2)
+GSE52942	GSM1278377	GPL6480	41093	12	Comparison of gene expression profiles of anaplastic glioma with or without the mutated IDH1/2 gene
+GSE52942	GSM1278383	GPL6480	41093	12	Comparison of gene expression profiles of anaplastic glioma with or without the mutated IDH1/2 gene
+GSE52942	GSM1278388	GPL6480	41093	12	Comparison of gene expression profiles of anaplastic glioma with or without the mutated IDH1/2 gene
+GSE52009	GSM1257398	GPL6480	41091	120	Whole genome expression profile of 120 human glioma samples
+GSE52009	GSM1257458	GPL6480	41091	120	Whole genome expression profile of 120 human glioma samples
+GSE52009	GSM1257517	GPL6480	41091	120	Whole genome expression profile of 120 human glioma samples
+GSE39242	GSM950182	GPL6480	41078	71	Glioblastoma Orthotopic Xenograft Transcriptome and Glioblastoma Xenograft Comparative Genomic Hybridization Arrays
+GSE39242	GSM950217	GPL6480	41078	71	Glioblastoma Orthotopic Xenograft Transcriptome and Glioblastoma Xenograft Comparative Genomic Hybridization Arrays
+GSE39242	GSM950252	GPL4091	243430	71	Glioblastoma Orthotopic Xenograft Transcriptome and Glioblastoma Xenograft Comparative Genomic Hybridization Arrays
+GSE38814	GSM950201	GPL6480	41078	39	Glioblastoma Orthotopic Xenograft Transcriptome
+GSE38814	GSM950220	GPL6480	41078	39	Glioblastoma Orthotopic Xenograft Transcriptome
+GSE24232	GSM595978	GPL6480	41093	24	Human glioma cells treated with irradiation and/or CCI-779
+GSE24232	GSM595990	GPL6480	41093	24	Human glioma cells treated with irradiation and/or CCI-779
+GSE24232	GSM596001	GPL6480	41093	24	Human glioma cells treated with irradiation and/or CCI-779
+GSE19612	GSM486859	GPL6848	41073	171	A Hierarchy of Self-Renewing Tumor-Initiating Cell Types in Glioblastoma
+GSE19612	GSM489622	GPL6480	41094	171	A Hierarchy of Self-Renewing Tumor-Initiating Cell Types in Glioblastoma
+GSE19612	GSM491167	GPL3720	238378	171	A Hierarchy of Self-Renewing Tumor-Initiating Cell Types in Glioblastoma
+GSE10878	GSM275604	GPL2879	42896	60	Integrative Genome-wide Analysis of Glioblastoma.
+GSE10878	GSM275634	GPL2879	42896	60	Integrative Genome-wide Analysis of Glioblastoma.
+GSE10878	GSM275673	GPL6480	41000	60	Integrative Genome-wide Analysis of Glioblastoma.
+GSE72927	GSM1874899	GPL6947	48803	24	Functional Subclone Profiling for Prediction of Treatment-Induced Intratumor Population Shifts and Discovery of Rational Drug Combinations in Human Glioblastoma [expression]
+GSE72927	GSM1874911	GPL6947	48803	24	Functional Subclone Profiling for Prediction of Treatment-Induced Intratumor Population Shifts and Discovery of Rational Drug Combinations in Human Glioblastoma [expression]
+GSE72927	GSM1874922	GPL6947	48803	24	Functional Subclone Profiling for Prediction of Treatment-Induced Intratumor Population Shifts and Discovery of Rational Drug Combinations in Human Glioblastoma [expression]
+GSE42658	GSM1047395	GPL6947	48803	137	Expression profiles for paediatric brain tumours
+GSE42658	GSM1047463	GPL6947	48803	137	Expression profiles for paediatric brain tumours
+GSE42658	GSM1047531	GPL8179	1145	137	Expression profiles for paediatric brain tumours
+GSE42656	GSM1047431	GPL6947	48803	73	Gene expression profiles for paediatric brain tumours
+GSE42656	GSM1047467	GPL6947	48803	73	Gene expression profiles for paediatric brain tumours
+GSE45301	GSM1101787	GPL6947	46853	12	Hypoxia-responsive gene expression profile of U87 MG glioblastoma cells and their exosomes.
+GSE45301	GSM1102710	GPL6947	46862	12	Hypoxia-responsive gene expression profile of U87 MG glioblastoma cells and their exosomes.
+GSE45301	GSM1102715	GPL6947	46862	12	Hypoxia-responsive gene expression profile of U87 MG glioblastoma cells and their exosomes.
+GSE22692	GSM562371	GPL6947	48803	20	The effect of HES6 silencing on the gene expression profiles of the glioblastoma A172 and LN405 cell lines
+GSE22692	GSM614010	GPL6947	48798	20	The effect of HES6 silencing on the gene expression profiles of the glioblastoma A172 and LN405 cell lines
+GSE22692	GSM614019	GPL6947	48798	20	The effect of HES6 silencing on the gene expression profiles of the glioblastoma A172 and LN405 cell lines
+GSE23869	GSM588537	GPL6782	3038	31	Adult grade II astrocytomas are genetically distinct from their pediatric counterparts, and display a more stem cell-like expression pattern linked with more aggressive behaviour
+GSE23869	GSM588552	GPL6782	3038	31	Adult grade II astrocytomas are genetically distinct from their pediatric counterparts, and display a more stem cell-like expression pattern linked with more aggressive behaviour
+GSE23869	GSM589041	GPL6947	17106	31	Adult grade II astrocytomas are genetically distinct from their pediatric counterparts, and display a more stem cell-like expression pattern linked with more aggressive behaviour
+GSE19114	GSM473762	GPL6947	48803	74	A transcriptional module initiates and maintains mesenchymal transformation in brain tumors [human data]
+GSE19114	GSM473799	GPL6947	48803	74	A transcriptional module initiates and maintains mesenchymal transformation in brain tumors [human data]
+GSE19114	GSM473835	GPL6947	48803	74	A transcriptional module initiates and maintains mesenchymal transformation in brain tumors [human data]
+GSE59634	GSM1440969	GPL6884	48803	12	Established glioma cell lines prove valuable models for tumour heterogeneity - mediated cellular response studies in vitro
+GSE59634	GSM1440975	GPL6884	48803	12	Established glioma cell lines prove valuable models for tumour heterogeneity - mediated cellular response studies in vitro
+GSE59634	GSM1440980	GPL6884	48803	12	Established glioma cell lines prove valuable models for tumour heterogeneity - mediated cellular response studies in vitro
+GSE37366	GSM916825	GPL6884	48802	12	A Pro-survival OncomiR for Glioma Stem Cells is Associated with Tumor Recurrence
+GSE37366	GSM969939	GPL15829	1369	12	A Pro-survival OncomiR for Glioma Stem Cells is Associated with Tumor Recurrence
+GSE37366	GSM969944	GPL15829	1369	12	A Pro-survival OncomiR for Glioma Stem Cells is Associated with Tumor Recurrence
+GSE25632	GSM629747	GPL6884	48803	108	Surgical specimens of primary glioblastoma multiform: mRNA and miRNA profiling
+GSE25632	GSM629801	GPL8179	1145	108	Surgical specimens of primary glioblastoma multiform: mRNA and miRNA profiling
+GSE25632	GSM629854	GPL8179	1145	108	Surgical specimens of primary glioblastoma multiform: mRNA and miRNA profiling
+GSE25630	GSM629757	GPL6884	48803	21	Genome-wide analysis of gene expression in surgical specimens of primary glioblastoma multiform
+GSE25630	GSM629767	GPL6884	48803	21	Genome-wide analysis of gene expression in surgical specimens of primary glioblastoma multiform
+GSE26283	GSM645514	GPL6884	48803	12	Human Mesenchymal Stem Cells Exploit the Immune Response Mediating Chemokines to Impact the Phenotype of Glioblastoma
+GSE26283	GSM645520	GPL6884	48803	12	Human Mesenchymal Stem Cells Exploit the Immune Response Mediating Chemokines to Impact the Phenotype of Glioblastoma
+GSE26283	GSM645525	GPL6884	48803	12	Human Mesenchymal Stem Cells Exploit the Immune Response Mediating Chemokines to Impact the Phenotype of Glioblastoma
+GSE29750	GSM737524	GPL6884	48803	12	Expression data from targeting of NOS2 in glioma stem cells
+GSE29750	GSM737530	GPL6884	48803	12	Expression data from targeting of NOS2 in glioma stem cells
+GSE29750	GSM737535	GPL6884	48803	12	Expression data from targeting of NOS2 in glioma stem cells
