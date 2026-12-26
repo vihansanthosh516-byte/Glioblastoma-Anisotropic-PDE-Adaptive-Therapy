@@ -30,3 +30,13 @@ Run once: 550 samples in 212 series. Fits: 487 samples. Strange: 54 samples in 2
 These are leads, not proven mistakes: rules 2 and 3 are not done yet. The result file with the series numbers, `output/rowfix_scan_2026-12-26.json`, stays local until the outside check is done and the owners are told.
 
 Weak point: all GPL6480 samples were "strange", so that chip type was not checked in a useful way. Most of its tables are ratios, which spoils the reference.
+
+## Follow-up of the 3 leads (2026-12-26)
+rowfix ran on the full tables (`src/rowfix_proof.py`), then an outside check was made. Study numbers and details stay local until the owners are told.
+
+- **Lead 1.** Against the raw chip files of 3 samples, the published names have a match of about 0 (-0.01 to -0.02). rowfix named 12.6% of the rows. On the 4,085 of them that the chip layout covers, the match is 0.993 to 0.996.
+- **Leads 2 and 3** (same lab, one shared mistake). The row order of a study from another institute fits the values (0.90 and 0.93; published names 0.00). rowfix had not seen that order. It named 83% and 84% of the rows, and its names agree with that order on 40,064 of 40,068 and 40,525 of 40,527 rows.
+
+**Rule 2 was missed in all three:** lead 1 has under half of its rows named, leads 2 and 3 have evidence AUC 0.84 and 0.85 (0.9 was asked). The outside checks still show that the published names are on the wrong rows. The answer key for leads 2 and 3 was found after the scan and is not raw data of that lab. A check with the genes that the lab changed on purpose was not clear under any names.
+
+**Learned.** The GEO series matrix sorts rows by name, which hides the lab's own order. rowfix then finds nothing. It must get the rows in the order of the single sample files.
