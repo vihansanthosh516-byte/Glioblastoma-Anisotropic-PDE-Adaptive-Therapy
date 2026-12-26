@@ -304,3 +304,10 @@ Rules and result: `paper/integration_rna_choice_real_rules_2026-12-24.md`; outpu
 - Main question was only "better than random". Ours had 59.4% lower error, but the 95% interval just includes 0 (-0.317 to +0.011). Too few patients for a clear answer.
 - The simple published-type residual rule had the lowest average error (0.083 against 0.104 for ours), not clearly different. The simulated win over it was not seen here.
 - Real-survival fresh-test score: 2 PASS, 9 FAIL.
+
+## Update 2026-12-25: patient choice on REAL survival, REMBRANDT (231 patients, 14 institutions): PASS
+Rules and result: `paper/integration_rembrandt_rules_2026-12-25.md`; output `output/integration_rembrandt_test_2026-12-25.json`.
+- Main question "better than random": error 66.3% lower, difference -0.306 (-0.483 to -0.128). Second try at this question; the first (TCGA, 154 patients) failed narrowly.
+- Not clearly better than the simple residual rule, and tied with the published Tao idea. No new-method claim.
+- The GEO RNA table had gene names on the wrong rows; we repaired it before the test (`paper/rembrandt_gene_name_error_2026-12-25.md`). Owners asked by email, no answer yet.
+- Real-survival fresh-test score: 3 PASS, 9 FAIL.
