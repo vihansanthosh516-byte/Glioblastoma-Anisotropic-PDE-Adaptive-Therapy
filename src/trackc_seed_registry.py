@@ -427,6 +427,9 @@ ENTRIES = [
     _entry("234", "Locked test against 10 rebuilt published methods", "dev_used", [(20261975, 20261975)], [],
            [("src/234_trackc_tmz_rivals_test.py", "20261975")],
            note="Run once 2026-12-24 on 70 new worlds. Primary rule FAILED (history rival). Do not rerun or retune."),
+    _entry("235", "Rollout improvement over a rival, practice worlds only", "dev_used", [(20261976, 20261976)], [],
+           [("src/235_trackc_improve_over_rival.py", "20261976")],
+           note="Run 2026-12-24 to 12-26 (ih1, ih2, it1) on the 49 training practice worlds; none beat T5v3 on practice."),
 ]
 ENTRIES.append(_reserved_stage2_dev(ENTRIES))
 ENTRIES.append(_entry("restart", "Stage 3 sealed run (restart plan)", "reserved", [(20262300, 20262489)],
