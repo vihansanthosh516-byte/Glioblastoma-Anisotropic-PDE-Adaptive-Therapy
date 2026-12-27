@@ -1,0 +1,16 @@
+use	series	platform	samples	bytes	url
+test	GSE15209	GPL570	20	6133999	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE15nnn/GSE15209/matrix/GSE15209_series_matrix.txt.gz
+test	GSE55541	GPL570	16	5016436	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE55nnn/GSE55541/matrix/GSE55541_series_matrix.txt.gz
+test	GSE34771	GPL570	34	10310512	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE34nnn/GSE34771/matrix/GSE34771_series_matrix.txt.gz
+test	GSE26344	GPL571	117	7343770	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE26nnn/GSE26344/matrix/GSE26344_series_matrix.txt.gz
+test	GSE37120	GPL571	24	2050205	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE37nnn/GSE37120/matrix/GSE37120_series_matrix.txt.gz
+test	GSE24072	GPL96	32	3852957	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE24nnn/GSE24072/matrix/GSE24072_series_matrix.txt.gz
+test	GSE60818	GPL10558	20	3833002	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE60nnn/GSE60818/matrix/GSE60818_series_matrix.txt.gz
+test	GSE81465	GPL10558	12	1352162	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE81nnn/GSE81465/matrix/GSE81465_series_matrix.txt.gz
+test	GSE300765	GPL10558	18	4725497	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE300nnn/GSE300765/matrix/GSE300765_series_matrix.txt.gz
+reference	GSE66463	GPL6244	18	2135994	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE66nnn/GSE66463/matrix/GSE66463_series_matrix.txt.gz
+test	GSE140746	GPL6244	36	9561376	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE140nnn/GSE140746/matrix/GSE140746_series_matrix.txt.gz
+test	GSE29494	GPL6244	21	2086594	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE29nnn/GSE29494/matrix/GSE29494_series_matrix.txt.gz
+test	GSE74462	GPL6244	22	2605289	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE74nnn/GSE74462/matrix/GSE74462_series_matrix.txt.gz
+gene list	-	GPL570	-	8471521	https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL570/annot/GPL570.annot.gz
+gene list	-	GPL96	-	4522748	https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL96/annot/GPL96.annot.gz
