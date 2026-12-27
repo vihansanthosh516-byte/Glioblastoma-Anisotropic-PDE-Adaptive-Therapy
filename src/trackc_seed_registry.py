@@ -430,6 +430,13 @@ ENTRIES = [
     _entry("235", "Rollout improvement over a rival, practice worlds only", "dev_used", [(20261976, 20261976)], [],
            [("src/235_trackc_improve_over_rival.py", "20261976")],
            note="Run 2026-12-24 to 12-26 (ih1, ih2, it1) on the 49 training practice worlds; none beat T5v3 on practice."),
+    _entry("192-new3/new4", "Fresh world sets for locked test 236", "dev_used", [(20261936, 20261951)],
+           [(1806001, 1807401)],
+           [("src/trackc_calibration.py", "20261936")],
+           note="Made 2026-12-25/26: new3 73 and new4 76 controlled worlds. Used only by test 236."),
+    _entry("236", "Larger locked test against 10 rebuilt published methods", "dev_used", [(20261974, 20261974)], [],
+           [("src/236_trackc_large_rivals_test.py", "20261974")],
+           note="Run once 2026-12-26 on 149 new worlds. Primary rule PASSED vs all 10 rivals. Do not rerun or retune."),
 ]
 ENTRIES.append(_reserved_stage2_dev(ENTRIES))
 ENTRIES.append(_entry("restart", "Stage 3 sealed run (restart plan)", "reserved", [(20262300, 20262489)],
