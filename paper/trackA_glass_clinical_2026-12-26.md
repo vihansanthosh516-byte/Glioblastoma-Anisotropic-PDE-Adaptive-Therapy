@@ -1,0 +1,5 @@
+# GLASS primary metadata decision
+
+Stop before assays. [Aggregate audit](../output/trackA_glass_clinical_2026-12-26.json) finds 26 non-TCGA WGS primary glioblastoma candidates versus 50 required. Including WHO glioblastoma alongside histology leaves the same count. All 26 have first surgery recorded. Neither surgical order nor TP guarantees pretreatment. The 89 non-TCGA exome candidates overlap the WGS group and cannot substitute under [A23-R](trackA_a23_prereg_R_2026-12-12.md).
+
+GLASS Consortium metadata from [analytes](https://www.synapse.org/Synapse:syn69931152), [surgeries](https://www.synapse.org/Synapse:syn69931127) and [cases](https://www.synapse.org/Synapse:syn69931132), in script argument order. See [Varn et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC9189056/). Match TP by case and sample, verify portion, count unique case barcodes. Restrict surgery keys to primary before checking conflicts. Project exclusions cannot rule out other overlap. No patient outcomes or model tests. This rules out this export alone for the locked test.
