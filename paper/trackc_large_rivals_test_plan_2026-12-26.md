@@ -37,3 +37,7 @@ One miss = FAIL. No rule changes after the run. Also reported, no pass/fail: cos
 - Third test of the same controller (see above).
 - Same assumed world family as practice. Our controller had more model selection than the rivals.
 - The rebuilt rivals are simplified to our model (see the 234 rules).
+
+## Code fix before the run (2026-12-26, no score was made)
+The first start stopped at the world load: both sets number worlds 0-499, so the ids repeat. Fix: worlds of set new4 get
+id + 1000 (the id sets the patient seeds and file names only). Counts: 73 (new3) + 76 (new4) = 149 controlled worlds.

@@ -130,9 +130,9 @@ def main():
         if problems:
             raise SystemExit("\n".join(problems))
         rows = []
-        for wp in WORLDS:
+        for off, wp in zip((0, 1000), WORLDS):      # both sets number worlds 0-499; set new4 gets +1000 (ids for seeds and files)
             with wp.open(newline="") as fh:
-                rows += [{k: (int(v) if k == "world" else float(v)) for k, v in r.items()} for r in csv.DictReader(fh)]
+                rows += [{k: (int(v) + off if k == "world" else float(v)) for k, v in r.items()} for r in csv.DictReader(fh)]
         if len({r["world"] for r in rows}) != len(rows):
             raise SystemExit("world ids repeat across the two sets")
         jobs = [(w, SEED, 600, 1500, 150) for w in rows]
