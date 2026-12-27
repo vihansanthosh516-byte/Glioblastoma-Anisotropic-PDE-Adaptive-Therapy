@@ -45,6 +45,16 @@ def by_symbol(names, symbol):
     return out
 
 
+def big_blocks(names, symbol, least=200):
+    """where the big blocks of equal keys are in the orders of by_symbol: {order: [(first place, end)]}"""
+    out = {}
+    for (k, o), f in zip(by_symbol(names, symbol).items(), (lambda s: "NA" if not s or "///" in s else s, lambda s: s.split("///")[0] or "NA")):
+        s = np.array([f(symbol.get(q, "")).lower() for q in o])
+        c = np.r_[0, np.where(s[1:] != s[:-1])[0] + 1, len(s)]
+        out[k] = [(int(a), int(b)) for a, b in zip(c[:-1], c[1:]) if b - a >= least]
+    return out
+
+
 def shifts(x, r, win, step=2):
     """for stretches of `win` rows of x: best place in the sequence r and its correlation"""
     if min(len(r), len(x)) < 2 * win:
@@ -156,7 +166,7 @@ def _walk(n, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, slip, hop, jump,
         if t % block == 0:
             keep[t // block] = f
         _emit(t, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, N, E)
-        _step(f, g, B, w, slip, hop, jump)
+        _step(f, g, B, w, slip[t], hop, jump)
         s = 0.
         for i in range(K):
             g[i] *= E[i]
@@ -171,7 +181,7 @@ def _walk(n, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, slip, hop, jump,
         f[:] = keep[c]
         for t in range(a, z):
             _emit(t, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, NN[t - a], EE[t - a])
-            _step(f, g, B, w, slip, hop, jump)
+            _step(f, g, B, w, slip[t], hop, jump)
             s = 0.
             for i in range(K):
                 g[i] *= EE[t - a, i]
@@ -194,7 +204,7 @@ def _walk(n, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, slip, hop, jump,
             place[t] = j % w
             for i in range(K):
                 tmp[i] = back[i] * EE[t - a, i]
-            _step(tmp, back, B, w, slip, hop, jump)
+            _step(tmp, back, B, w, slip[t], hop, jump)
             s = back.sum()
             for i in range(K):
                 back[i] /= s
@@ -251,9 +261,38 @@ def evidence(X, R, x, y, sx, sy, row, nam, use=FULL, anchors=1500, k=40, seed=0)
     return b, P, Q, float((np.argsort(np.argsort(q))[:len(v)].mean() - (len(v) - 1) / 2) / len(v))
 
 
-def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.002, hop=3e-4, jump=2e-5, say=False, more=None, most_slip=.01):
+def features(x, y, sx, sy, P, Q, r, n):
+    """what a row and a name say about each other: level, spread, partners (the same terms as in _emit)"""
+    d, g = x[r] - y[n], sx[r] - sy[n]
+    F = np.zeros((len(r), 10))
+    F[:, :7] = np.column_stack([np.ones(len(r)), d ** 2, np.abs(d), x[r] * y[n], x[r] ** 2 + y[n] ** 2, g ** 2, np.abs(g)])
+    if P.shape[1]:
+        s = np.einsum("ij,ij->i", P[r], Q[n])
+        F[:, 7:] = np.column_stack([s, s * np.maximum(sx[r], -1), s * np.abs(s)])
+    return F
+
+
+def alone(F, F0, rounds=30):
+    """Single rows can sit in a wrong place while all their neighbours are right; the walk cannot see this. So each row must also speak for itself.
+    F: pairs (row, its name). F0: the same rows with names of other rows. The pairs are a mix of right ones and a share e of strangers.
+    e and the evidence weights are learned together (EM). Returns the chance that each pair is right, and e."""
+    w, b, A = np.full(len(F), .95), np.zeros(10), np.vstack([F, F0])
+    l = np.r_[np.ones(len(F)), np.zeros(len(F0))]
+    for _ in range(rounds):
+        W = np.r_[w, np.full(len(F0), w.sum() / len(F0))]
+        for _ in range(4):
+            p = 1 / (1 + np.exp(-np.clip(A @ b, -30, 30)))
+            b += np.linalg.solve((A * (W * p * (1 - p))[:, None]).T @ A + 1e-2 * np.eye(10), A.T @ (W * (l - p)) - 1e-2 * b)
+        e = np.clip(1 - w.mean(), 1e-4, .5)
+        w = 1 / (1 + e / (1 - e) * np.exp(-np.clip(F @ b, -30, 30)))
+    return w, float(1 - w.mean())
+
+
+def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.002, hop=3e-4, jump=2e-5, say=False, symbol=None, most_slip=.01):
     """X: table with doubtful names. R, rnames: correct table of the same platform.
+    symbol: probe name -> gene symbol, if the table may have been sorted by gene (see by_symbol).
     Returns dict: name per row (None = not sure), prob, agree (share of named rows where the given name stays), evidence (AUC), shifts tried"""
+    more, blocks = (by_symbol(names, symbol), big_blocks(names, symbol)) if symbol else ({}, {})
     X, R, names, rnames = clean(X), clean(R), [str(k) for k in names], [str(k) for k in rnames]
     at = {k: i for i, k in enumerate(rnames)}
     # names that the correct table does not have can still be placed by the names around them
@@ -271,7 +310,7 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
         return pad(norm.ppf(np.clip((np.searchsorted(s, v, "left") + np.searchsorted(s, v, "right") + 1) / 2 / (len(s) + 1), .5 / len(s), 1 - .5 / len(s))))
     x, sx, y, sy = nscore(X.mean(1)), nscore(X.std(1)), scale(R.mean(1)), scale(R.std(1))
     O = {k: np.array([at[q] for q in o]) for k, o in orders(names).items()}
-    O |= {k: np.array([at[q] for q in o if q in at]) for k, o in (more or {}).items()}  # orders by another column, for example by gene symbol (see by_symbol)
+    O |= {k: np.array([at[q] for q in o if q in at]) for k, o in more.items()}  # orders by another column, for example by gene symbol (see by_symbol)
     if mine.mean() < .999:
         O |= {"all " + k: np.array([at[q] for q in o]) for k, o in orders(rnames).items()}
     B = bands(x, y, O, band=band)
@@ -282,10 +321,16 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
         return none
     rho, c = .8, 1 / (2 * (1 - .8 ** 2))
     b, P, Q, auc = np.array([-.5 * np.log(1 - rho ** 2), 0, 0, 2 * rho * c, .5 - c, 0, 0, 0, 0, 0]), np.zeros((len(X), 0), "f4"), np.zeros((len(alln), 0), "f4"), np.nan
+    F = lambda r, n: features(x, y, sx, sy, P, Q, r, n)
+    # rows with the same sort key (probes without a gene) form one big block. Each probe that came in or went out moves the rest of the block by one.
+    strangers, loose = 0., np.zeros(len(X), bool)
+    for o, c in B:
+        for u, v in blocks.get(o, []):
+            loose[max(u - c - band, 0):max(v - c + band, 0)] = True
     for p in range(passes):
         m = max(len(O[o]) for o, _ in B)
         OO = np.array([np.concatenate([O[o], np.zeros(m - len(O[o]), int)]) for o, _ in B])
-        name, prob, bd, place = _walk(len(X), OO, np.array([len(O[o]) for o, _ in B]), np.array([q for _, q in B]), 2 * band + 1, band, x, y, sx, sy, known, P, Q, b, slip, hop, jump, 1000)
+        name, prob, bd, place = _walk(len(X), OO, np.array([len(O[o]) for o, _ in B]), np.array([q for _, q in B]), 2 * band + 1, band, x, y, sx, sy, known, P, Q, b, np.where(loose, max(slip, .1), slip), hop, jump, 1000)
         name = one_each(name, prob)
         k = np.where((name >= 0) & (prob > .99))[0]
         k = k[known[name[k]]]
@@ -306,5 +351,12 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
         Q = np.vstack([Q, np.zeros((len(extra), Q.shape[1]), "f4")])
         if auc < .6:  # the first pass was not real: names of sure rows say nothing about their values
             return none | dict(evidence=auc, shifts=B)
+    # names of a gene list change over the years, so in a table sorted by gene single rows can be strangers. Names of probes do not change.
+    r = np.where((name >= 0) & np.isin(bd, [i for i, (o, _) in enumerate(B) if o in more]))[0]
+    if len(r) > 1000 and auc == auc:
+        q = r[known[name[r]]]
+        w, strangers = alone(F(q, name[q]), F(q, name[q[np.random.default_rng(1).permutation(len(q))]]))
+        prob[r] *= 1 - strangers  # a name that the correct table does not have cannot be checked
+        prob[q] *= w / (1 - strangers)
     ok = (name >= 0) & (prob >= sure)
-    return dict(first=first, name=[alln[q] if o else None for q, o in zip(name, ok)], prob=prob, agree=float((name[ok] == given[ok]).mean()) if ok.any() else np.nan, evidence=auc, shifts=B)
+    return dict(first=first, name=[alln[q] if o else None for q, o in zip(name, ok)], prob=prob, agree=float((name[ok] == given[ok]).mean()) if ok.any() else np.nan, evidence=auc, shifts=B, strangers=strangers)
