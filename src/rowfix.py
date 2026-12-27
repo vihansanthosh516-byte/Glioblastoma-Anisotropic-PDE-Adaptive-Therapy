@@ -36,6 +36,15 @@ def orders(names):
     return out
 
 
+def by_symbol(names, symbol):
+    """orders of a table that was sorted by gene symbol while its names were sorted by something else. symbol: probe name -> gene symbol ('' if none; 'A///B' if several).
+    Probes without a gene stand at 'NA', as R writes them. Ties stay in name order. Two ways to treat probes with several genes."""
+    out = {}
+    for k, f in (("symbol", lambda s: "NA" if not s or "///" in s else s), ("first symbol", lambda s: s.split("///")[0] or "NA")):
+        out[k] = sorted(names, key=lambda q: (f(symbol.get(q, "")).lower(), q))
+    return out
+
+
 def shifts(x, r, win, step=2):
     """for stretches of `win` rows of x: best place in the sequence r and its correlation"""
     if min(len(r), len(x)) < 2 * win:
@@ -242,7 +251,7 @@ def evidence(X, R, x, y, sx, sy, row, nam, use=FULL, anchors=1500, k=40, seed=0)
     return b, P, Q, float((np.argsort(np.argsort(q))[:len(v)].mean() - (len(v) - 1) / 2) / len(v))
 
 
-def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.002, hop=3e-4, jump=2e-5, say=False):
+def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.002, hop=3e-4, jump=2e-5, say=False, more=None, most_slip=.01):
     """X: table with doubtful names. R, rnames: correct table of the same platform.
     Returns dict: name per row (None = not sure), prob, agree (share of named rows where the given name stays), evidence (AUC), shifts tried"""
     X, R, names, rnames = clean(X), clean(R), [str(k) for k in names], [str(k) for k in rnames]
@@ -262,6 +271,7 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
         return pad(norm.ppf(np.clip((np.searchsorted(s, v, "left") + np.searchsorted(s, v, "right") + 1) / 2 / (len(s) + 1), .5 / len(s), 1 - .5 / len(s))))
     x, sx, y, sy = nscore(X.mean(1)), nscore(X.std(1)), scale(R.mean(1)), scale(R.std(1))
     O = {k: np.array([at[q] for q in o]) for k, o in orders(names).items()}
+    O |= {k: np.array([at[q] for q in o if q in at]) for k, o in (more or {}).items()}  # orders by another column, for example by gene symbol (see by_symbol)
     if mine.mean() < .999:
         O |= {"all " + k: np.array([at[q] for q in o]) for k, o in orders(rnames).items()}
     B = bands(x, y, O, band=band)
@@ -289,7 +299,7 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
         off = np.array([q for _, q in B])[bd[k]] + place[k]
         near = (np.diff(k) <= 3) & (np.diff(bd[k]) == 0)
         moved = np.abs(np.diff(off))[near]
-        slip = float(np.clip(((moved > 0) & (moved <= 10)).sum() / max(near.sum(), 1), 1e-4, .01))
+        slip = float(np.clip(((moved > 0) & (moved <= 10)).sum() / max(near.sum(), 1), 1e-4, most_slip))
         used = np.bincount(bd[k], minlength=len(B)) >= 30  # shifts that no sure row uses are dropped
         B = [q for q, u in zip(B, used) if u]
         b, P, Q, auc = evidence(X, R, x, y, sx, sy, k, name[k], use)
