@@ -2,6 +2,9 @@
 
 **SIMULATION only. No patients. No clinical claim. No claim of a new method.**
 
+## Verdict
+**Good result for the stated goal.** Our frozen controller beat all 10 rebuilt published methods on 149 new simulated worlds under a pre-registered rule. It holds for course costs 0 to 5 d. Limits are listed below and must travel with the result.
+
 ## Goal
 Beat the strongest published treatment-scheduling methods. We rebuilt each method and tuned it fairly in our simulator. The test is locked and uses new worlds.
 
