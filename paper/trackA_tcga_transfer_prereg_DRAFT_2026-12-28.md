@@ -35,7 +35,7 @@ Ties go to referral.
 - Every frozen rival in the release, at its frozen discovery cutoffs: prevalence, CDKN2A alone, trio, unrestricted, genome-wide elastic net, CNVkit, CopyKAT, CNAPE, and the split family.
 - RCANE is reported but marked unfair, because it was trained on TCGA. CNAPE's published model was trained on 9,740 TCGA samples (PMID 31581092), but the release's CNAPE rival is a glmnet refit on CPTAC discovery that uses only CNAPE's gene map, so it is fair. Say this beside its row.
 - Workload over all RNA-scorable samples, including mixed DNA calls, as in the A23 workload audit.
-- 5,000 paired bootstrap resamples, seed 20261228, percentile intervals.
+- 5,000 paired bootstrap resamples with the A23 metrics module unchanged (its fixed seed 20261211), percentile intervals.
 - Sensitivity analysis restricted to samples with known (not unknown) pretreatment status.
 
 ## Metadata flow (2026-12-28, no RNA or copy values read)
@@ -57,6 +57,8 @@ The runner refuses to overwrite its result file. No rerun or retune after the ru
 ## Before lock (checklist)
 - [x] Count the IDH, pretreatment and FFPE filters from metadata only: 172 remain.
 - [x] Check CNAPE's training cohorts: TCGA, but the release refit is CPTAC-only.
-- [ ] Write the runner, reusing `trackA_a23_confirm.py` pieces with a TCGA manifest, and test it on synthetic files.
+- [x] Write the manifest builder (`src/trackA_tcga_manifest.py`, 172 pairs, manifest SHA-256 bbe42aff…) and the runner (`src/trackA_tcga_transfer.py`), which reuses the A23 modules unchanged.
+- [x] Format preflight on one TCGA-LGG STAR file and one ASCAT3 file (outside the cohort; copy columns dropped unread): GENCODE v36 tag, all model genes, equal annotation, ASCAT3 header and CDKN2A/MTAP coordinates all match. Label and scorer fixtures pass.
+- [ ] Run `lock` on the PC, where the A23 cache with R, CNVkit, CopyKAT and RCANE lives. The rivals need it.
 - [ ] Commit and push the manifest hash, the runner hash and this file as `_LOCKED`.
 - [ ] Get Vihan's go-ahead for the one run.
