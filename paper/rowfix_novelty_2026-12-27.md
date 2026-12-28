@@ -22,6 +22,6 @@ We may say: "We found no earlier tool that combines these." We may not say: "fir
 Paper index (PubMed, bioRxiv, medRxiv, arXiv), about 13 questions; web search; developer search; Zenodo search; the 16 citations of MuFu in OpenAlex (15 were listed, none is a follow-up tool by title).
 
 ## Not checked
-- MuFu was not run. Our rival "window by window" uses a similar idea, but it is not the same program.
+- The original MuFu program: we found none to download. We ran our own copy, rebuilt from the paper (see `rowfix_vs_mufu_2026-12-28.md`).
 - Patents, theses and work not in English: no proper search.
 - Several papers were read only as abstracts.

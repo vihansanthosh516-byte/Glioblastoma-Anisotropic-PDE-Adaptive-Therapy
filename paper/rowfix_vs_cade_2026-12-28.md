@@ -28,6 +28,6 @@ We gave rowfix the exact copy too (1 table, 3 kinds): 90.0% right for the table 
 - CADE was not made for a table of another lab. The 0% is a limit of its design, not a bug. Do not write "rowfix beats CADE" without this sentence.
 - rowfix numbers come from its practice run, and rowfix was developed on these tables. The locked results are in `rowfix_test2_result_2026-12-27.md`.
 - Only the repair part of CADE was compared. Its main work is something else (cell mixtures).
-- MuFu (2004) is still not run.
+- MuFu (2004) is compared in `rowfix_vs_mufu_2026-12-28.md`.
 
 Sources: `output/rowfix_vs_cade_cade_2026-12-28.json`, `output/rowfix_vs_cade_own_2026-12-28.json`, `output/rowfix2_practice_2026-12-26.json`. Code: `src/rowfix_vs_cade.py`, `src/rowfix_vs_cade.R`.
