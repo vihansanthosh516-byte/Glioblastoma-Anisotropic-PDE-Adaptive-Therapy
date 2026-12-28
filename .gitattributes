@@ -9,3 +9,6 @@ output/rowfix_limits2_path_2026-12-28.json -filter -diff -merge text
 output/rowfix_limits2_cause_2026-12-28.json -filter -diff -merge text
 output/rowfix_vs_gromov_easy_2026-12-28.json -filter -diff -merge text
 output/rowfix_vs_gromov_test_2026-12-28.json -filter -diff -merge text
+output/rowfix_small_2026-12-28.json -filter -diff -merge text
+output/rowfix_small_levels_2026-12-28.json -filter -diff -merge text
+output/rowfix_small_whole_tables_2026-12-28.json -filter -diff -merge text

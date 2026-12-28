@@ -1,0 +1,470 @@
+[
+ {
+  "table": "GSE18015",
+  "kind": "none",
+  "same_names": true,
+  "before": [
+   0.999,
+   0.0
+  ],
+  "after": [
+   0.999,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE18015",
+  "kind": "symbol lost",
+  "same_names": true,
+  "before": [
+   0.65,
+   0.0968
+  ],
+  "after": [
+   0.65,
+   0.0968
+  ]
+ },
+ {
+  "table": "GSE18015",
+  "kind": "symbol",
+  "same_names": true,
+  "before": [
+   0.629,
+   0.0934
+  ],
+  "after": [
+   0.629,
+   0.0934
+  ]
+ },
+ {
+  "table": "GSE18015",
+  "kind": "slip",
+  "same_names": true,
+  "before": [
+   0.9988,
+   0.0002
+  ],
+  "after": [
+   0.9988,
+   0.0002
+  ]
+ },
+ {
+  "table": "GSE18015",
+  "kind": "drops",
+  "same_names": true,
+  "before": [
+   0.9914,
+   0.0013
+  ],
+  "after": [
+   0.9914,
+   0.0013
+  ]
+ },
+ {
+  "table": "GSE18015",
+  "kind": "resort",
+  "same_names": true,
+  "before": [
+   0.9999,
+   0.0
+  ],
+  "after": [
+   0.9999,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE18015",
+  "kind": "part",
+  "same_names": true,
+  "before": [
+   0.999,
+   0.0
+  ],
+  "after": [
+   0.999,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE18015",
+  "kind": "hidden",
+  "same_names": true,
+  "before": [
+   0.9924,
+   0.0016
+  ],
+  "after": [
+   0.9924,
+   0.0016
+  ]
+ },
+ {
+  "table": "GSE18015",
+  "kind": "random",
+  "same_names": true,
+  "before": [
+   0.0,
+   0.0
+  ],
+  "after": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE18015",
+  "kind": "drift",
+  "same_names": true,
+  "before": [
+   0.7769,
+   0.032
+  ],
+  "after": [
+   0.7769,
+   0.032
+  ]
+ },
+ {
+  "table": "GSE63037",
+  "kind": "symbol",
+  "same_names": true,
+  "before": [
+   0.8124,
+   0.1067
+  ],
+  "after": [
+   0.8124,
+   0.1067
+  ]
+ },
+ {
+  "table": "GSE18015",
+  "kind": "plates swapped and turned",
+  "same_names": true,
+  "before": [
+   0.999,
+   0.0
+  ],
+  "after": [
+   0.999,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE63037",
+  "kind": "none",
+  "same_names": true,
+  "before": [
+   1.0,
+   0.0
+  ],
+  "after": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE63037",
+  "kind": "symbol lost",
+  "same_names": true,
+  "before": [
+   0.8192,
+   0.104
+  ],
+  "after": [
+   0.8192,
+   0.104
+  ]
+ },
+ {
+  "table": "GSE63037",
+  "kind": "slip",
+  "same_names": true,
+  "before": [
+   0.9996,
+   0.0003
+  ],
+  "after": [
+   0.9996,
+   0.0003
+  ]
+ },
+ {
+  "table": "GSE63037",
+  "kind": "drops",
+  "same_names": true,
+  "before": [
+   1.0,
+   0.0
+  ],
+  "after": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE63037",
+  "kind": "resort",
+  "same_names": true,
+  "before": [
+   1.0,
+   0.0
+  ],
+  "after": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE63037",
+  "kind": "part",
+  "same_names": true,
+  "before": [
+   1.0,
+   0.0
+  ],
+  "after": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE18015",
+  "kind": "plate skipped",
+  "same_names": true,
+  "before": [
+   1.0,
+   0.0
+  ],
+  "after": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE63037",
+  "kind": "hidden",
+  "same_names": true,
+  "before": [
+   0.9992,
+   0.0001
+  ],
+  "after": [
+   0.9992,
+   0.0001
+  ]
+ },
+ {
+  "table": "GSE63037",
+  "kind": "random",
+  "same_names": true,
+  "before": [
+   0.0,
+   0.0
+  ],
+  "after": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE63037",
+  "kind": "drift",
+  "same_names": true,
+  "before": [
+   0.9165,
+   0.0262
+  ],
+  "after": [
+   0.9165,
+   0.0262
+  ]
+ },
+ {
+  "table": "GSE63037",
+  "kind": "plates swapped and turned",
+  "same_names": true,
+  "before": [
+   1.0,
+   0.0
+  ],
+  "after": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE63037",
+  "kind": "plate skipped",
+  "same_names": true,
+  "before": [
+   1.0,
+   0.0
+  ],
+  "after": [
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE100534",
+  "kind": "symbol",
+  "same_names": true,
+  "before": [
+   0.749,
+   0.0352
+  ],
+  "after": [
+   0.749,
+   0.0352
+  ]
+ },
+ {
+  "table": "GSE100534",
+  "kind": "none",
+  "same_names": true,
+  "before": [
+   0.9953,
+   0.0
+  ],
+  "after": [
+   0.9953,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE100534",
+  "kind": "symbol lost",
+  "same_names": true,
+  "before": [
+   0.7472,
+   0.0333
+  ],
+  "after": [
+   0.7472,
+   0.0333
+  ]
+ },
+ {
+  "table": "GSE100534",
+  "kind": "slip",
+  "same_names": true,
+  "before": [
+   0.9955,
+   0.0
+  ],
+  "after": [
+   0.9955,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE100534",
+  "kind": "drops",
+  "same_names": true,
+  "before": [
+   0.9943,
+   0.0003
+  ],
+  "after": [
+   0.9943,
+   0.0003
+  ]
+ },
+ {
+  "table": "GSE100534",
+  "kind": "part",
+  "same_names": true,
+  "before": [
+   0.9953,
+   0.0
+  ],
+  "after": [
+   0.9953,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE100534",
+  "kind": "resort",
+  "same_names": true,
+  "before": [
+   0.9955,
+   0.0
+  ],
+  "after": [
+   0.9955,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE100534",
+  "kind": "random",
+  "same_names": true,
+  "before": [
+   0.0,
+   0.0
+  ],
+  "after": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE100534",
+  "kind": "hidden",
+  "same_names": true,
+  "before": [
+   0.9531,
+   0.0007
+  ],
+  "after": [
+   0.9531,
+   0.0007
+  ]
+ },
+ {
+  "table": "GSE100534",
+  "kind": "drift",
+  "same_names": true,
+  "before": [
+   0.9168,
+   0.0099
+  ],
+  "after": [
+   0.9168,
+   0.0099
+  ]
+ },
+ {
+  "table": "GSE100534",
+  "kind": "plates swapped and turned",
+  "same_names": true,
+  "before": [
+   0.9953,
+   0.0
+  ],
+  "after": [
+   0.9953,
+   0.0
+  ]
+ },
+ {
+  "table": "GSE100534",
+  "kind": "plate skipped",
+  "same_names": true,
+  "before": [
+   0.9953,
+   0.0
+  ],
+  "after": [
+   0.9953,
+   0.0
+  ]
+ }
+]

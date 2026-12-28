@@ -238,14 +238,18 @@ def newton(F, l, w, b):
 def evidence(X, R, x, y, sx, sy, row, nam, use=FULL, anchors=1500, k=40, seed=0):
     """learn from sure pairs (row, nam) how much level, spread and partners say about a right pair. Returns weights, partner profiles and the AUC on held-out sure pairs."""
     rng = np.random.default_rng(seed)
+    held, learn = np.array([], int), np.arange(len(row))
+    if len(row) < 1000:  # few rows: learn fewer directions, and keep the test rows out of every step
+        k = max(2, min(k, len(row) // 50))
+        held, learn = np.split(rng.permutation(len(row)), [len(row) // 4])
     P, Q = np.zeros((len(X), 0), "f4"), np.zeros((len(R), 0), "f4")
     a = np.array([], int)
     if "partners" in use and min(X.shape[1], R.shape[1]) >= 8:
-        a = rng.permutation(np.argsort(-(sx[row] + sy[nam]))[:min(3 * anchors, len(row) // 2)])[:anchors]
+        a = rng.permutation(learn[np.argsort(-(sx[row] + sy[nam])[learn])][:min(3 * anchors, len(learn) // 2)])[:anchors]
         f = lambda M, i: Z((Z(M) @ Z(M[i]).T) / M.shape[1]).astype("f4")
         P, Q = f(X, row[a]), f(R, nam[a])
         # the anchors carry overlapping information: turn them into a few independent directions that both tables share
-        U, _, Wt = np.linalg.svd((P[row].T @ Q[nam]) / len(row), full_matrices=False)
+        U, _, Wt = np.linalg.svd((P[row[learn]].T @ Q[nam[learn]]) / len(learn), full_matrices=False)
         P, Q = P @ U[:, :k], Q @ Wt[:k].T
         unit = lambda M: (M / M.std(0) / (np.linalg.norm(M / M.std(0), axis=1, keepdims=True) + 1e-6)).astype("f4")
         P, Q = unit(P), unit(Q)
@@ -264,7 +268,7 @@ def evidence(X, R, x, y, sx, sy, row, nam, use=FULL, anchors=1500, k=40, seed=0)
         return F
 
     t = rng.permutation(np.setdiff1d(np.arange(len(row)), a))[:20000]
-    t, v = t[len(t) // 4:], t[:len(t) // 4]
+    t, v = (t[len(t) // 4:], t[:len(t) // 4]) if not len(held) else (np.setdiff1d(t, held), held)
     pair = lambda q: (np.vstack([feats(row[q], nam[q]), feats(row[q], nam[rng.permutation(q)])]), np.repeat([1., 0.], len(q)))
     F, l = pair(t)
     b = np.zeros(10)
@@ -331,18 +335,37 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
         print("  shifts to try", B)
     if not B:
         return none
-    rho, c = .8, 1 / (2 * (1 - .8 ** 2))
-    b, P, Q, auc = np.array([-.5 * np.log(1 - rho ** 2), 0, 0, 2 * rho * c, .5 - c, 0, 0, 0, 0, 0]), np.zeros((len(X), 0), "f4"), np.zeros((len(alln), 0), "f4"), np.nan
+    def level(rho):  # evidence weights if the levels of right pairs have the correlation rho
+        c = 1 / (2 * (1 - rho ** 2))
+        return np.array([-.5 * np.log(1 - rho ** 2), 0, 0, 2 * rho * c, .5 - c, 0, 0, 0, 0, 0])
+
+    b, P, Q, auc = level(.8), np.zeros((len(X), 0), "f4"), np.zeros((len(alln), 0), "f4"), np.nan
     F = lambda r, n: features(x, y, sx, sy, P, Q, r, n)
     # rows with the same sort key (probes without a gene) form one big block. Each probe that came in or went out moves the rest of the block by one.
     strangers, loose = 0., np.zeros(len(X), bool)
     for o, c in B:
         for u, v in blocks.get(o, []):
             loose[max(u - c - band, 0):max(v - c + band, 0)] = True
+    weak = False
     for p in range(passes):
         m = max(len(O[o]) for o, _ in B)
         OO = np.array([np.concatenate([O[o], np.zeros(m - len(O[o]), int)]) for o, _ in B])
-        name, prob, bd, place = _walk(len(X), OO, np.array([len(O[o]) for o, _ in B]), np.array([q for _, q in B]), 2 * band + 1, band, x, y, sx, sy, known, P, Q, b, np.where(loose, max(slip, .1), slip), hop, jump, 1000)
+        walk = lambda w, v: _walk(len(X), OO, np.array([len(O[o]) for o, _ in B]), np.array([q for _, q in B]), 2 * band + 1, band, v, y, sx, sy, known, P, Q, w, np.where(loose, max(slip, .1), slip), hop, jump, 1000)
+        name, prob, bd, place = walk(b, x)
+        named = lambda n, q: float(((n >= 0) & (q >= sure)).mean())
+        if p == 0 and named(name, prob) < .5:  # maybe the levels agree less than usual (for example if only some genes were kept): learn how much
+            rho = .4
+            for _ in range(4):
+                t = walk(level(rho), x)
+                k = np.where((t[0] >= 0) & (t[1] >= .5))[0]
+                k = k[known[t[0][k]]]
+                if len(k) < 100:
+                    break
+                rho = float(np.clip(np.corrcoef(x[k], y[t[0][k]])[0, 1], .1, .8))
+            else:
+                t, fake = walk(level(rho), x), walk(level(rho), np.random.default_rng(0).permutation(x))
+                if named(*t[:2]) > named(name, prob) and named(*fake[:2]) < .02:  # rows in random order must stay without names
+                    (name, prob, bd, place), b, weak = t, level(rho), True
         name = one_each(name, prob)
         k = np.where((name >= 0) & (prob > .99))[0]
         k = k[known[name[k]]]
@@ -350,7 +373,9 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
             first = [alln[q] if q >= 0 and v >= sure else None for q, v in zip(name, prob)]
         if say:
             print("  pass", p + 1, "slip rate", round(slip, 5), "sure rows", len(k), "evidence AUC", auc)
-        if len(k) < 1000 or p == passes - 1:
+        if weak and p == 0 and len(k) < 200:  # weak levels alone are not enough: the other clues must confirm the names
+            return none
+        if len(k) < 200 or p == passes - 1:
             break
         # how often do names slip in this table? counted between neighbouring sure rows, so a clean table is not cut up
         off = np.array([q for _, q in B])[bd[k]] + place[k]

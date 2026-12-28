@@ -95,5 +95,6 @@ This list is our own reading of the goal: a new, unique method that beats the ot
 - Novelty: `paper/rowfix_novelty_2026-12-27.md`
 - Novelty, second search: `paper/rowfix_novelty2_2026-12-28.md`
 - Against GromovMatcher (our copy, used tables): `paper/rowfix_vs_gromov_2026-12-28.md`
+- Small tables, cause and fix: `paper/rowfix_small_tables_2026-12-28.md`
 - Mathematics: `paper/rowfix_math_2026-12-28.md`
 - Mathematics for real tables: `paper/rowfix_math2_2026-12-28.md`

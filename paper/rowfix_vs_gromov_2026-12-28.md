@@ -30,6 +30,7 @@ Rows by chance: rowfix 95.2 / 0.7 and 96.0 / 0.5. Most varying rows: only 42.0 /
 - **Why it fails between labs:** we gave its measure all other 999 true names. Even then the right name came out best for only 0.1% to 5.8% of the rows. The clue is too weak for single genes; it is not just a bad search.
 
 ## Weak points
+- The numbers in this note are from rowfix before the fix for small tables (`rowfix_small_tables_2026-12-28.md`). The comparison was not run again after it.
 - **rowfix refused almost all names in 4 of 7 tables of the most varying rows** (GSE5281, GSE100935, GSE45117, GSE62153). It gave no wrong names there. On lost names the simple window tool named more rows right than rowfix (73.0% against 68.6%), with 34 times more wrong ones. rowfix was made for whole tables; it was not tuned for 1,000 chosen rows.
 - Our copy may differ from the real program. It cuts distances into 24 steps and stops after 40 rounds.
 - With more rows GromovMatcher has more to work with. We did not test more than 1,000.

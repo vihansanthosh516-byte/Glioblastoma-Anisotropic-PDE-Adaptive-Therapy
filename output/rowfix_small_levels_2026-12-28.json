@@ -1,0 +1,72 @@
+[
+ {
+  "table": "GSE5281",
+  "rows": "most varying",
+  "level_correlation": 0.461
+ },
+ {
+  "table": "GSE5281",
+  "rows": "by chance",
+  "level_correlation": 0.736
+ },
+ {
+  "table": "GSE50161",
+  "rows": "most varying",
+  "level_correlation": 0.641
+ },
+ {
+  "table": "GSE50161",
+  "rows": "by chance",
+  "level_correlation": 0.76
+ },
+ {
+  "table": "GSE100935",
+  "rows": "most varying",
+  "level_correlation": 0.291
+ },
+ {
+  "table": "GSE100935",
+  "rows": "by chance",
+  "level_correlation": 0.809
+ },
+ {
+  "table": "GSE62802",
+  "rows": "most varying",
+  "level_correlation": 0.675
+ },
+ {
+  "table": "GSE62802",
+  "rows": "by chance",
+  "level_correlation": 0.854
+ },
+ {
+  "table": "GSE45117",
+  "rows": "most varying",
+  "level_correlation": 0.193
+ },
+ {
+  "table": "GSE45117",
+  "rows": "by chance",
+  "level_correlation": 0.774
+ },
+ {
+  "table": "GSE62153",
+  "rows": "most varying",
+  "level_correlation": 0.354
+ },
+ {
+  "table": "GSE62153",
+  "rows": "by chance",
+  "level_correlation": 0.87
+ },
+ {
+  "table": "GSE42669",
+  "rows": "most varying",
+  "level_correlation": 0.726
+ },
+ {
+  "table": "GSE42669",
+  "rows": "by chance",
+  "level_correlation": 0.907
+ }
+]
