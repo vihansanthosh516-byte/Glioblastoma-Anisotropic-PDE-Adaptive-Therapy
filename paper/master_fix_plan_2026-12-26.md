@@ -16,7 +16,7 @@ Rules kept: no retuning on spent tests, locked rules pushed before every run, fa
 | C7 | Effect size in context: lead as % of mean score, per world plot | Leads of about 1 d look small | 1 haiku agent writes the figure script | 2 h |
 | C8 | Full prior-art search for controllers like T5v3 | Uniqueness rule | swarm: 4 haiku research agents (PubMed, arXiv, Google Scholar, patents), I merge | half day |
 
-## Track B (status: all next-scan forecast tests failed; VIG protocol locked, nnU-Net step 3 open since 2026-11-16)
+## Track B — CORRECTED 2026-12-28: B1-B3 were already done 2026-11-17 to 11-19. The locked VIG test on CFB + WAW FAILED (`paper/trackB_vig_cfb_waw_result_2026-11-19.md`). Rows B1-B3 below are out of date.
 
 | # | Item | Why | Who | Size |
 |---|---|---|---|---|
