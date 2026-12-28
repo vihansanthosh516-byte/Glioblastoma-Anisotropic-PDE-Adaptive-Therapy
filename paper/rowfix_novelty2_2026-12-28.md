@@ -23,7 +23,7 @@ MuFu (2004) is still the closest tool for gene names, and CADE for whole tables.
 We may not say "first", "new algorithm" or "new math".
 
 ## Should these tools be in the comparison?
-PAIRUP-MS, GromovMatcher, M2S and metabCombiner cannot run on our tables as they are, because we have no mass or time for a gene. A version of GromovMatcher without mass and time could be tried. **We have not done that. It is the clearest gap in the comparison.**
+PAIRUP-MS, GromovMatcher, M2S and metabCombiner cannot run on our tables as they are, because we have no mass or time for a gene. We tested our own copy of GromovMatcher without mass and time: at most 2.5% right in any run (`rowfix_vs_gromov_2026-12-28.md`). The authors' program, and the other three, were not run.
 
 ## How we searched
 Paper index (PubMed, bioRxiv, medRxiv, arXiv), web, patents through web search, developer search, Zenodo, the list of new packages in Bioconductor 3.24 (only the first part of the page could be read), one search in Chinese, one for theses. Topics: wrong or shifted gene names, matching features without shared samples, database matching, jumping models, misplaced table values, sample mix-ups.

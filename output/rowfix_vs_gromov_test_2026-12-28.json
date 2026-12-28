@@ -1,0 +1,1332 @@
+[
+ {
+  "table": "GSE5281",
+  "samples": [
+   161,
+   84
+  ],
+  "rows": "most varying",
+  "seed": 9700000,
+  "ceiling": 0.01,
+  "right_wrong": {
+   "slip": {
+    "nothing": [
+     0.307,
+     0.693
+    ],
+    "window by window": [
+     0.893,
+     0.008
+    ],
+    "GromovMatcher, order": [
+     0.001,
+     0.247
+    ],
+    "GromovMatcher, level and order": [
+     0.002,
+     0.353
+    ],
+    "rowfix": [
+     0.009,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.002,
+     0.181
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.291
+    ]
+   },
+   "resort": {
+    "nothing": [
+     0.001,
+     0.999
+    ],
+    "window by window": [
+     0.0,
+     0.945
+    ],
+    "GromovMatcher, order": [
+     0.001,
+     0.253
+    ],
+    "GromovMatcher, level and order": [
+     0.003,
+     0.379
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.002,
+     0.181
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.291
+    ]
+   },
+   "random": {
+    "nothing": [
+     0.001,
+     0.999
+    ],
+    "window by window": [
+     0.003,
+     0.897
+    ],
+    "GromovMatcher, plain": [
+     0.002,
+     0.181
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.291
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "seconds": 119
+ },
+ {
+  "table": "GSE5281",
+  "samples": [
+   161,
+   84
+  ],
+  "rows": "by chance",
+  "seed": 9700001,
+  "ceiling": 0.011,
+  "right_wrong": {
+   "slip": {
+    "nothing": [
+     0.212,
+     0.788
+    ],
+    "window by window": [
+     0.838,
+     0.063
+    ],
+    "GromovMatcher, order": [
+     0.001,
+     0.174
+    ],
+    "GromovMatcher, level and order": [
+     0.005,
+     0.261
+    ],
+    "rowfix": [
+     0.873,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.165
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.208
+    ]
+   },
+   "resort": {
+    "nothing": [
+     0.0,
+     1.0
+    ],
+    "window by window": [
+     0.42,
+     0.506
+    ],
+    "GromovMatcher, order": [
+     0.002,
+     0.184
+    ],
+    "GromovMatcher, level and order": [
+     0.003,
+     0.275
+    ],
+    "rowfix": [
+     0.874,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.165
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.208
+    ]
+   },
+   "random": {
+    "nothing": [
+     0.001,
+     0.999
+    ],
+    "window by window": [
+     0.002,
+     0.898
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.165
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.208
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "seconds": 130
+ },
+ {
+  "table": "GSE50161",
+  "samples": [
+   130,
+   84
+  ],
+  "rows": "most varying",
+  "seed": 9700010,
+  "ceiling": 0.039,
+  "right_wrong": {
+   "slip": {
+    "nothing": [
+     0.448,
+     0.552
+    ],
+    "window by window": [
+     0.899,
+     0.003
+    ],
+    "GromovMatcher, order": [
+     0.014,
+     0.558
+    ],
+    "GromovMatcher, level and order": [
+     0.025,
+     0.596
+    ],
+    "rowfix": [
+     0.95,
+     0.019
+    ],
+    "GromovMatcher, plain": [
+     0.004,
+     0.486
+    ],
+    "GromovMatcher, level": [
+     0.006,
+     0.562
+    ]
+   },
+   "resort": {
+    "nothing": [
+     0.001,
+     0.999
+    ],
+    "window by window": [
+     0.065,
+     0.907
+    ],
+    "GromovMatcher, order": [
+     0.005,
+     0.564
+    ],
+    "GromovMatcher, level and order": [
+     0.019,
+     0.626
+    ],
+    "rowfix": [
+     0.921,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.004,
+     0.486
+    ],
+    "GromovMatcher, level": [
+     0.006,
+     0.562
+    ]
+   },
+   "random": {
+    "nothing": [
+     0.0,
+     1.0
+    ],
+    "window by window": [
+     0.001,
+     0.899
+    ],
+    "GromovMatcher, plain": [
+     0.004,
+     0.486
+    ],
+    "GromovMatcher, level": [
+     0.006,
+     0.562
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "seconds": 181
+ },
+ {
+  "table": "GSE50161",
+  "samples": [
+   130,
+   84
+  ],
+  "rows": "by chance",
+  "seed": 9700011,
+  "ceiling": 0.058,
+  "right_wrong": {
+   "slip": {
+    "nothing": [
+     0.139,
+     0.861
+    ],
+    "window by window": [
+     0.892,
+     0.011
+    ],
+    "GromovMatcher, order": [
+     0.005,
+     0.476
+    ],
+    "GromovMatcher, level and order": [
+     0.006,
+     0.528
+    ],
+    "rowfix": [
+     0.841,
+     0.039
+    ],
+    "GromovMatcher, plain": [
+     0.003,
+     0.428
+    ],
+    "GromovMatcher, level": [
+     0.005,
+     0.473
+    ]
+   },
+   "resort": {
+    "nothing": [
+     0.001,
+     0.999
+    ],
+    "window by window": [
+     0.211,
+     0.744
+    ],
+    "GromovMatcher, order": [
+     0.001,
+     0.464
+    ],
+    "GromovMatcher, level and order": [
+     0.016,
+     0.52
+    ],
+    "rowfix": [
+     0.886,
+     0.032
+    ],
+    "GromovMatcher, plain": [
+     0.003,
+     0.428
+    ],
+    "GromovMatcher, level": [
+     0.005,
+     0.473
+    ]
+   },
+   "random": {
+    "nothing": [
+     0.002,
+     0.998
+    ],
+    "window by window": [
+     0.001,
+     0.899
+    ],
+    "GromovMatcher, plain": [
+     0.003,
+     0.428
+    ],
+    "GromovMatcher, level": [
+     0.005,
+     0.473
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "seconds": 174
+ },
+ {
+  "table": "GSE100935",
+  "samples": [
+   66,
+   84
+  ],
+  "rows": "most varying",
+  "seed": 9700020,
+  "ceiling": 0.031,
+  "right_wrong": {
+   "slip": {
+    "nothing": [
+     0.126,
+     0.874
+    ],
+    "window by window": [
+     0.001,
+     0.901
+    ],
+    "GromovMatcher, order": [
+     0.004,
+     0.533
+    ],
+    "GromovMatcher, level and order": [
+     0.009,
+     0.573
+    ],
+    "rowfix": [
+     0.024,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.0,
+     0.455
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.496
+    ]
+   },
+   "resort": {
+    "nothing": [
+     0.002,
+     0.998
+    ],
+    "window by window": [
+     0.001,
+     0.929
+    ],
+    "GromovMatcher, order": [
+     0.001,
+     0.538
+    ],
+    "GromovMatcher, level and order": [
+     0.004,
+     0.599
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.0,
+     0.455
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.496
+    ]
+   },
+   "random": {
+    "nothing": [
+     0.001,
+     0.999
+    ],
+    "window by window": [
+     0.001,
+     0.899
+    ],
+    "GromovMatcher, plain": [
+     0.0,
+     0.455
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.496
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "seconds": 165
+ },
+ {
+  "table": "GSE100935",
+  "samples": [
+   66,
+   84
+  ],
+  "rows": "by chance",
+  "seed": 9700021,
+  "ceiling": 0.027,
+  "right_wrong": {
+   "slip": {
+    "nothing": [
+     0.08,
+     0.92
+    ],
+    "window by window": [
+     0.831,
+     0.07
+    ],
+    "GromovMatcher, order": [
+     0.003,
+     0.332
+    ],
+    "GromovMatcher, level and order": [
+     0.006,
+     0.407
+    ],
+    "rowfix": [
+     0.985,
+     0.001
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.321
+    ],
+    "GromovMatcher, level": [
+     0.005,
+     0.357
+    ]
+   },
+   "resort": {
+    "nothing": [
+     0.0,
+     1.0
+    ],
+    "window by window": [
+     0.19,
+     0.759
+    ],
+    "GromovMatcher, order": [
+     0.003,
+     0.349
+    ],
+    "GromovMatcher, level and order": [
+     0.005,
+     0.413
+    ],
+    "rowfix": [
+     0.986,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.321
+    ],
+    "GromovMatcher, level": [
+     0.005,
+     0.357
+    ]
+   },
+   "random": {
+    "nothing": [
+     0.0,
+     1.0
+    ],
+    "window by window": [
+     0.0,
+     0.9
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.321
+    ],
+    "GromovMatcher, level": [
+     0.005,
+     0.357
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "seconds": 138
+ },
+ {
+  "table": "GSE62802",
+  "samples": [
+   20,
+   58
+  ],
+  "rows": "most varying",
+  "seed": 9700030,
+  "ceiling": 0.007,
+  "right_wrong": {
+   "slip": {
+    "nothing": [
+     0.56,
+     0.44
+    ],
+    "window by window": [
+     0.86,
+     0.041
+    ],
+    "GromovMatcher, order": [
+     0.002,
+     0.432
+    ],
+    "GromovMatcher, level and order": [
+     0.007,
+     0.501
+    ],
+    "rowfix": [
+     0.987,
+     0.005
+    ],
+    "GromovMatcher, plain": [
+     0.0,
+     0.38
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.43
+    ]
+   },
+   "resort": {
+    "nothing": [
+     0.0,
+     1.0
+    ],
+    "window by window": [
+     0.075,
+     0.88
+    ],
+    "GromovMatcher, order": [
+     0.004,
+     0.432
+    ],
+    "GromovMatcher, level and order": [
+     0.006,
+     0.495
+    ],
+    "rowfix": [
+     0.867,
+     0.016
+    ],
+    "GromovMatcher, plain": [
+     0.0,
+     0.38
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.43
+    ]
+   },
+   "random": {
+    "nothing": [
+     0.001,
+     0.999
+    ],
+    "window by window": [
+     0.001,
+     0.899
+    ],
+    "GromovMatcher, plain": [
+     0.0,
+     0.38
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.43
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "seconds": 2724
+ },
+ {
+  "table": "GSE62802",
+  "samples": [
+   20,
+   58
+  ],
+  "rows": "by chance",
+  "seed": 9700031,
+  "ceiling": 0.006,
+  "right_wrong": {
+   "slip": {
+    "nothing": [
+     0.053,
+     0.947
+    ],
+    "window by window": [
+     0.847,
+     0.055
+    ],
+    "GromovMatcher, order": [
+     0.0,
+     0.517
+    ],
+    "GromovMatcher, level and order": [
+     0.004,
+     0.567
+    ],
+    "rowfix": [
+     1.0,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.0,
+     0.477
+    ],
+    "GromovMatcher, level": [
+     0.001,
+     0.546
+    ]
+   },
+   "resort": {
+    "nothing": [
+     0.0,
+     1.0
+    ],
+    "window by window": [
+     0.858,
+     0.045
+    ],
+    "GromovMatcher, order": [
+     0.0,
+     0.519
+    ],
+    "GromovMatcher, level and order": [
+     0.003,
+     0.561
+    ],
+    "rowfix": [
+     1.0,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.0,
+     0.477
+    ],
+    "GromovMatcher, level": [
+     0.001,
+     0.546
+    ]
+   },
+   "random": {
+    "nothing": [
+     0.0,
+     1.0
+    ],
+    "window by window": [
+     0.001,
+     0.899
+    ],
+    "GromovMatcher, plain": [
+     0.0,
+     0.477
+    ],
+    "GromovMatcher, level": [
+     0.001,
+     0.546
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "seconds": 752
+ },
+ {
+  "table": "GSE45117",
+  "samples": [
+   20,
+   58
+  ],
+  "rows": "most varying",
+  "seed": 9700040,
+  "ceiling": 0.004,
+  "right_wrong": {
+   "slip": {
+    "nothing": [
+     0.402,
+     0.598
+    ],
+    "window by window": [
+     0.15,
+     0.752
+    ],
+    "GromovMatcher, order": [
+     0.006,
+     0.551
+    ],
+    "GromovMatcher, level and order": [
+     0.004,
+     0.594
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.0,
+     0.498
+    ],
+    "GromovMatcher, level": [
+     0.001,
+     0.522
+    ]
+   },
+   "resort": {
+    "nothing": [
+     0.001,
+     0.999
+    ],
+    "window by window": [
+     0.0,
+     0.942
+    ],
+    "GromovMatcher, order": [
+     0.005,
+     0.559
+    ],
+    "GromovMatcher, level and order": [
+     0.002,
+     0.591
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.0,
+     0.498
+    ],
+    "GromovMatcher, level": [
+     0.001,
+     0.522
+    ]
+   },
+   "random": {
+    "nothing": [
+     0.003,
+     0.997
+    ],
+    "window by window": [
+     0.0,
+     0.9
+    ],
+    "GromovMatcher, plain": [
+     0.0,
+     0.498
+    ],
+    "GromovMatcher, level": [
+     0.001,
+     0.522
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "seconds": 2311
+ },
+ {
+  "table": "GSE45117",
+  "samples": [
+   20,
+   58
+  ],
+  "rows": "by chance",
+  "seed": 9700041,
+  "ceiling": 0.008,
+  "right_wrong": {
+   "slip": {
+    "nothing": [
+     0.507,
+     0.493
+    ],
+    "window by window": [
+     0.844,
+     0.057
+    ],
+    "GromovMatcher, order": [
+     0.001,
+     0.525
+    ],
+    "GromovMatcher, level and order": [
+     0.002,
+     0.59
+    ],
+    "rowfix": [
+     0.982,
+     0.001
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.465
+    ],
+    "GromovMatcher, level": [
+     0.001,
+     0.523
+    ]
+   },
+   "resort": {
+    "nothing": [
+     0.001,
+     0.999
+    ],
+    "window by window": [
+     0.231,
+     0.714
+    ],
+    "GromovMatcher, order": [
+     0.001,
+     0.514
+    ],
+    "GromovMatcher, level and order": [
+     0.001,
+     0.57
+    ],
+    "rowfix": [
+     0.979,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.465
+    ],
+    "GromovMatcher, level": [
+     0.001,
+     0.523
+    ]
+   },
+   "random": {
+    "nothing": [
+     0.003,
+     0.997
+    ],
+    "window by window": [
+     0.001,
+     0.899
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.465
+    ],
+    "GromovMatcher, level": [
+     0.001,
+     0.523
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "seconds": 269
+ },
+ {
+  "table": "GSE62153",
+  "samples": [
+   43,
+   24
+  ],
+  "rows": "most varying",
+  "seed": 9700050,
+  "ceiling": 0.001,
+  "right_wrong": {
+   "slip": {
+    "nothing": [
+     0.57,
+     0.43
+    ],
+    "window by window": [
+     0.57,
+     0.331
+    ],
+    "GromovMatcher, order": [
+     0.0,
+     0.296
+    ],
+    "GromovMatcher, level and order": [
+     0.003,
+     0.35
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.0,
+     0.199
+    ],
+    "GromovMatcher, level": [
+     0.0,
+     0.265
+    ]
+   },
+   "resort": {
+    "nothing": [
+     0.0,
+     1.0
+    ],
+    "window by window": [
+     0.055,
+     0.86
+    ],
+    "GromovMatcher, order": [
+     0.0,
+     0.298
+    ],
+    "GromovMatcher, level and order": [
+     0.005,
+     0.342
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.0,
+     0.199
+    ],
+    "GromovMatcher, level": [
+     0.0,
+     0.265
+    ]
+   },
+   "random": {
+    "nothing": [
+     0.001,
+     0.999
+    ],
+    "window by window": [
+     0.0,
+     0.9
+    ],
+    "GromovMatcher, plain": [
+     0.0,
+     0.199
+    ],
+    "GromovMatcher, level": [
+     0.0,
+     0.265
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "seconds": 1840
+ },
+ {
+  "table": "GSE62153",
+  "samples": [
+   43,
+   24
+  ],
+  "rows": "by chance",
+  "seed": 9700051,
+  "ceiling": 0.009,
+  "right_wrong": {
+   "slip": {
+    "nothing": [
+     0.22,
+     0.78
+    ],
+    "window by window": [
+     0.83,
+     0.071
+    ],
+    "GromovMatcher, order": [
+     0.004,
+     0.428
+    ],
+    "GromovMatcher, level and order": [
+     0.003,
+     0.492
+    ],
+    "rowfix": [
+     0.989,
+     0.005
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.293
+    ],
+    "GromovMatcher, level": [
+     0.001,
+     0.339
+    ]
+   },
+   "resort": {
+    "nothing": [
+     0.001,
+     0.999
+    ],
+    "window by window": [
+     0.099,
+     0.856
+    ],
+    "GromovMatcher, order": [
+     0.002,
+     0.432
+    ],
+    "GromovMatcher, level and order": [
+     0.003,
+     0.495
+    ],
+    "rowfix": [
+     0.998,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.293
+    ],
+    "GromovMatcher, level": [
+     0.001,
+     0.339
+    ]
+   },
+   "random": {
+    "nothing": [
+     0.003,
+     0.997
+    ],
+    "window by window": [
+     0.0,
+     0.9
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.293
+    ],
+    "GromovMatcher, level": [
+     0.001,
+     0.339
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "seconds": 177
+ },
+ {
+  "table": "GSE42669",
+  "samples": [
+   58,
+   12
+  ],
+  "rows": "most varying",
+  "seed": 9700060,
+  "ceiling": 0.004,
+  "right_wrong": {
+   "slip": {
+    "nothing": [
+     0.185,
+     0.815
+    ],
+    "window by window": [
+     0.865,
+     0.037
+    ],
+    "GromovMatcher, order": [
+     0.003,
+     0.554
+    ],
+    "GromovMatcher, level and order": [
+     0.007,
+     0.568
+    ],
+    "rowfix": [
+     0.968,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.452
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.5
+    ]
+   },
+   "resort": {
+    "nothing": [
+     0.001,
+     0.999
+    ],
+    "window by window": [
+     0.19,
+     0.751
+    ],
+    "GromovMatcher, order": [
+     0.003,
+     0.527
+    ],
+    "GromovMatcher, level and order": [
+     0.007,
+     0.564
+    ],
+    "rowfix": [
+     0.934,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.452
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.5
+    ]
+   },
+   "random": {
+    "nothing": [
+     0.002,
+     0.998
+    ],
+    "window by window": [
+     0.001,
+     0.899
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.452
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.5
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "seconds": 747
+ },
+ {
+  "table": "GSE42669",
+  "samples": [
+   58,
+   12
+  ],
+  "rows": "by chance",
+  "seed": 9700061,
+  "ceiling": 0.002,
+  "right_wrong": {
+   "slip": {
+    "nothing": [
+     0.294,
+     0.706
+    ],
+    "window by window": [
+     0.895,
+     0.006
+    ],
+    "GromovMatcher, order": [
+     0.001,
+     0.635
+    ],
+    "GromovMatcher, level and order": [
+     0.0,
+     0.0
+    ],
+    "rowfix": [
+     0.996,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.548
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.581
+    ]
+   },
+   "resort": {
+    "nothing": [
+     0.001,
+     0.999
+    ],
+    "window by window": [
+     0.002,
+     0.959
+    ],
+    "GromovMatcher, order": [
+     0.002,
+     0.636
+    ],
+    "GromovMatcher, level and order": [
+     0.0,
+     0.0
+    ],
+    "rowfix": [
+     0.999,
+     0.0
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.548
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.581
+    ]
+   },
+   "random": {
+    "nothing": [
+     0.001,
+     0.999
+    ],
+    "window by window": [
+     0.0,
+     0.9
+    ],
+    "GromovMatcher, plain": [
+     0.001,
+     0.548
+    ],
+    "GromovMatcher, level": [
+     0.002,
+     0.581
+    ],
+    "rowfix": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "seconds": 272
+ }
+]

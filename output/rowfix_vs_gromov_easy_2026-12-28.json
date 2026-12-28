@@ -1,0 +1,94 @@
+[
+ {
+  "table": "GSE5281",
+  "rows": "most varying",
+  "eps": 0.005,
+  "right_wrong_steps": {
+   "copy": [
+    1.0,
+    0.0,
+    16
+   ],
+   "two halves, with a made-up mass": [
+    0.506,
+    0.291,
+    9
+   ],
+   "two halves": [
+    0.02,
+    0.156,
+    17
+   ]
+  },
+  "seconds": 29
+ },
+ {
+  "table": "GSE5281",
+  "rows": "by chance",
+  "eps": 0.005,
+  "right_wrong_steps": {
+   "copy": [
+    1.0,
+    0.0,
+    15
+   ],
+   "two halves, with a made-up mass": [
+    0.636,
+    0.235,
+    11
+   ],
+   "two halves": [
+    0.028,
+    0.186,
+    21
+   ]
+  },
+  "seconds": 32
+ },
+ {
+  "table": "GSE5281",
+  "rows": "most varying",
+  "eps": 0.002,
+  "right_wrong_steps": {
+   "copy": [
+    1.0,
+    0.0,
+    7
+   ],
+   "two halves, with a made-up mass": [
+    0.544,
+    0.363,
+    14
+   ],
+   "two halves": [
+    0.062,
+    0.474,
+    21
+   ]
+  },
+  "seconds": 208
+ },
+ {
+  "table": "GSE5281",
+  "rows": "by chance",
+  "eps": 0.002,
+  "right_wrong_steps": {
+   "copy": [
+    1.0,
+    0.0,
+    7
+   ],
+   "two halves, with a made-up mass": [
+    0.667,
+    0.271,
+    12
+   ],
+   "two halves": [
+    0.075,
+    0.56,
+    33
+   ]
+  },
+  "seconds": 439
+ }
+]
