@@ -1,4 +1,4 @@
-"""Applies the rules of the third test (paper/rowfix_test3_rules_DRAFT_2026-12-28.md) to output/rowfix_test3_2026-12-28.json.   py -3.14 src/rowfix_judge3.py [file]"""
+"""Applies the rules of the third test (paper/rowfix_test3_rules_2026-12-28.md) to output/rowfix_test3_2026-12-28.json.   py -3.14 src/rowfix_judge3.py [file]"""
 import json
 import sys
 from pathlib import Path

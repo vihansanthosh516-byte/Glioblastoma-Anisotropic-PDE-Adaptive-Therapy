@@ -1,4 +1,4 @@
-"""Fresh tables for the third locked test of rowfix (against MuFu and CADE). Rules: paper/rowfix_test3_rules_DRAFT_2026-12-28.md
+"""Fresh tables for the third locked test of rowfix (against MuFu and CADE). Rules: paper/rowfix_test3_rules_2026-12-28.md
 pick: puts all unused series of the scan list in a random order (fixed seed). Needs no network.   py -3.14 src/rowfix_test3_pick.py pick
 get:  downloads in that order from GEO until every chip family has 5 tables that pass the entry check. The first is the correct table, the other 4 are the test.
 Entry check, before any repair method runs: file of 1 to 60 MB, at least 5,000 rows, no shared samples, and the names fit the usual level of the other tables of the family (screen() of rowfix_scan)."""

@@ -1,5 +1,5 @@
 """Third rowfix benchmark: rowfix as it is (not changed) against MuFu (our copy) and CADE 6.0.0 (real code), each also on its own ground, on fresh tables.
-py -3.14 src/rowfix_bench3.py test [workers]      Rules: paper/rowfix_test3_rules_DRAFT_2026-12-28.md
+py -3.14 src/rowfix_bench3.py test [workers]      Rules: paper/rowfix_test3_rules_2026-12-28.md
 Needs R, and CADE in data/external/cade (the unpacked cade_6.0.0.zip, Zenodo 23662041)."""
 import json
 import os
