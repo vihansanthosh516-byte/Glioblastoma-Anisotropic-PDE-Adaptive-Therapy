@@ -116,6 +116,8 @@ def lockdata(cache, rscript):
             require(digest(ROOT / path) == h, "Frozen model file changed: " + path)
     require(PROTOCOL.exists(), "Rename the draft to _LOCKED first")
     require(json.loads(PREFLIGHT.read_text())["pass"], "Format preflight failed")
+    for name, h in a23["cache_sha256"].items():
+        require((cache / name).is_file() and digest(cache / name) == h, "Rival tool file differs from A23: " + name)
     sources = sorted((ROOT / "src").glob("trackA_a23_*.py")) + sorted((ROOT / "src").glob("trackA_a23_*.R"))
     sources += [ROOT / "src/trackA_tcga_transfer.py", ROOT / "src/trackA_tcga_manifest.py"]
     files = [MANIFEST, PROTOCOL, PREFLIGHT, A23_LOCK, *sources]
