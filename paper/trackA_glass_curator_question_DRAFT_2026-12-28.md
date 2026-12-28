@@ -1,4 +1,4 @@
-# Draft: documentation-only question for the GLASS Synapse forum (NOT POSTED)
+# Question for the GLASS Synapse forum (POSTED by Vihan 2026-12-28, about 09:50 PT)
 
 Where: https://www.synapse.org/Synapse:syn17038081/discussion (new thread). Vihan posts it. No patient values asked for or shared.
 
