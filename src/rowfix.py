@@ -221,6 +221,20 @@ def one_each(name, prob):
     return out
 
 
+def newton(F, l, w, b):
+    """one step of logistic regression with weights w. When right and wrong pairs differ very clearly (a copy of the same data) a full step
+    can jump too far and never come back, so a step that makes the fit worse is halved"""
+    loss = lambda b: w @ (np.logaddexp(0, F @ b) - l * (F @ b)) + 5e-3 * b @ b
+    p = 1 / (1 + np.exp(-np.clip(F @ b, -30, 30)))
+    d = np.linalg.solve((F * (w * p * (1 - p))[:, None]).T @ F + 1e-2 * np.eye(10), F.T @ (w * (l - p)) - 1e-2 * b)
+    now = loss(b)
+    for _ in range(30):
+        if loss(b + d) <= now + 1e-9 * abs(now):
+            return b + d
+        d = d / 2
+    return b
+
+
 def evidence(X, R, x, y, sx, sy, row, nam, use=FULL, anchors=1500, k=40, seed=0):
     """learn from sure pairs (row, nam) how much level, spread and partners say about a right pair. Returns weights, partner profiles and the AUC on held-out sure pairs."""
     rng = np.random.default_rng(seed)
@@ -255,8 +269,7 @@ def evidence(X, R, x, y, sx, sy, row, nam, use=FULL, anchors=1500, k=40, seed=0)
     F, l = pair(t)
     b = np.zeros(10)
     for _ in range(25):
-        p = 1 / (1 + np.exp(-np.clip(F @ b, -30, 30)))
-        b += np.linalg.solve((F * (p * (1 - p))[:, None]).T @ F + 1e-2 * np.eye(10), F.T @ (l - p) - 1e-2 * b)
+        b = newton(F, l, np.ones(len(l)), b)
     q = pair(v)[0] @ b
     return b, P, Q, float((np.argsort(np.argsort(q))[:len(v)].mean() - (len(v) - 1) / 2) / len(v))
 
@@ -281,8 +294,7 @@ def alone(F, F0, rounds=30):
     for _ in range(rounds):
         W = np.r_[w, np.full(len(F0), w.sum() / len(F0))]
         for _ in range(4):
-            p = 1 / (1 + np.exp(-np.clip(A @ b, -30, 30)))
-            b += np.linalg.solve((A * (W * p * (1 - p))[:, None]).T @ A + 1e-2 * np.eye(10), A.T @ (W * (l - p)) - 1e-2 * b)
+            b = newton(A, l, W, b)
         e = np.clip(1 - w.mean(), 1e-4, .5)
         w = 1 / (1 + e / (1 - e) * np.exp(-np.clip(F @ b, -30, 30)))
     return w, float(1 - w.mean())

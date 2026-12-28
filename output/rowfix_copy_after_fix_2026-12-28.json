@@ -1,0 +1,583 @@
+{
+ "post_hoc": true,
+ "simulated_mistakes": true,
+ "note": "spent tables of locked test 3, rowfix after the step fix",
+ "runs": [
+  {
+   "table": "GSE62802",
+   "kind": "symbol",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.8658436213991769,
+    0.0008962048468221308
+   ]
+  },
+  {
+   "table": "GSE62802",
+   "kind": "symbol",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.8658253315043438,
+    0.001262002743484225
+   ]
+  },
+  {
+   "table": "GSE62802",
+   "kind": "resort",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.9991579563967856,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE62802",
+   "kind": "resort",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.9991396511010635,
+    1.830529572205239e-05
+   ]
+  },
+  {
+   "table": "GSE18015",
+   "kind": "symbol",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.8716598079561042,
+    0.00031092821216278005
+   ]
+  },
+  {
+   "table": "GSE18015",
+   "kind": "symbol",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.8708001828989483,
+    0.00027434842249657066
+   ]
+  },
+  {
+   "table": "GSE18015",
+   "kind": "resort",
+   "copy": "exact copy",
+   "right_wrong": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE18015",
+   "kind": "resort",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE45117",
+   "kind": "symbol",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.8645084590763603,
+    0.003200731595793324
+   ]
+  },
+  {
+   "table": "GSE45117",
+   "kind": "symbol",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.8647828074988568,
+    0.003219021490626429
+   ]
+  },
+  {
+   "table": "GSE45117",
+   "kind": "resort",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.999871954342577,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE45117",
+   "kind": "resort",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.9998536621058023,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE32876",
+   "kind": "symbol",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.8639963420210334,
+    0.0003657978966620942
+   ]
+  },
+  {
+   "table": "GSE32876",
+   "kind": "symbol",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.8627892089620485,
+    0.0006584362139917696
+   ]
+  },
+  {
+   "table": "GSE32876",
+   "kind": "resort",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.9995059469350411,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE32876",
+   "kind": "resort",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.9995059469350411,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE49416",
+   "kind": "symbol",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.8647932845535754,
+    0.001032454998428873
+   ]
+  },
+  {
+   "table": "GSE49416",
+   "kind": "symbol",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.8645688378147866,
+    0.0009875656506710957
+   ]
+  },
+  {
+   "table": "GSE49416",
+   "kind": "resort",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.9990564342199856,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE49416",
+   "kind": "resort",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.9990564342199856,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE57091",
+   "kind": "symbol",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.8709880145441486,
+    0.00031422543430443953
+   ]
+  },
+  {
+   "table": "GSE57091",
+   "kind": "symbol",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.871122682587422,
+    0.000538672173093325
+   ]
+  },
+  {
+   "table": "GSE57091",
+   "kind": "resort",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.9993262363562863,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE57091",
+   "kind": "resort",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.9993711539325338,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE13267",
+   "kind": "symbol",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.8694168873726265,
+    0.0012569017372177581
+   ]
+  },
+  {
+   "table": "GSE13267",
+   "kind": "symbol",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.8695964447636576,
+    0.0012569017372177581
+   ]
+  },
+  {
+   "table": "GSE13267",
+   "kind": "resort",
+   "copy": "exact copy",
+   "right_wrong": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE13267",
+   "kind": "resort",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE63037",
+   "kind": "symbol",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.861247026080711,
+    0.0007182295641244333
+   ]
+  },
+  {
+   "table": "GSE63037",
+   "kind": "symbol",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.861651030210531,
+    0.0005835615208511021
+   ]
+  },
+  {
+   "table": "GSE63037",
+   "kind": "resort",
+   "copy": "exact copy",
+   "right_wrong": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE63037",
+   "kind": "resort",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE62153",
+   "kind": "symbol",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.8963506117532701,
+    0.004543245356380618
+   ]
+  },
+  {
+   "table": "GSE62153",
+   "kind": "symbol",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.8963928745007713,
+    0.004437588487627581
+   ]
+  },
+  {
+   "table": "GSE62153",
+   "kind": "resort",
+   "copy": "exact copy",
+   "right_wrong": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE62153",
+   "kind": "resort",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE159000",
+   "kind": "symbol",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.8864323307476063,
+    0.00040159793705480757
+   ]
+  },
+  {
+   "table": "GSE159000",
+   "kind": "symbol",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.8874046204899495,
+    0.00035932446999640676
+   ]
+  },
+  {
+   "table": "GSE159000",
+   "kind": "resort",
+   "copy": "exact copy",
+   "right_wrong": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE159000",
+   "kind": "resort",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE84707",
+   "kind": "symbol",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.879720220611542,
+    0.00027470785875789787
+   ]
+  },
+  {
+   "table": "GSE84707",
+   "kind": "symbol",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.8781987617014982,
+    0.0005705470912664032
+   ]
+  },
+  {
+   "table": "GSE84707",
+   "kind": "resort",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.9991751966838677,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE84707",
+   "kind": "resort",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.9991751966838677,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE249289",
+   "kind": "symbol",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.8965407941170256,
+    0.00048602159626397315
+   ]
+  },
+  {
+   "table": "GSE249289",
+   "kind": "symbol",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.896519662743275,
+    0.00048602159626397315
+   ]
+  },
+  {
+   "table": "GSE249289",
+   "kind": "resort",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.9993233384787803,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE249289",
+   "kind": "resort",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.9993233384787803,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE82139",
+   "kind": "symbol",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.9048262606240802,
+    0.0016217677268222362
+   ]
+  },
+  {
+   "table": "GSE82139",
+   "kind": "symbol",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.9051566207165811,
+    0.0016518004625041295
+   ]
+  },
+  {
+   "table": "GSE82139",
+   "kind": "resort",
+   "copy": "exact copy",
+   "right_wrong": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE82139",
+   "kind": "resort",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE42669",
+   "kind": "symbol",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.8993002372586119,
+    0.006697300057062198
+   ]
+  },
+  {
+   "table": "GSE42669",
+   "kind": "symbol",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.8992702045229299,
+    0.0066672673213803045
+   ]
+  },
+  {
+   "table": "GSE42669",
+   "kind": "resort",
+   "copy": "exact copy",
+   "right_wrong": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE42669",
+   "kind": "resort",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE100534",
+   "kind": "symbol",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.9088806799411359,
+    0.0015316695197765565
+   ]
+  },
+  {
+   "table": "GSE100534",
+   "kind": "symbol",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.9095714328618194,
+    0.0018319968765954891
+   ]
+  },
+  {
+   "table": "GSE100534",
+   "kind": "resort",
+   "copy": "exact copy",
+   "right_wrong": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE100534",
+   "kind": "resort",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE58400",
+   "kind": "symbol",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.9063766591380217,
+    0.00015469818384332169
+   ]
+  },
+  {
+   "table": "GSE58400",
+   "kind": "symbol",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.9060363231335664,
+    9.281891030599301e-05
+   ]
+  },
+  {
+   "table": "GSE58400",
+   "kind": "resort",
+   "copy": "exact copy",
+   "right_wrong": [
+    0.9995666573807533,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE58400",
+   "kind": "resort",
+   "copy": "copy rounded to 2 decimals",
+   "right_wrong": [
+    0.9995666573807533,
+    0.0
+   ]
+  }
+ ]
+}
