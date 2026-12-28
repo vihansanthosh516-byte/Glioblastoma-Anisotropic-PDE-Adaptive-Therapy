@@ -9,7 +9,7 @@ Does the A23-R rule, frozen on 2026-12-13 (policy `constrained`, cutoff 0.716137
 1. TCGA-GBM sample type Primary Tumor.
 2. Exactly one GDC `STAR - Counts` file and exactly one `ASCAT3` Gene Level Copy Number file, both from the same 16-character sample barcode. Samples with more than one RNA or DNA file are excluded, as A23 did with ambiguous pairs. This leaves at most 185 samples.
 3. IDH-wildtype: no IDH1 R132 or IDH2 R172 mutation in GDC open somatic mutation data. Cases with no mutation calls are excluded, not assumed wild-type.
-4. Pretreatment: exclude cases with a GDC clinical prior-treatment or neoadjuvant field equal to yes. Unknown values are kept and counted. Weak point: TCGA relies on recorded history.
+4. Pretreatment: read `prior_treatment` only from the diagnosis record with `classification_of_tumor` = primary, and exclude the case if it is Yes. GDC also lists progression and recurrence records with Yes, but those describe later disease and are ignored. Weak point: this relies on recorded history.
 5. Exclude FFPE portions (`is_ffpe` true), because the rule was built on frozen tissue.
 6. One sample per patient. Exclude any case that appears in CPTAC PDC000204 or PDC000446.
 7. Report the full attrition flow. No exclusion may depend on RNA or copy values.
@@ -33,10 +33,13 @@ Ties go to referral.
 ## Descriptive only (no claim)
 - Brier score, AUC, average precision, and calibration intercept and slope with 95% intervals.
 - Every frozen rival in the release, at its frozen discovery cutoffs: prevalence, CDKN2A alone, trio, unrestricted, genome-wide elastic net, CNVkit, CopyKAT, CNAPE, and the split family.
-- RCANE is reported but marked unfair, because it was trained on TCGA. Before lock, check whether CNAPE's training data include TCGA-GBM and mark it the same way if they do.
+- RCANE is reported but marked unfair, because it was trained on TCGA. CNAPE's published model was trained on 9,740 TCGA samples (PMID 31581092), but the release's CNAPE rival is a glmnet refit on CPTAC discovery that uses only CNAPE's gene map, so it is fair. Say this beside its row.
 - Workload over all RNA-scorable samples, including mixed DNA calls, as in the A23 workload audit.
 - 5,000 paired bootstrap resamples, seed 20261228, percentile intervals.
 - Sensitivity analysis restricted to samples with known (not unknown) pretreatment status.
+
+## Metadata flow (2026-12-28, no RNA or copy values read)
+There are 185 single-file pairs. No samples were excluded as FFPE, leaving 185. Excluding primary-record prior treatment leaves 183, and all 183 have mutation calls. Removing 11 IDH1 R132 or IDH2 R172 cases leaves **172 eligible patients**, one sample each. CPTAC cases use C3L/C3N IDs, so there is no overlap with TCGA barcodes. Class counts are unknown until the run. IDH hotspot status was read as an eligibility covariate.
 
 ## Planning power (simulation, not a forecast)
 Under independent binomial draws with 55% prevalence and 185 cases, the chance of meeting the primary rule is 1.00 at the CPTAC operating point (recall 96.7%, 25% of negatives referred), 0.94 at recall 90% with 30% of negatives referred, and 0.52 at recall 85% with 35% referred. This assumes no clustering or drift. The real n after filters is unknown.
@@ -52,8 +55,8 @@ Under independent binomial draws with 55% prevalence and 185 cases, the chance o
 The runner refuses to overwrite its result file. No rerun or retune after the run. A fail is reported as a fail. A pass supports only "the frozen rule transfers to TCGA-GBM with ASCAT3 calls".
 
 ## Before lock (checklist)
-- [ ] Count the IDH, pretreatment and FFPE filters from metadata only. Stop if fewer than 50 cases remain.
-- [ ] Check CNAPE's training cohorts.
+- [x] Count the IDH, pretreatment and FFPE filters from metadata only: 172 remain.
+- [x] Check CNAPE's training cohorts: TCGA, but the release refit is CPTAC-only.
 - [ ] Write the runner, reusing `trackA_a23_confirm.py` pieces with a TCGA manifest, and test it on synthetic files.
 - [ ] Commit and push the manifest hash, the runner hash and this file as `_LOCKED`.
 - [ ] Get Vihan's go-ahead for the one run.
