@@ -72,13 +72,13 @@ This list is our own reading of the goal: a new, unique method that beats the ot
 | 7. Clearly unique | Partly | The combination, not the idea; search not complete |
 | 8. The labs confirm the mistake | Open | Waiting for answers |
 | 9. The mistake changes a scientific result | Open | Not looked at yet |
-| 10. Real mathematics | Open | No theorem yet, for example when a repair is possible at all |
+| 10. Real mathematics | Partly | Four short proofs, right in simulation; real tables break one assumption, and the tools are standard |
 
-**3 done, 4 partly, 3 open.**
+**3 done, 5 partly, 2 open.**
 
 ## Next
 1. Check 9: redo a simple gene comparison in the affected tables with wrong and repaired names, and count how many top genes change. The rules must be written first.
-2. Check 10: work out how much signal a stretch of rows needs before its shift can be found, and test that against the simulations.
+2. Check 10: extend the proofs to neighbors that are not independent, because real tables need more rows than the proofs say (`paper/rowfix_math_2026-12-28.md`).
 
 ## Sources
 - Test 1: `paper/rowfix_test_rules_2026-12-26.md`, `output/rowfix_test_2026-12-26.json`
@@ -86,3 +86,4 @@ This list is our own reading of the goal: a new, unique method that beats the ot
 - Scan: `paper/rowfix_scan_rules_2026-12-26.md`. The files with study numbers are kept private until the labs answer.
 - Older tools: `paper/rowfix_vs_cade_2026-12-28.md`, `paper/rowfix_vs_mufu_2026-12-28.md`
 - Novelty: `paper/rowfix_novelty_2026-12-27.md`
+- Mathematics: `paper/rowfix_math_2026-12-28.md`
