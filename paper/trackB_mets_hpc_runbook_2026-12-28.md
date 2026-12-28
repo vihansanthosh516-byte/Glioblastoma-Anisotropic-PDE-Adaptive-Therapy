@@ -2,7 +2,7 @@
 
 Rules: `paper/trackB_mets_hpc_protocol_2026-12-28.md`. Change no code after step 2 starts.
 
-Before you start: check with Tufts Research Technology that your account may be used for this project.
+A shorter version to forward to the person running it: `paper/trackB_mets_message_for_friend_2026-12-28.md`. Where the two differ, that file is newer. Tufts limits checked 2026-12-28: https://rtguides.it.tufts.edu/hpc/compute/partition.html.
 
 ## 1. Set up (login node, about 1 to 2 hours, mostly downloads)
 Needs about 120 GB free (estimate). Home folders are often too small, so set `METS_DATA` to a project or scratch folder.
@@ -14,9 +14,7 @@ mkdir -p $METS_DATA/yale
 ```
 If `uv` is missing: `curl -LsSf https://astral.sh/uv/install.sh | sh && source $HOME/.local/bin/env`.
 
-**Yale images (43 GB).** Get "Radiology Images" from https://www.cancerimagingarchive.net/collection/yale-brain-mets-longitudinal/ and put the `.nii.gz` files under `$METS_DATA/yale` (subfolders are fine; unzip any archive first). Two ways:
-- On your computer with the IBM Aspera Connect plugin, then upload with Globus or OnDemand.
-- On the cluster with the `ascli` tool (needs Ruby): copy the Download link from that page, change `/aspera/faspex?context=` to `/aspera/faspex/public/package?context=`, then run `ascli faspex5 packages receive --url='<link>' --to-folder=$METS_DATA/yale`. Not tested by us.
+**Yale images (43 GB).** `bash hpc/tufts_mets_yale.sh` downloads them straight to the cluster. Its tool install was tested; the Yale transfer itself was not. Fallback: download on a PC, then copy to `$METS_DATA/yale` with Globus or rsync.
 
 Do not open the images or the clinical spreadsheet.
 
@@ -27,7 +25,7 @@ bash hpc/tufts_mets_setup.sh
 It downloads the Spanish set (8.5 GB) and the tool, then prints how many scans it found and `SETUP DONE`. If it prints `STOP`, send that line to Claude.
 
 ## 2. Run
-The partition names `gpu` and `batch` and the 24 h limit are guesses. Check with `sinfo` and edit the `#SBATCH` lines if needed.
+Partitions `gpu` and `batch` and the 12-GPU limit are from the Tufts guide (Dec 2026).
 
 Try 2 scans per job first:
 ```bash

@@ -6,8 +6,10 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --time=24:00:00
-#SBATCH --array=0-15
+#SBATCH --constraint="a100|l40s|h100|h200"
+#SBATCH --array=0-15%12
 #SBATCH --output=logs/mets_%A_%a.log
+# p100 is left out: torch 2.8 (CUDA 12.8) is not expected to support it. 12 is the Tufts limit per user.
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS=$SLURM_CPUS_PER_TASK OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK

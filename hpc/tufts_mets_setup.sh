@@ -10,8 +10,8 @@ md5() { echo "$2  $1" | md5sum -c -; }
 [ -x venv-mets/bin/python ] || uv venv --python 3.13 venv-mets
 # aurora pins an old "path"; the tested set needs --no-deps for it
 grep -v '^brainles_aurora' requirements-track-b-mets.txt > /tmp/mets_req_$$.txt
-uv pip install --python venv-mets/bin/python -r /tmp/mets_req_$$.txt
-uv pip install --python venv-mets/bin/python --no-deps brainles_aurora==0.2.7
+uv pip install --no-cache --python venv-mets/bin/python -r /tmp/mets_req_$$.txt
+uv pip install --no-cache --python venv-mets/bin/python --no-deps brainles_aurora==0.2.7
 SITE=$(venv-mets/bin/python -c "import sysconfig;print(sysconfig.get_paths()['purelib'])")
 
 W=$SITE/brainles_aurora/weights_v1.0.0; mkdir -p "$W"
@@ -23,12 +23,16 @@ echo "125c40e2a19acd8827a42a0e922c6140ed5518e20ff7ccfadc0ebdf32e17dfc8  $DATA/hd
 unzip -qo "$DATA/hdbet.zip" -d "$B"
 venv-mets/bin/python -c "from brainles_preprocessing.utils.zenodo import fetch_atlases; print(fetch_atlases())"
 
-get "$DATA/NIFTIs_Images.zip" https://ndownloader.figshare.com/files/39604831
-md5 "$DATA/NIFTIs_Images.zip" 4e28d17562c90c600817e87e796b3130
-get "$DATA/NIFTIs_Masks.zip" https://ndownloader.figshare.com/files/39603652
-md5 "$DATA/NIFTIs_Masks.zip" d37de50be4a2b7ce270ce1102ddceddd
-unzip -qn "$DATA/NIFTIs_Images.zip" -d "$DATA/spain"
-unzip -qn "$DATA/NIFTIs_Masks.zip" -d "$DATA/spain"
+if [ ! -f "$DATA/spain/.done" ]; then
+  get "$DATA/NIFTIs_Images.zip" https://ndownloader.figshare.com/files/39604831
+  md5 "$DATA/NIFTIs_Images.zip" 4e28d17562c90c600817e87e796b3130
+  get "$DATA/NIFTIs_Masks.zip" https://ndownloader.figshare.com/files/39603652
+  md5 "$DATA/NIFTIs_Masks.zip" d37de50be4a2b7ce270ce1102ddceddd
+  unzip -qo "$DATA/NIFTIs_Images.zip" -d "$DATA/spain"
+  unzip -qo "$DATA/NIFTIs_Masks.zip" -d "$DATA/spain"
+  touch "$DATA/spain/.done"
+  rm "$DATA/NIFTIs_Images.zip" "$DATA/NIFTIs_Masks.zip"   # saves space; scratch is 100 GB
+fi
 
 venv-mets/bin/python src/track_b_mets_outline.py index --spain "$DATA/spain" --yale "$DATA/yale"
 echo "SETUP DONE"

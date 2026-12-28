@@ -2,6 +2,7 @@
 bio_env/
 venv/
 .venv/
+venv-mets/
 __pycache__/
 *.pyc
 
