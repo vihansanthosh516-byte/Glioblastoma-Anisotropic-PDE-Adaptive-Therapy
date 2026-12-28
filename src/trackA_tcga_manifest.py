@@ -2,7 +2,7 @@
 
 Metadata only. Reads GDC file lists, sample type, FFPE flags, the primary diagnosis record's
 prior_treatment and IDH1 R132 / IDH2 R172 hotspot calls (eligibility covariates). Never downloads
-or reads RNA or copy-number values. Rules: paper/trackA_tcga_transfer_prereg_DRAFT_2026-12-28.md
+or reads RNA or copy-number values. Rules: paper/trackA_tcga_transfer_prereg_LOCKED_2026-12-28.md
 
     python src/trackA_tcga_manifest.py build   # writes output/trackA_tcga_manifest.json (refuses to overwrite)
     python src/trackA_tcga_manifest.py check   # rebuilds in memory and compares with the saved file

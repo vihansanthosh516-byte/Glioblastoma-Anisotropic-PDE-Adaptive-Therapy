@@ -1,6 +1,6 @@
 """A23-T single-use runner: frozen A23-R CDKN2A rule on TCGA-GBM (STAR counts + ASCAT3).
 
-Rules: paper/trackA_tcga_transfer_prereg_LOCKED_2026-12-28.md (draft until renamed). Nothing is refit.
+Rules: paper/trackA_tcga_transfer_prereg_LOCKED_2026-12-28.md. Nothing is refit.
 Run from a clean, pushed checkout with the same CACHE and RSCRIPT used for A23-R:
 
     python src/trackA_tcga_transfer.py CACHE RSCRIPT preflight  # format check on TCGA-LGG files (outside cohort)

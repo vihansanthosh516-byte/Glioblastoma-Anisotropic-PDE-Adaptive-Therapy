@@ -1,6 +1,6 @@
-# A23-T · Transfer test of the frozen CDKN2A triage rule on TCGA-GBM (DRAFT, not locked)
+# A23-T · Transfer test of the frozen CDKN2A triage rule on TCGA-GBM (LOCKED)
 
-Status: draft for Vihan's review. Nothing downloaded except GDC file metadata ([note](trackA_next_question_2026-12-28.md)). The lock happens only when this file is renamed `_LOCKED`, the runner and manifest are committed, and both are pushed. Then one run follows.
+Status: LOCKED 2026-12-28 on Vihan's go-ahead (decision card, 19:08 UTC). No changes after this commit. The runner lock (output/trackA_tcga_transfer/lock.json) is written on the PC, then one run.
 
 ## Question
 Does the A23-R rule, frozen on 2026-12-13 (policy `constrained`, cutoff 0.7161378702752363, release lock SHA-256 `9a739cf8…`), unchanged, still send most whole-gene CDKN2A losses to DNA testing first, in a different cohort, collection era and DNA platform? Nothing is refit, recalibrated or re-thresholded.
