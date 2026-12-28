@@ -26,3 +26,6 @@ A23 did not end at the 12-12 feasibility stop. The redesigned A23-R ran once on 
 1. Run a metadata-only GDC count of TCGA-GBM primary, IDH-wt cases with one STAR counts file and one ASCAT3 gene-level file from the same sample. Read no values.
 2. Lock the rules: the frozen scorer and cutoff exactly as at `0632b26`, the A23-R primary pass rule, the minimum of 50 cases and 15 per class, rivals that can run fairly, and a single-use guard. Push before downloading any values.
 3. Run once and report it either way.
+
+## Step 1 done: GDC metadata count (no values read)
+Count (JSON kept outside git because LFS upload is blocked from the cloud machine; copy in the project files as trackA/trackA_tcga_count_2026-12-28.json): 264 TCGA-GBM primary tumor samples have both a STAR counts file and an ASCAT3 gene-level file from the same sample, and 185 of them have a single RNA file. Only 5 have AscatNGS WGS, so the reference has to be ASCAT3. Still to apply before lock: the IDH-wildtype filter, a pretreatment check, a fixed rule for samples with more than one RNA file, and no overlap with CPTAC. Even with heavy losses the count stays well above the minimum of 50.
