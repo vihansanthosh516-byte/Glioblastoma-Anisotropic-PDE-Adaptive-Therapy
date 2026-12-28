@@ -175,7 +175,8 @@ def score(yq, y):
 
 
 def main():
-    assert not (OUT / "result.json").exists(), "result.json exists; this comparison runs once"
+    done = [f for f in ("result.json", "result_copy.txt") if (OUT / f).exists()]
+    assert not done, f"{done} exists; this comparison runs once"
     d = load()
     rows = []
     for c in sorted(d.cohort.unique()):
