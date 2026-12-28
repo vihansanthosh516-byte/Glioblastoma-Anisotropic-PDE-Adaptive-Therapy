@@ -1,0 +1,182 @@
+[
+ {
+  "table": "GSE5281",
+  "r": 0.7429798374973715,
+  "L": 50,
+  "places": 327756,
+  "error": 0.34,
+  "error_free_line": 0.33,
+  "slope_quantiles_5_50_95": [
+   0.35076971400219914,
+   0.6766356457220515,
+   1.0040032949698894
+  ],
+  "errors": 68,
+  "errors_in_flattest_quarter": 43,
+  "bound_same_noise_everywhere": 0.9070183680487983,
+  "bound_own_noise_size": 0.6778166569641476,
+  "bound_bent_curve": 0.6401408427253731,
+  "bound_own_offset": 0.7741811671921865,
+  "bound_own_line": 0.731255169725611
+ },
+ {
+  "table": "GSE5281",
+  "r": 0.7429798374973715,
+  "L": 100,
+  "places": 327456,
+  "error": 0.035,
+  "error_free_line": 0.045,
+  "slope_quantiles_5_50_95": [
+   0.44866020585100397,
+   0.7013846791412769,
+   0.962400020333188
+  ],
+  "errors": 7,
+  "errors_in_flattest_quarter": 7,
+  "bound_same_noise_everywhere": 0.008257870554838941,
+  "bound_own_noise_size": 0.02147708827423578,
+  "bound_bent_curve": 0.10645659585931128,
+  "bound_own_offset": 0.07942972763716867,
+  "bound_own_line": 0.36905619673710777
+ },
+ {
+  "table": "GSE5281",
+  "r": 0.7429798374973715,
+  "L": 300,
+  "places": 326256,
+  "error": 0.0,
+  "error_free_line": 0.0,
+  "slope_quantiles_5_50_95": [
+   0.460766454972243,
+   0.6839015656411184,
+   0.9159712841206334
+  ],
+  "errors": 0,
+  "errors_in_flattest_quarter": 0,
+  "bound_same_noise_everywhere": 0.0007807920197074429,
+  "bound_own_noise_size": 0.0006453521451688058,
+  "bound_bent_curve": 0.0003016596317600638,
+  "bound_own_offset": 0.0007069562481027166,
+  "bound_own_line": 0.0010072074258737325
+ },
+ {
+  "table": "GSE50161",
+  "r": 0.7567942557516428,
+  "L": 50,
+  "places": 84004,
+  "error": 0.39,
+  "error_free_line": 0.395,
+  "slope_quantiles_5_50_95": [
+   -0.007265219513967964,
+   0.5974621926926287,
+   0.8776251315512634
+  ],
+  "errors": 78,
+  "errors_in_flattest_quarter": 49,
+  "bound_same_noise_everywhere": 0.6754432681568571,
+  "bound_own_noise_size": 0.3506947630596493,
+  "bound_bent_curve": 0.43354261325144433,
+  "bound_own_offset": 0.4790748761182926,
+  "bound_own_line": 0.680361637428433
+ },
+ {
+  "table": "GSE50161",
+  "r": 0.7567942557516428,
+  "L": 100,
+  "places": 83804,
+  "error": 0.19,
+  "error_free_line": 0.17,
+  "slope_quantiles_5_50_95": [
+   0.05961948374125897,
+   0.5953970850945465,
+   0.8424630805220944
+  ],
+  "errors": 38,
+  "errors_in_flattest_quarter": 33,
+  "bound_same_noise_everywhere": 0.011653945156082432,
+  "bound_own_noise_size": 0.015830068499715036,
+  "bound_bent_curve": 0.17941839042518792,
+  "bound_own_offset": 0.05582535190815565,
+  "bound_own_line": 0.40769655545116235
+ },
+ {
+  "table": "GSE50161",
+  "r": 0.7567942557516428,
+  "L": 300,
+  "places": 83004,
+  "error": 0.145,
+  "error_free_line": 0.13,
+  "slope_quantiles_5_50_95": [
+   0.0004678405214185253,
+   0.6280705110671301,
+   0.8417825418846941
+  ],
+  "errors": 29,
+  "errors_in_flattest_quarter": 29,
+  "bound_same_noise_everywhere": 5.620487935414712e-11,
+  "bound_own_noise_size": 3.365571440000177e-10,
+  "bound_bent_curve": 0.07179664780452072,
+  "bound_own_offset": 3.621299830918688e-05,
+  "bound_own_line": 0.20887126692749625
+ },
+ {
+  "table": "GSE100935",
+  "r": 0.8127370193773397,
+  "L": 50,
+  "places": 327756,
+  "error": 0.3,
+  "error_free_line": 0.24,
+  "slope_quantiles_5_50_95": [
+   0.29273515826828267,
+   0.6317869218111261,
+   0.8572124812481556
+  ],
+  "errors": 60,
+  "errors_in_flattest_quarter": 43,
+  "bound_same_noise_everywhere": 0.1886940511467783,
+  "bound_own_noise_size": 0.1395879089863173,
+  "bound_bent_curve": 0.1501719576278214,
+  "bound_own_offset": 0.31351563733246013,
+  "bound_own_line": 0.6553756843548603
+ },
+ {
+  "table": "GSE100935",
+  "r": 0.8127370193773397,
+  "L": 100,
+  "places": 327456,
+  "error": 0.12,
+  "error_free_line": 0.11,
+  "slope_quantiles_5_50_95": [
+   0.32314655423946675,
+   0.6006366248506154,
+   0.8224957410241143
+  ],
+  "errors": 24,
+  "errors_in_flattest_quarter": 24,
+  "bound_same_noise_everywhere": 3.326512911725038e-05,
+  "bound_own_noise_size": 0.00021550271760686094,
+  "bound_bent_curve": 0.0002424059992987275,
+  "bound_own_offset": 0.00973365294700608,
+  "bound_own_line": 0.3558060799713999
+ },
+ {
+  "table": "GSE100935",
+  "r": 0.8127370193773397,
+  "L": 300,
+  "places": 326256,
+  "error": 0.01,
+  "error_free_line": 0.0,
+  "slope_quantiles_5_50_95": [
+   0.39671821971592286,
+   0.6700073033640952,
+   0.8282861570053562
+  ],
+  "errors": 2,
+  "errors_in_flattest_quarter": 2,
+  "bound_same_noise_everywhere": 0.0004938978881281164,
+  "bound_own_noise_size": 0.00042552145882139873,
+  "bound_bent_curve": 0.0004000984756661899,
+  "bound_own_offset": 0.000683812298136071,
+  "bound_own_line": 0.04028519916309041
+ }
+]

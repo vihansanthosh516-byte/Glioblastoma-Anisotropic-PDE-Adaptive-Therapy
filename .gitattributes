@@ -5,3 +5,5 @@
 Dockerfile text eol=lf
 output/rowfix_test3_2026-12-28.json -filter -diff -merge text
 output/rowfix_copy_after_fix_2026-12-28.json -filter -diff -merge text
+output/rowfix_limits2_path_2026-12-28.json -filter -diff -merge text
+output/rowfix_limits2_cause_2026-12-28.json -filter -diff -merge text

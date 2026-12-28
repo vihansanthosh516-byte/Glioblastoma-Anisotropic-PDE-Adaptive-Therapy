@@ -84,7 +84,7 @@ This list is our own reading of the goal: a new, unique method that beats the ot
 
 ## Next
 1. Find out why rowfix gives no names in some easy cases when the correct table is an exact copy.
-2. Check 10: extend the proofs to neighbors that are not independent, because real tables need more rows than the proofs say (`paper/rowfix_math_2026-12-28.md`).
+2. Check 10: extend the proofs to neighbors that are not independent, because real tables need more rows than the proofs say (`paper/rowfix_math_2026-12-28.md`). Done in part: `paper/rowfix_math2_2026-12-28.md` (loose bounds, not checked by a mathematician).
 
 ## Sources
 - Test 1: `paper/rowfix_test_rules_2026-12-26.md`, `output/rowfix_test_2026-12-26.json`
@@ -93,4 +93,6 @@ This list is our own reading of the goal: a new, unique method that beats the ot
 - Scan: `paper/rowfix_scan_rules_2026-12-26.md`. The files with study numbers are kept private until the labs answer.
 - Older tools: `paper/rowfix_vs_cade_2026-12-28.md`, `paper/rowfix_vs_mufu_2026-12-28.md`
 - Novelty: `paper/rowfix_novelty_2026-12-27.md`
+- Novelty, second search: `paper/rowfix_novelty2_2026-12-28.md`
 - Mathematics: `paper/rowfix_math_2026-12-28.md`
+- Mathematics for real tables: `paper/rowfix_math2_2026-12-28.md`
