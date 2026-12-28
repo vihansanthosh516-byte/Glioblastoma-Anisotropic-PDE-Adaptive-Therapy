@@ -317,3 +317,9 @@ Rules and result: `paper/rowfix_test_rules_2026-12-26.md`; output `output/rowfix
 - 94.5% of the rows got the right name and 0.2% a wrong one. Best other method: 83.8% right, 16.1% wrong. Net higher by 0.266 (0.199 to 0.345).
 - The mistakes were made by us; the rivals are our own simple versions; weakest kind is "drift" (84% right). Novelty not proven (limited search).
 - This is not a survival test, so the real-survival score stays 3 PASS, 9 FAIL.
+
+## Update 2026-12-28: rowfix, locked tests 2 and 3: PASS (made-up mistakes in real tables)
+Report: `paper/rowfix_report_2026-12-28.md`. Test 2 (12 tables): `paper/rowfix_test2_result_2026-12-27.md`. Test 3 (16 tables, against MuFu and CADE): `paper/rowfix_test3_result_2026-12-28.md`.
+- Test 3: rowfix 93.1% right and 1.7% wrong; best rival, a simple method, 86.4% and 13.4%. MuFu is our copy, and CADE was not made for this task.
+- Weakest points: tables sorted by gene (about 72% right, 7% wrong), and no names in 7 of 16 easy cases when an exact copy is the correct table.
+- These are not survival tests, so the real-survival score stays 3 PASS, 9 FAIL.

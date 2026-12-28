@@ -5,7 +5,7 @@ Report of 2026-12-28, by an independent student researcher. Written with the hel
 ## Summary
 Some public gene expression tables have correct values but gene names on the wrong rows. Every result for a single gene is then wrong, and the table still looks normal. rowfix finds and repairs this. It needs no raw files. It uses one correct table of the same chip type, which can come from another lab. It gives a confidence for each row and leaves a row without a name when it is not sure.
 
-It passed two locked tests on real tables with **made-up** mistakes. In a scan of 212 public brain tumor series, 3 series from 2 labs had names on the wrong rows, and outside data agree. The idea of repairing names is not new. We found no earlier tool that combines all parts of rowfix.
+It passed three locked tests on real tables with **made-up** mistakes. In a scan of 212 public brain tumor series, 3 series from 2 labs had names on the wrong rows, and outside data agree. The idea of repairing names is not new. We found no earlier tool that combines all parts of rowfix.
 
 ## The problem
 A table has one row for each probe (a spot on the chip that measures one gene). If the name column is sorted in another way than the values, or if one name is lost, names and values no longer fit. Clustering of samples does not show it, because clustering does not use names.
@@ -28,6 +28,9 @@ Each part is a standard building block. The new part is how they are put togethe
 | 2: six old kinds | 12 | 98.2% / 0.3% | 89.6% / 10.2% | not a main question |
 
 Net score = share right minus share wrong. **Counted by gene instead of by probe, test 2 is a tie** for tables sorted by gene: lead 0.011 (-0.012 to 0.034). On correct tables rowfix gave at most 0.31% wrong names in test 1 and 0.0% in every table of test 2. For rows in random order it gave no names, which is right.
+
+### Third locked test: against MuFu and CADE (added later on 2026-12-28)
+16 fresh tables, ten kinds of made-up mistakes, only a table of another lab as help. rowfix 93.1% right / 1.7% wrong, window by window 86.4% / 13.4%, best of our MuFu copies 39.2% / 13.0%, CADE 0% / 0% (it was not made for this). On MuFu's own plate mistakes rowfix is not worse (lead 0.075, 0.019 to 0.145). Counted by gene, rowfix leads by 0.106 (0.092 to 0.123); for tables sorted by gene only by 0.045 (0.023 to 0.067). With an exact copy of the same data, rowfix gave no names in 7 of 16 easy cases, so there CADE is the better tool. Details: `paper/rowfix_test3_result_2026-12-28.md`.
 
 ### Real tables
 - **Scan:** 550 samples in 212 public brain tumor series. 3 series from 2 labs had names on the wrong rows. 23 more series were "strange" and could not be judged.
@@ -52,7 +55,7 @@ Neither tool was made for the last column. This shows that they solve different 
 The idea is not new: MuFu repaired swapped plates in 2004, and CADE repairs from an exact copy. We found no earlier tool that uses a table of an unrelated lab, handles several name orders and many shifts in one table, gives a confidence for each row, and refuses when unsure. Patents, theses and work not in English were not searched properly. So: "we found no earlier tool that combines these", not "the first tool".
 
 ## Limits
-1. The mistakes in both locked tests are made up, and the tool was built for such mistakes.
+1. The mistakes in all three locked tests are made up, and the tool was built for such mistakes.
 2. In test 2, 5.8% wrong names is not low, and the tool expected 4.3%.
 3. The limit for wrong names was made easier before test 2 was locked (from 1% to half of the best rival).
 4. Most rivals are simple methods that we wrote. "Window by window" often names as many rows right. The gain of rowfix is mostly fewer wrong names.
@@ -67,25 +70,26 @@ This list is our own reading of the goal: a new, unique method that beats the ot
 | Check | State | Why |
 |---|---|---|
 | 1. The problem is real | Done | 3 public series, confirmed with outside data |
-| 2. Passes a locked test | Done | 2 of 2 |
+| 2. Passes a locked test | Done | 3 of 3 |
 | 3. Does not harm correct tables | Done | At most 0.31% wrong names in test 1, 0.0% in every table of test 2 |
 | 4. Repairs real tables | Partly | 3 series, but one was used for development and all missed one scan limit |
-| 5. Beats the other methods | Partly | Yes by probe, tie by gene |
-| 6. Compared with all close tools | Partly | CADE and MuFu on practice tables only, MuFu is our copy |
+| 5. Beats the other methods | Done | Test 3: by probe and by gene, with only a table of another lab. For tables sorted by gene the lead by gene is small, and it was a tie in test 2 |
+| 6. Compared with all close tools | Done | CADE (real code) and MuFu (our copy) in locked test 3; these are the close tools we found |
 | 7. Clearly unique | Partly | The combination, not the idea; search not complete |
 | 8. The labs confirm the mistake | Open | Waiting for answers |
 | 9. The mistake changes a scientific result | Done | For a user of the public tables: 0 or 1 of the 100 top genes is right, after the repair 83 to 90 (31 against another lab) |
 | 10. Real mathematics | Partly | Four short proofs, right in simulation; real tables break one assumption, and the tools are standard |
 
-**4 done, 5 partly, 1 open.**
+**6 done, 3 partly, 1 open.**
 
 ## Next
-1. Check 6: a new locked test on fresh tables with MuFu and CADE as rivals.
+1. Find out why rowfix gives no names in some easy cases when the correct table is an exact copy.
 2. Check 10: extend the proofs to neighbors that are not independent, because real tables need more rows than the proofs say (`paper/rowfix_math_2026-12-28.md`).
 
 ## Sources
 - Test 1: `paper/rowfix_test_rules_2026-12-26.md`, `output/rowfix_test_2026-12-26.json`
 - Test 2: `paper/rowfix_test2_rules_2026-12-26.md`, `paper/rowfix_test2_result_2026-12-27.md`, `output/rowfix2_test_2026-12-26.json`
+- Test 3: `paper/rowfix_test3_rules_2026-12-28.md`, `paper/rowfix_test3_result_2026-12-28.md`, `output/rowfix_test3_2026-12-28.json`
 - Scan: `paper/rowfix_scan_rules_2026-12-26.md`. The files with study numbers are kept private until the labs answer.
 - Older tools: `paper/rowfix_vs_cade_2026-12-28.md`, `paper/rowfix_vs_mufu_2026-12-28.md`
 - Novelty: `paper/rowfix_novelty_2026-12-27.md`
