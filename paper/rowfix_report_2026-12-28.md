@@ -36,6 +36,9 @@ Net score = share right minus share wrong. **Counted by gene instead of by probe
 - **All three missed one limit of the scan rules** (too few rows named, or evidence 0.84 and 0.85 where 0.9 was asked). The outside checks are stronger than that limit, but they were not planned in the rules.
 - Both labs were emailed on 2026-12-28. No answer yet. We do not name the studies before they answer. We do not know if any paper used the wrong names.
 
+### Does the mistake matter?
+Rules were locked first (`paper/rowfix_harm_rules_2026-12-28.md`), one run, passed. With the published names, 0 or 1 of the 100 top genes is right. With the rowfix names it is 83, 90 and 85 against the lab's own files. For the table with no such file, the correlation with another lab goes from 0.00 to 0.76. The first half is nearly sure by logic, and that last table was used for development. Details: `paper/rowfix_harm_result_2026-12-28.md`.
+
 ### Closest older tools (practice tables, not a locked test)
 | Tool | Needs | On its own ground | With only a table of another lab, 30 practice runs, right / wrong |
 |---|---|---|---|
@@ -71,13 +74,13 @@ This list is our own reading of the goal: a new, unique method that beats the ot
 | 6. Compared with all close tools | Partly | CADE and MuFu on practice tables only, MuFu is our copy |
 | 7. Clearly unique | Partly | The combination, not the idea; search not complete |
 | 8. The labs confirm the mistake | Open | Waiting for answers |
-| 9. The mistake changes a scientific result | Open | Not looked at yet |
+| 9. The mistake changes a scientific result | Done | For a user of the public tables: 0 or 1 of the 100 top genes is right, after the repair 83 to 90 (31 against another lab) |
 | 10. Real mathematics | Partly | Four short proofs, right in simulation; real tables break one assumption, and the tools are standard |
 
-**3 done, 5 partly, 2 open.**
+**4 done, 5 partly, 1 open.**
 
 ## Next
-1. Check 9: redo a simple gene comparison in the affected tables with wrong and repaired names, and count how many top genes change. The rules must be written first.
+1. Check 6: a new locked test on fresh tables with MuFu and CADE as rivals.
 2. Check 10: extend the proofs to neighbors that are not independent, because real tables need more rows than the proofs say (`paper/rowfix_math_2026-12-28.md`).
 
 ## Sources
