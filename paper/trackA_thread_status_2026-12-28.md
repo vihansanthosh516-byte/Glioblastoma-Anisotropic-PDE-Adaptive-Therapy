@@ -14,7 +14,7 @@ Read-only catch-up. No data opened, no test run, no rule changed.
 4. Mandatory baselines CNAPE and RCANE must run; CNVkit and CopyKAT not installed.
 
 ## Earlier December results (all failed or no win; kept)
-- A23 (CPTAC PDC000204/PDC000446): closed at feature feasibility, 1 flank gene vs 5 needed ([gate](trackA_a23_gate_2026-12-12.md)). Neither cohort opened.
+- A23-R (CPTAC): triage rule PASSED once on 2026-12-13 (29/30 losses caught, 37/62 sent first); new-model superiority FAILED ([result](trackA_a23_result_2026-12-13.md)). The 12-12 feasibility stop was before the redesign.
 - Tumor-cell position v2: no win vs Neftel (best +0.018 AUROC, Holm p 0.24) ([result](trackA_tumorcell_v2_result_2026-12-11.md)).
 - Wu 2025 tumor-cell test: fail, 4 eligible patients vs 5 needed ([result](trackA_wu2025_tumorcell_result_2026-12-10.md)).
 - TCGA purity: 50-gene density proxy is not a purity measure, rho -0.17 ([result](trackA_tcga_purity_result_2026-12-06.md)).
