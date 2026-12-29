@@ -39,7 +39,7 @@ Misses were concentrated by RNA workflow build. Build `5d8c131bb`: 19 of 32 loss
 ## Weak points
 1. **Reference changed.** DNA truth here is ASCAT3 on SNP6 arrays, not AscatNGS WGS as in A23. Part of the miss could come from the reference.
 2. **Not untouched for CDKN2A.** Other tracks had already looked at TCGA CDKN2A DNA, and at single-gene RNA vs WGS. The rule was frozen before that and nothing in it changed.
-3. **Amendments before opening.** Amendment 1 rebuilt `mixtools.dll` (CopyKAT rival only; Vihan approved it in this thread, 2026-12-29 03:53 UTC). Amendment 2 writes "none" for the blank DNA workflow version, which feeds only the stratified table. I can't find Vihan's typed yes for Amendment 2 in the project thread. His last message before the run was "continue" (04:00 UTC), sent before Amendment 2 was proposed. Neither amendment touches the primary rule.
+3. **Amendments before opening.** Amendment 1 rebuilt `mixtools.dll` (CopyKAT rival only; Vihan approved it in this thread, 2026-12-29 03:53 UTC). Amendment 2 writes "none" for the blank DNA workflow version, which feeds only the stratified table. Vihan's typed yes for Amendment 2 came after the run (2026-12-29 04:55 UTC). His last message before the run was "continue" (04:00 UTC), sent before Amendment 2 was proposed. Neither amendment touches the primary rule.
 4. **Not done.** The planned sensitivity check on patients with known pretreatment status was not run, because the runner has no field for it.
 5. **Stale text.** The `limits` line in aggregate.json ("One operational WGS call. Same CPTAC/GDC program.") was carried over from A23 and is wrong for TCGA.
 6. **Not a new method.** The uniqueness rule is not met.
