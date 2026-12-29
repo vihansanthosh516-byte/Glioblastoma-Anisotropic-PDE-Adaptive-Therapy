@@ -98,5 +98,6 @@ This list is our own reading of the goal: a new, unique method that beats the ot
 - Small tables, cause and fix: `paper/rowfix_small_tables_2026-12-28.md`
 - Fourth test, small tables: rules `paper/rowfix_test4_rules_2026-12-29.md`, result **FAIL** `paper/rowfix_test4_result_2026-12-29.md`
 - Repair after test 4, used tables only, not proven on new data: `paper/rowfix_keep_names_2026-12-29.md`
+- More names in small tables with weak levels, used tables only: `paper/rowfix_weak_tables_2026-12-29.md`
 - Mathematics: `paper/rowfix_math_2026-12-28.md`
 - Mathematics for real tables: `paper/rowfix_math2_2026-12-28.md`

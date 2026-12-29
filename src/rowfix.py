@@ -13,6 +13,7 @@ from scipy.stats import norm
 
 Z = lambda a, ax=-1: (a - a.mean(ax, keepdims=True)) / (a.std(ax, keepdims=True) + 1e-9)
 nscore = lambda m: norm.ppf((np.argsort(np.argsort(m)) + .5) / len(m))
+PULL = 25  # few rows with weak levels: how strongly the learned weights are held near the simple level clue
 FULL = ("level", "spread", "partners")
 
 
@@ -221,12 +222,14 @@ def one_each(name, prob):
     return out
 
 
-def newton(F, l, w, b):
+def newton(F, l, w, b, to=0., pull=1e-2):
     """one step of logistic regression with weights w. When right and wrong pairs differ very clearly (a copy of the same data) a full step
-    can jump too far and never come back, so a step that makes the fit worse is halved"""
-    loss = lambda b: w @ (np.logaddexp(0, F @ b) - l * (F @ b)) + 5e-3 * b @ b
+    can jump too far and never come back, so a step that makes the fit worse is halved.
+    to, pull: the weights are held near `to`, each with the strength `pull`"""
+    pull = pull * np.ones(len(b))
+    loss = lambda b: w @ (np.logaddexp(0, F @ b) - l * (F @ b)) + .5 * pull @ (b - to) ** 2
     p = 1 / (1 + np.exp(-np.clip(F @ b, -30, 30)))
-    d = np.linalg.solve((F * (w * p * (1 - p))[:, None]).T @ F + 1e-2 * np.eye(10), F.T @ (w * (l - p)) - 1e-2 * b)
+    d = np.linalg.solve((F * (w * p * (1 - p))[:, None]).T @ F + np.diag(pull), F.T @ (w * (l - p)) - pull * (b - to))
     now = loss(b)
     for _ in range(30):
         if loss(b + d) <= now + 1e-9 * abs(now):
@@ -235,7 +238,7 @@ def newton(F, l, w, b):
     return b
 
 
-def evidence(X, R, x, y, sx, sy, row, nam, use=FULL, anchors=1500, k=40, seed=0):
+def evidence(X, R, x, y, sx, sy, row, nam, use=FULL, anchors=1500, k=40, seed=0, start=None):
     """learn from sure pairs (row, nam) how much level, spread and partners say about a right pair. Returns weights, partner profiles and the AUC on held-out sure pairs."""
     rng = np.random.default_rng(seed)
     held, learn = np.array([], int), np.arange(len(row))
@@ -271,9 +274,10 @@ def evidence(X, R, x, y, sx, sy, row, nam, use=FULL, anchors=1500, k=40, seed=0)
     t, v = (t[len(t) // 4:], t[:len(t) // 4]) if not len(held) else (np.setdiff1d(t, held), held)
     pair = lambda q: (np.vstack([feats(row[q], nam[q]), feats(row[q], nam[rng.permutation(q)])]), np.repeat([1., 0.], len(q)))
     F, l = pair(t)
-    b = np.zeros(10)
+    # few rows: the weights stay near those of the first pass, unless the rows clearly say otherwise
+    b, hold = (np.zeros(10), {}) if start is None else (start, dict(to=start, pull=PULL * F.var(0) + 1e-2))
     for _ in range(25):
-        b = newton(F, l, np.ones(len(l)), b)
+        b = newton(F, l, np.ones(len(l)), b, **hold)
     q = pair(v)[0] @ b
     return b, P, Q, float((np.argsort(np.argsort(q))[:len(v)].mean() - (len(v) - 1) / 2) / len(v))
 
@@ -398,8 +402,8 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
                     break
                 rho = float(np.clip(np.corrcoef(x[k], y[t[0][k]])[0, 1], .1, .8))
             else:
-                t, fake = walk(level(rho), x), walk(level(rho), np.random.default_rng(0).permutation(x))
-                if named(*t[:2]) > named(name, prob) and named(*fake[:2]) < .02:  # rows in random order must stay without names
+                t = walk(level(rho), x)
+                if named(*t[:2]) > named(name, prob) and all(named(*walk(level(rho), np.random.default_rng(i).permutation(x))[:2]) < .02 for i in range(5)):  # rows in random order must stay without names
                     (name, prob, bd, place), b, weak = t, level(rho), True
         name = one_each(name, prob)
         k = np.where((name >= 0) & (prob > .99))[0]
@@ -408,9 +412,9 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
             first = [alln[q] if q >= 0 and v >= sure else None for q, v in zip(name, prob)]
         if say:
             print("  pass", p + 1, "slip rate", round(slip, 5), "sure rows", len(k), "evidence AUC", auc)
-        if weak and p == 0 and len(k) < 200:  # weak levels alone are not enough: the other clues must confirm the names
+        if weak and p == 0 and len(k) < 100:  # weak levels alone are not enough: the other clues must confirm the names
             return none
-        if len(k) < 200 or p == passes - 1:
+        if len(k) < (100 if weak else 200) or p == passes - 1:
             break
         # how often do names slip in this table? counted between neighbouring sure rows, so a clean table is not cut up
         off = np.array([q for _, q in B])[bd[k]] + place[k]
@@ -418,10 +422,13 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
         moved = np.abs(np.diff(off))[near]
         slip = float(np.clip(((moved > 0) & (moved <= 10)).sum() / max(near.sum(), 1), 1e-4, most_slip))
         used = np.bincount(bd[k], minlength=len(B)) >= 30  # shifts that no sure row uses are dropped
-        B = [q for q, u in zip(B, used) if u]
-        b, P, Q, auc = evidence(X, R, x, y, sx, sy, k, name[k], use)
+        old, B = (b, P, Q, B), [q for q, u in zip(B, used) if u]
+        b, P, Q, auc = evidence(X, R, x, y, sx, sy, k, name[k], use, start=b if weak and len(k) < 1000 else None)
         Q = np.vstack([Q, np.zeros((len(extra), Q.shape[1]), "f4")])
         if auc < .6:  # the first pass was not real: names of sure rows say nothing about their values
+            if weak:  # the other clues are too weak to help. The levels alone passed the check with rows in random order: keep the first pass
+                b, P, Q, B = old
+                break
             return none | dict(evidence=auc, shifts=B)
     # names of a gene list change over the years, so in a table sorted by gene single rows can be strangers. Names of probes do not change.
     r = np.where((name >= 0) & np.isin(bd, [i for i, (o, _) in enumerate(B) if o in more]))[0]

@@ -1,0 +1,9463 @@
+{
+ "before": "a12f8b0",
+ "pull": 25,
+ "summary": [
+  {
+   "group": "build",
+   "rows": "most varying",
+   "kind": "none",
+   "runs": 26,
+   "before": {
+    "right": 0.5182,
+    "wrong": 0.0012,
+    "worst_wrong": 0.015
+   },
+   "now": {
+    "right": 0.8326,
+    "wrong": 0.0012,
+    "worst_wrong": 0.015
+   }
+  },
+  {
+   "group": "build",
+   "rows": "most varying",
+   "kind": "slip",
+   "runs": 26,
+   "before": {
+    "right": 0.5465,
+    "wrong": 0.0014,
+    "worst_wrong": 0.013
+   },
+   "now": {
+    "right": 0.6994,
+    "wrong": 0.0017,
+    "worst_wrong": 0.013
+   }
+  },
+  {
+   "group": "build",
+   "rows": "most varying",
+   "kind": "slips on both sides",
+   "runs": 26,
+   "before": {
+    "right": 0.3744,
+    "wrong": 0.011,
+    "worst_wrong": 0.0837
+   },
+   "now": {
+    "right": 0.4596,
+    "wrong": 0.0193,
+    "worst_wrong": 0.0867
+   }
+  },
+  {
+   "group": "build",
+   "rows": "most varying",
+   "kind": "resort",
+   "runs": 26,
+   "before": {
+    "right": 0.5066,
+    "wrong": 0.0039,
+    "worst_wrong": 0.027
+   },
+   "now": {
+    "right": 0.5669,
+    "wrong": 0.0049,
+    "worst_wrong": 0.0321
+   }
+  },
+  {
+   "group": "build",
+   "rows": "most varying",
+   "kind": "resort, many names lost",
+   "runs": 26,
+   "before": {
+    "right": 0.1276,
+    "wrong": 0.0035,
+    "worst_wrong": 0.0676
+   },
+   "now": {
+    "right": 0.2288,
+    "wrong": 0.004,
+    "worst_wrong": 0.0619
+   }
+  },
+  {
+   "group": "build",
+   "rows": "most varying",
+   "kind": "moved block",
+   "runs": 26,
+   "before": {
+    "right": 0.4353,
+    "wrong": 0.0012,
+    "worst_wrong": 0.015
+   },
+   "now": {
+    "right": 0.6599,
+    "wrong": 0.0015,
+    "worst_wrong": 0.015
+   }
+  },
+  {
+   "group": "build",
+   "rows": "most varying",
+   "kind": "random",
+   "runs": 130,
+   "before": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   },
+   "now": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   }
+  },
+  {
+   "group": "build",
+   "rows": "by chance",
+   "kind": "none",
+   "runs": 13,
+   "before": {
+    "right": 0.9415,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   },
+   "now": {
+    "right": 0.9415,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   }
+  },
+  {
+   "group": "build",
+   "rows": "by chance",
+   "kind": "slip",
+   "runs": 13,
+   "before": {
+    "right": 0.9374,
+    "wrong": 0.0006,
+    "worst_wrong": 0.002
+   },
+   "now": {
+    "right": 0.9374,
+    "wrong": 0.0006,
+    "worst_wrong": 0.002
+   }
+  },
+  {
+   "group": "build",
+   "rows": "by chance",
+   "kind": "slips on both sides",
+   "runs": 13,
+   "before": {
+    "right": 0.8786,
+    "wrong": 0.0083,
+    "worst_wrong": 0.0151
+   },
+   "now": {
+    "right": 0.8852,
+    "wrong": 0.0101,
+    "worst_wrong": 0.0302
+   }
+  },
+  {
+   "group": "build",
+   "rows": "by chance",
+   "kind": "resort",
+   "runs": 13,
+   "before": {
+    "right": 0.9298,
+    "wrong": 0.0038,
+    "worst_wrong": 0.0081
+   },
+   "now": {
+    "right": 0.9379,
+    "wrong": 0.0067,
+    "worst_wrong": 0.0463
+   }
+  },
+  {
+   "group": "build",
+   "rows": "by chance",
+   "kind": "resort, many names lost",
+   "runs": 13,
+   "before": {
+    "right": 0.6551,
+    "wrong": 0.0203,
+    "worst_wrong": 0.0631
+   },
+   "now": {
+    "right": 0.6551,
+    "wrong": 0.0203,
+    "worst_wrong": 0.0631
+   }
+  },
+  {
+   "group": "build",
+   "rows": "by chance",
+   "kind": "moved block",
+   "runs": 13,
+   "before": {
+    "right": 0.9695,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   },
+   "now": {
+    "right": 0.9692,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   }
+  },
+  {
+   "group": "build",
+   "rows": "by chance",
+   "kind": "random",
+   "runs": 65,
+   "before": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   },
+   "now": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   }
+  },
+  {
+   "group": "check",
+   "rows": "most varying",
+   "kind": "none",
+   "runs": 20,
+   "before": {
+    "right": 0.7928,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   },
+   "now": {
+    "right": 0.9873,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   }
+  },
+  {
+   "group": "check",
+   "rows": "most varying",
+   "kind": "slip",
+   "runs": 20,
+   "before": {
+    "right": 0.9071,
+    "wrong": 0.0012,
+    "worst_wrong": 0.009
+   },
+   "now": {
+    "right": 0.9558,
+    "wrong": 0.0019,
+    "worst_wrong": 0.02
+   }
+  },
+  {
+   "group": "check",
+   "rows": "most varying",
+   "kind": "slips on both sides",
+   "runs": 20,
+   "before": {
+    "right": 0.7885,
+    "wrong": 0.013,
+    "worst_wrong": 0.0602
+   },
+   "now": {
+    "right": 0.7885,
+    "wrong": 0.0157,
+    "worst_wrong": 0.1175
+   }
+  },
+  {
+   "group": "check",
+   "rows": "most varying",
+   "kind": "resort",
+   "runs": 20,
+   "before": {
+    "right": 0.872,
+    "wrong": 0.0036,
+    "worst_wrong": 0.0111
+   },
+   "now": {
+    "right": 0.9244,
+    "wrong": 0.0043,
+    "worst_wrong": 0.0141
+   }
+  },
+  {
+   "group": "check",
+   "rows": "most varying",
+   "kind": "resort, many names lost",
+   "runs": 20,
+   "before": {
+    "right": 0.48,
+    "wrong": 0.0072,
+    "worst_wrong": 0.0361
+   },
+   "now": {
+    "right": 0.4916,
+    "wrong": 0.0068,
+    "worst_wrong": 0.0361
+   }
+  },
+  {
+   "group": "check",
+   "rows": "most varying",
+   "kind": "moved block",
+   "runs": 20,
+   "before": {
+    "right": 0.862,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   },
+   "now": {
+    "right": 0.9015,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   }
+  },
+  {
+   "group": "check",
+   "rows": "most varying",
+   "kind": "random",
+   "runs": 100,
+   "before": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   },
+   "now": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   }
+  },
+  {
+   "group": "check",
+   "rows": "by chance",
+   "kind": "none",
+   "runs": 10,
+   "before": {
+    "right": 0.9829,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   },
+   "now": {
+    "right": 0.9829,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   }
+  },
+  {
+   "group": "check",
+   "rows": "by chance",
+   "kind": "slip",
+   "runs": 10,
+   "before": {
+    "right": 0.9808,
+    "wrong": 0.0017,
+    "worst_wrong": 0.011
+   },
+   "now": {
+    "right": 0.9808,
+    "wrong": 0.0017,
+    "worst_wrong": 0.011
+   }
+  },
+  {
+   "group": "check",
+   "rows": "by chance",
+   "kind": "slips on both sides",
+   "runs": 10,
+   "before": {
+    "right": 0.9379,
+    "wrong": 0.006,
+    "worst_wrong": 0.0131
+   },
+   "now": {
+    "right": 0.9379,
+    "wrong": 0.006,
+    "worst_wrong": 0.0131
+   }
+  },
+  {
+   "group": "check",
+   "rows": "by chance",
+   "kind": "resort",
+   "runs": 10,
+   "before": {
+    "right": 0.9573,
+    "wrong": 0.0019,
+    "worst_wrong": 0.007
+   },
+   "now": {
+    "right": 0.9573,
+    "wrong": 0.0019,
+    "worst_wrong": 0.007
+   }
+  },
+  {
+   "group": "check",
+   "rows": "by chance",
+   "kind": "resort, many names lost",
+   "runs": 10,
+   "before": {
+    "right": 0.768,
+    "wrong": 0.0209,
+    "worst_wrong": 0.0638
+   },
+   "now": {
+    "right": 0.768,
+    "wrong": 0.0209,
+    "worst_wrong": 0.0638
+   }
+  },
+  {
+   "group": "check",
+   "rows": "by chance",
+   "kind": "moved block",
+   "runs": 10,
+   "before": {
+    "right": 0.9836,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   },
+   "now": {
+    "right": 0.9836,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   }
+  },
+  {
+   "group": "check",
+   "rows": "by chance",
+   "kind": "random",
+   "runs": 50,
+   "before": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   },
+   "now": {
+    "right": 0.0,
+    "wrong": 0.0,
+    "worst_wrong": 0.0
+   }
+  }
+ ],
+ "small": [
+  {
+   "group": "build",
+   "table": "GSE5281",
+   "rows": "most varying",
+   "seed": 31000,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.985,
+      0.015
+     ],
+     "now": [
+      0.985,
+      0.015
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.993993993993994,
+      0.005005005005005005
+     ],
+     "now": [
+      0.993993993993994,
+      0.005005005005005005
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9748490945674044,
+      0.007042253521126761
+     ],
+     "now": [
+      0.9748490945674044,
+      0.007042253521126761
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9819639278557114,
+      0.01503006012024048
+     ],
+     "now": [
+      0.9819639278557114,
+      0.01503006012024048
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.985,
+      0.015
+     ],
+     "now": [
+      0.985,
+      0.015
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE5281",
+   "rows": "most varying",
+   "seed": 31001,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.985,
+      0.015
+     ],
+     "now": [
+      0.985,
+      0.015
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9769539078156313,
+      0.013026052104208416
+     ],
+     "now": [
+      0.9769539078156313,
+      0.013026052104208416
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9354838709677419,
+      0.046370967741935484
+     ],
+     "now": [
+      0.9354838709677419,
+      0.046370967741935484
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.8155241935483871,
+      0.0010080645161290322
+     ],
+     "now": [
+      0.8155241935483871,
+      0.0010080645161290322
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.14514407684098185,
+      0.0021344717182497333
+     ],
+     "now": [
+      0.14514407684098185,
+      0.0021344717182497333
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.985,
+      0.015
+     ],
+     "now": [
+      0.985,
+      0.015
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE5281",
+   "rows": "by chance",
+   "seed": 31000,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9438314944834504,
+      0.0
+     ],
+     "now": [
+      0.9438314944834504,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.938508064516129,
+      0.004032258064516129
+     ],
+     "now": [
+      0.938508064516129,
+      0.004032258064516129
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9405840886203424,
+      0.006042296072507553
+     ],
+     "now": [
+      0.9405840886203424,
+      0.006042296072507553
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.996996996996997,
+      0.0
+     ],
+     "now": [
+      0.996996996996997,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.997,
+      0.0
+     ],
+     "now": [
+      0.997,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE50161",
+   "rows": "most varying",
+   "seed": 31100,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9979959919839679,
+      0.0
+     ],
+     "now": [
+      0.996993987975952,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9859013091641491,
+      0.0030211480362537764
+     ],
+     "now": [
+      0.9848942598187311,
+      0.0030211480362537764
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.34318901795142553,
+      0.007391763463569166
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE50161",
+   "rows": "most varying",
+   "seed": 31101,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9979959919839679,
+      0.0
+     ],
+     "now": [
+      0.9979959919839679,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9778225806451613,
+      0.006048387096774193
+     ],
+     "now": [
+      0.9737903225806451,
+      0.01310483870967742
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9979959919839679,
+      0.0
+     ],
+     "now": [
+      0.9979959919839679,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE50161",
+   "rows": "by chance",
+   "seed": 31100,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9959919839679359,
+      0.002004008016032064
+     ],
+     "now": [
+      0.9959919839679359,
+      0.002004008016032064
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9193548387096774,
+      0.010080645161290322
+     ],
+     "now": [
+      0.9193548387096774,
+      0.010080645161290322
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9899598393574297,
+      0.001004016064257028
+     ],
+     "now": [
+      0.9899598393574297,
+      0.001004016064257028
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.9949799196787149,
+      0.0
+     ],
+     "now": [
+      0.9949799196787149,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE100935",
+   "rows": "most varying",
+   "seed": 31200,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.773,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.3691073219658977,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.35971943887775554,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE100935",
+   "rows": "most varying",
+   "seed": 31201,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.773,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.08350100603621731,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.10483870967741936,
+      0.02721774193548387
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE100935",
+   "rows": "by chance",
+   "seed": 31200,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.895,
+      0.0
+     ],
+     "now": [
+      0.895,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.996993987975952,
+      0.001002004008016032
+     ],
+     "now": [
+      0.996993987975952,
+      0.001002004008016032
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9465725806451613,
+      0.009072580645161291
+     ],
+     "now": [
+      0.9465725806451613,
+      0.009072580645161291
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.938508064516129,
+      0.0030241935483870967
+     ],
+     "now": [
+      0.938508064516129,
+      0.0030241935483870967
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.8448098663926003,
+      0.008221993833504625
+     ],
+     "now": [
+      0.8448098663926003,
+      0.008221993833504625
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.981,
+      0.0
+     ],
+     "now": [
+      0.981,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE62802",
+   "rows": "most varying",
+   "seed": 31300,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9979959919839679,
+      0.0
+     ],
+     "now": [
+      0.9979959919839679,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.8912386706948641,
+      0.006042296072507553
+     ],
+     "now": [
+      0.8912386706948641,
+      0.006042296072507553
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9708249496981891,
+      0.007042253521126761
+     ],
+     "now": [
+      0.9708249496981891,
+      0.007042253521126761
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.6962421711899791,
+      0.014613778705636743
+     ],
+     "now": [
+      0.7275574112734864,
+      0.006263048016701462
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.97,
+      0.0
+     ],
+     "now": [
+      0.97,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE62802",
+   "rows": "most varying",
+   "seed": 31301,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.998998998998999,
+      0.0
+     ],
+     "now": [
+      0.998998998998999,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9748237663645518,
+      0.012084592145015106
+     ],
+     "now": [
+      0.9748237663645518,
+      0.012084592145015106
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.998998998998999,
+      0.0
+     ],
+     "now": [
+      0.998998998998999,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.9451219512195121,
+      0.007113821138211382
+     ],
+     "now": [
+      0.9451219512195121,
+      0.007113821138211382
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.97,
+      0.0
+     ],
+     "now": [
+      0.97,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE62802",
+   "rows": "by chance",
+   "seed": 31300,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9869739478957916,
+      0.001002004008016032
+     ],
+     "now": [
+      0.9869739478957916,
+      0.001002004008016032
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9305835010060363,
+      0.014084507042253521
+     ],
+     "now": [
+      0.9305835010060363,
+      0.014084507042253521
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9849094567404426,
+      0.007042253521126761
+     ],
+     "now": [
+      0.9849094567404426,
+      0.007042253521126761
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.45005370569280345,
+      0.047261009667024706
+     ],
+     "now": [
+      0.45005370569280345,
+      0.047261009667024706
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.979,
+      0.0
+     ],
+     "now": [
+      0.979,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE45117",
+   "rows": "most varying",
+   "seed": 31400,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.8966900702106319,
+      0.0
+     ],
+     "now": [
+      0.6780341023069207,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.8056394763343404,
+      0.013091641490433032
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.343,
+      0.0
+     ],
+     "now": [
+      0.359,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE45117",
+   "rows": "most varying",
+   "seed": 31401,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.8837675350701403,
+      0.0
+     ],
+     "now": [
+      0.6843687374749499,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.5979899497487438,
+      0.031155778894472363
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.17356205852674067,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.343,
+      0.0
+     ],
+     "now": [
+      0.359,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE45117",
+   "rows": "by chance",
+   "seed": 31400,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.996993987975952,
+      0.001002004008016032
+     ],
+     "now": [
+      0.996993987975952,
+      0.001002004008016032
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.936491935483871,
+      0.01310483870967742
+     ],
+     "now": [
+      0.936491935483871,
+      0.01310483870967742
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.5623700623700624,
+      0.017671517671517672
+     ],
+     "now": [
+      0.5623700623700624,
+      0.017671517671517672
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE62153",
+   "rows": "most varying",
+   "seed": 31500,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.978,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.9128256513026052,
+      0.001002004008016032
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.5695564516129032,
+      0.057459677419354836
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.5800604229607251,
+      0.0030211480362537764
+     ],
+     "now": [
+      0.35246727089627394,
+      0.0030211480362537764
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.16330645161290322,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.89,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE62153",
+   "rows": "most varying",
+   "seed": 31501,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.978,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.7014028056112225,
+      0.0
+     ],
+     "now": [
+      0.9468937875751503,
+      0.012024048096192385
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.4068479355488419,
+      0.0
+     ],
+     "now": [
+      0.2094662638469285,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.8038038038038038,
+      0.02702702702702703
+     ],
+     "now": [
+      0.8268268268268268,
+      0.02702702702702703
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.89,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE62153",
+   "rows": "by chance",
+   "seed": 31500,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.998998998998999,
+      0.0
+     ],
+     "now": [
+      0.998998998998999,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.8876629889669007,
+      0.00802407221664995
+     ],
+     "now": [
+      0.8876629889669007,
+      0.00802407221664995
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9909547738693467,
+      0.003015075376884422
+     ],
+     "now": [
+      0.9909547738693467,
+      0.003015075376884422
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.6444444444444445,
+      0.020105820105820106
+     ],
+     "now": [
+      0.6444444444444445,
+      0.020105820105820106
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE42669",
+   "rows": "most varying",
+   "seed": 31600,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.919,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.985985985985986,
+      0.007007007007007007
+     ],
+     "now": [
+      0.985985985985986,
+      0.003003003003003003
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.6325301204819277,
+      0.0321285140562249
+     ],
+     "now": [
+      0.5813253012048193,
+      0.03313253012048193
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9087261785356068,
+      0.004012036108324975
+     ],
+     "now": [
+      0.905717151454363,
+      0.0010030090270812437
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.3114256825075834,
+      0.0
+     ],
+     "now": [
+      0.2517694641051567,
+      0.007077856420626896
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.771,
+      0.0
+     ],
+     "now": [
+      0.752,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE42669",
+   "rows": "most varying",
+   "seed": 31601,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.919,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9949899799599199,
+      0.003006012024048096
+     ],
+     "now": [
+      0.9949899799599199,
+      0.003006012024048096
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.6961770623742455,
+      0.0
+     ],
+     "now": [
+      0.6941649899396378,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.919,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.771,
+      0.0
+     ],
+     "now": [
+      0.752,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE42669",
+   "rows": "by chance",
+   "seed": 31600,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.997997997997998,
+      0.001001001001001001
+     ],
+     "now": [
+      0.997997997997998,
+      0.001001001001001001
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9668008048289738,
+      0.008048289738430584
+     ],
+     "now": [
+      0.9668008048289738,
+      0.008048289738430584
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9819095477386934,
+      0.003015075376884422
+     ],
+     "now": [
+      0.9819095477386934,
+      0.003015075376884422
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.7323340471092077,
+      0.017130620985010708
+     ],
+     "now": [
+      0.7323340471092077,
+      0.017130620985010708
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.995,
+      0.0
+     ],
+     "now": [
+      0.995,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE65363",
+   "rows": "most varying",
+   "seed": 31700,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.917,
+      0.0
+     ],
+     "now": [
+      0.917,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9287863590772317,
+      0.0
+     ],
+     "now": [
+      0.7612838515546639,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.7781124497991968,
+      0.012048192771084338
+     ],
+     "now": [
+      0.7801204819277109,
+      0.015060240963855422
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.6491935483870968,
+      0.010080645161290322
+     ],
+     "now": [
+      0.7086693548387096,
+      0.005040322580645161
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.828,
+      0.0
+     ],
+     "now": [
+      0.851,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE65363",
+   "rows": "most varying",
+   "seed": 31701,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.917,
+      0.0
+     ],
+     "now": [
+      0.917,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.892678034102307,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.5554435483870968,
+      0.08366935483870967
+     ],
+     "now": [
+      0.5584677419354839,
+      0.08669354838709678
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.7592778335005015,
+      0.0
+     ],
+     "now": [
+      0.876629889669007,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.29969727547931385,
+      0.06760847628657922
+     ],
+     "now": [
+      0.30978809283551967,
+      0.005045408678102927
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.828,
+      0.0
+     ],
+     "now": [
+      0.851,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE65363",
+   "rows": "by chance",
+   "seed": 31700,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9949899799599199,
+      0.0
+     ],
+     "now": [
+      0.9949899799599199,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9022177419354839,
+      0.015120967741935484
+     ],
+     "now": [
+      0.9022177419354839,
+      0.015120967741935484
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9607250755287009,
+      0.008056394763343404
+     ],
+     "now": [
+      0.9607250755287009,
+      0.008056394763343404
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.555793991416309,
+      0.03540772532188841
+     ],
+     "now": [
+      0.555793991416309,
+      0.03540772532188841
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.985,
+      0.0
+     ],
+     "now": [
+      0.985,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE40904",
+   "rows": "most varying",
+   "seed": 31800,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.489,
+      0.0
+     ],
+     "now": [
+      0.957,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.5687061183550652,
+      0.0
+     ],
+     "now": [
+      0.8004012036108324,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.39959839357429716,
+      0.02108433734939759
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.4473420260782347,
+      0.025075225677031094
+     ],
+     "now": [
+      0.641925777331996,
+      0.0320962888665998
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.946,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE40904",
+   "rows": "most varying",
+   "seed": 31801,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.489,
+      0.0
+     ],
+     "now": [
+      0.957,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.4312938816449348,
+      0.0
+     ],
+     "now": [
+      0.7783350050150452,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.5151209677419355,
+      0.012096774193548387
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.2994974874371859,
+      0.0010050251256281408
+     ],
+     "now": [
+      0.6180904522613065,
+      0.0010050251256281408
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.11746680286006128,
+      0.0020429009193054137
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.946,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE40904",
+   "rows": "by chance",
+   "seed": 31800,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.997,
+      0.0
+     ],
+     "now": [
+      0.997,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.972972972972973,
+      0.0
+     ],
+     "now": [
+      0.972972972972973,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.964859437751004,
+      0.002008032128514056
+     ],
+     "now": [
+      0.964859437751004,
+      0.002008032128514056
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9949899799599199,
+      0.002004008016032064
+     ],
+     "now": [
+      0.9949899799599199,
+      0.002004008016032064
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.996996996996997,
+      0.001001001001001001
+     ],
+     "now": [
+      0.996996996996997,
+      0.001001001001001001
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.985,
+      0.0
+     ],
+     "now": [
+      0.985,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE124145",
+   "rows": "most varying",
+   "seed": 31900,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.975,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.9027081243731193,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.4823766364551863,
+      0.06545820745216516
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.5236180904522613,
+      0.0
+     ],
+     "now": [
+      0.5125628140703518,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.762,
+      0.0
+     ],
+     "now": [
+      0.921,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE124145",
+   "rows": "most varying",
+   "seed": 31901,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.975,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.991991991991992,
+      0.004004004004004004
+     ],
+     "now": [
+      0.991991991991992,
+      0.004004004004004004
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.5564516129032258,
+      0.034274193548387094
+     ],
+     "now": [
+      0.6330645161290323,
+      0.055443548387096774
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.528169014084507,
+      0.008048289738430584
+     ],
+     "now": [
+      0.5261569416498993,
+      0.008048289738430584
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.09494324045407637,
+      0.06191950464396285
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.762,
+      0.0
+     ],
+     "now": [
+      0.921,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE124145",
+   "rows": "by chance",
+   "seed": 31900,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9939879759519038,
+      0.0
+     ],
+     "now": [
+      0.9939879759519038,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9467871485943775,
+      0.0030120481927710845
+     ],
+     "now": [
+      0.9467871485943775,
+      0.0030120481927710845
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9375629405840886,
+      0.004028197381671702
+     ],
+     "now": [
+      0.9375629405840886,
+      0.004028197381671702
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.8268839103869654,
+      0.0050916496945010185
+     ],
+     "now": [
+      0.8268839103869654,
+      0.0050916496945010185
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE104291",
+   "rows": "most varying",
+   "seed": 32000,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.821,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.056112224448897796,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE104291",
+   "rows": "most varying",
+   "seed": 32001,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.821,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.7044088176352705,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.821,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE104291",
+   "rows": "by chance",
+   "seed": 32000,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9829488465396189,
+      0.0020060180541624875
+     ],
+     "now": [
+      0.9829488465396189,
+      0.0020060180541624875
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.7439516129032258,
+      0.009072580645161291
+     ],
+     "now": [
+      0.7439516129032258,
+      0.009072580645161291
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.8931451612903226,
+      0.004032258064516129
+     ],
+     "now": [
+      0.8931451612903226,
+      0.004032258064516129
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.23236514522821577,
+      0.0
+     ],
+     "now": [
+      0.23236514522821577,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.974,
+      0.0
+     ],
+     "now": [
+      0.974,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE43378",
+   "rows": "most varying",
+   "seed": 32100,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.427,
+      0.0
+     ],
+     "now": [
+      0.418,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.4168336673346693,
+      0.0
+     ],
+     "now": [
+      0.40681362725450904,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.3497983870967742,
+      0.018145161290322582
+     ],
+     "now": [
+      0.1381048387096774,
+      0.005040322580645161
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.6946946946946947,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.905,
+      0.004
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE43378",
+   "rows": "most varying",
+   "seed": 32101,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.427,
+      0.0
+     ],
+     "now": [
+      0.418,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.44344344344344344,
+      0.004004004004004004
+     ],
+     "now": [
+      0.41041041041041043,
+      0.003003003003003003
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.3158953722334004,
+      0.0030181086519114686
+     ],
+     "now": [
+      0.25855130784708247,
+      0.03822937625754527
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.15376884422110554,
+      0.0
+     ],
+     "now": [
+      0.1527638190954774,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.8568568568568569,
+      0.006006006006006006
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.905,
+      0.004
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE43378",
+   "rows": "by chance",
+   "seed": 32100,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.873,
+      0.0
+     ],
+     "now": [
+      0.873,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.8507014028056112,
+      0.0
+     ],
+     "now": [
+      0.8507014028056112,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.7723169508525577,
+      0.006018054162487462
+     ],
+     "now": [
+      0.7723169508525577,
+      0.006018054162487462
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.8697394789579158,
+      0.0
+     ],
+     "now": [
+      0.8697394789579158,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.3364389233954451,
+      0.06314699792960662
+     ],
+     "now": [
+      0.3364389233954451,
+      0.06314699792960662
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.862,
+      0.0
+     ],
+     "now": [
+      0.862,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE35493",
+   "rows": "most varying",
+   "seed": 32200,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE35493",
+   "rows": "most varying",
+   "seed": 32201,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "build",
+   "table": "GSE35493",
+   "rows": "by chance",
+   "seed": 32200,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.475,
+      0.0
+     ],
+     "now": [
+      0.475,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.4724724724724725,
+      0.0
+     ],
+     "now": [
+      0.4724724724724725,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.5658291457286432,
+      0.006030150753768844
+     ],
+     "now": [
+      0.6512562814070352,
+      0.03015075376884422
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.6042296072507553,
+      0.008056394763343404
+     ],
+     "now": [
+      0.7099697885196374,
+      0.04632426988922457
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.34196891191709844,
+      0.04870466321243523
+     ],
+     "now": [
+      0.34196891191709844,
+      0.04870466321243523
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.845,
+      0.0
+     ],
+     "now": [
+      0.841,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE40583",
+   "rows": "most varying",
+   "seed": 32300,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.8448448448448449,
+      0.0
+     ],
+     "now": [
+      0.9319319319319319,
+      0.02002002002002002
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.321285140562249,
+      0.01706827309236948
+     ],
+     "now": [
+      0.20883534136546184,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.4,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE40583",
+   "rows": "most varying",
+   "seed": 32301,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.5845845845845846,
+      0.0
+     ],
+     "now": [
+      0.5515515515515516,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.6255020080321285,
+      0.060240963855421686
+     ],
+     "now": [
+      0.713855421686747,
+      0.11746987951807229
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.2921686746987952,
+      0.010040160642570281
+     ],
+     "now": [
+      0.6224899598393574,
+      0.008032128514056224
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.4,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE40583",
+   "rows": "by chance",
+   "seed": 32300,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.829,
+      0.0
+     ],
+     "now": [
+      0.829,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.8597194388777555,
+      0.011022044088176353
+     ],
+     "now": [
+      0.8597194388777555,
+      0.011022044088176353
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.6854838709677419,
+      0.0030241935483870967
+     ],
+     "now": [
+      0.6854838709677419,
+      0.0030241935483870967
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.6764112903225806,
+      0.0010080645161290322
+     ],
+     "now": [
+      0.6764112903225806,
+      0.0010080645161290322
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.3254054054054054,
+      0.06378378378378378
+     ],
+     "now": [
+      0.3254054054054054,
+      0.06378378378378378
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.836,
+      0.0
+     ],
+     "now": [
+      0.836,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE13276",
+   "rows": "most varying",
+   "seed": 32400,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.996996996996997,
+      0.002002002002002002
+     ],
+     "now": [
+      0.996996996996997,
+      0.002002002002002002
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.971830985915493,
+      0.001006036217303823
+     ],
+     "now": [
+      0.971830985915493,
+      0.001006036217303823
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9788732394366197,
+      0.002012072434607646
+     ],
+     "now": [
+      0.9788732394366197,
+      0.002012072434607646
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.9226804123711341,
+      0.01443298969072165
+     ],
+     "now": [
+      0.9226804123711341,
+      0.01443298969072165
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.999,
+      0.0
+     ],
+     "now": [
+      0.999,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE13276",
+   "rows": "most varying",
+   "seed": 32401,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9779559118236473,
+      0.001002004008016032
+     ],
+     "now": [
+      0.9779559118236473,
+      0.001002004008016032
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9668341708542714,
+      0.003015075376884422
+     ],
+     "now": [
+      0.9668341708542714,
+      0.003015075376884422
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9738955823293173,
+      0.0030120481927710845
+     ],
+     "now": [
+      0.9738955823293173,
+      0.0030120481927710845
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.9347604485219164,
+      0.010193679918450561
+     ],
+     "now": [
+      0.9347604485219164,
+      0.010193679918450561
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.999,
+      0.0
+     ],
+     "now": [
+      0.999,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE13276",
+   "rows": "by chance",
+   "seed": 32400,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9859719438877755,
+      0.0
+     ],
+     "now": [
+      0.9859719438877755,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9508032128514057,
+      0.013052208835341365
+     ],
+     "now": [
+      0.9508032128514057,
+      0.013052208835341365
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9495967741935484,
+      0.0020161290322580645
+     ],
+     "now": [
+      0.9495967741935484,
+      0.0020161290322580645
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.44168466522678185,
+      0.03023758099352052
+     ],
+     "now": [
+      0.44168466522678185,
+      0.03023758099352052
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE118791",
+   "rows": "most varying",
+   "seed": 32500,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9939879759519038,
+      0.0
+     ],
+     "now": [
+      0.9929859719438878,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.35080645161290325,
+      0.0030241935483870967
+     ],
+     "now": [
+      0.3377016129032258,
+      0.0030241935483870967
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.6935483870967742,
+      0.014112903225806451
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.911,
+      0.0
+     ],
+     "now": [
+      0.908,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE118791",
+   "rows": "most varying",
+   "seed": 32501,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.9327983951855566,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.12977867203219315,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.6505538771399798,
+      0.0010070493454179255
+     ],
+     "now": [
+      0.6505538771399798,
+      0.0010070493454179255
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.3142857142857143,
+      0.0010204081632653062
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.911,
+      0.0
+     ],
+     "now": [
+      0.908,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE118791",
+   "rows": "by chance",
+   "seed": 32500,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9929789368104313,
+      0.0
+     ],
+     "now": [
+      0.9929789368104313,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9466800804828974,
+      0.008048289738430584
+     ],
+     "now": [
+      0.9466800804828974,
+      0.008048289738430584
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9859013091641491,
+      0.006042296072507553
+     ],
+     "now": [
+      0.9859013091641491,
+      0.006042296072507553
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.7645833333333333,
+      0.01875
+     ],
+     "now": [
+      0.7645833333333333,
+      0.01875
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE140145",
+   "rows": "most varying",
+   "seed": 32600,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.938,
+      0.0
+     ],
+     "now": [
+      0.938,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9479479479479479,
+      0.0
+     ],
+     "now": [
+      0.9479479479479479,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9528112449799196,
+      0.012048192771084338
+     ],
+     "now": [
+      0.9528112449799196,
+      0.012048192771084338
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9628514056224899,
+      0.010040160642570281
+     ],
+     "now": [
+      0.9628514056224899,
+      0.010040160642570281
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.9054325955734407,
+      0.002012072434607646
+     ],
+     "now": [
+      0.9054325955734407,
+      0.002012072434607646
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.996,
+      0.0
+     ],
+     "now": [
+      0.996,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE140145",
+   "rows": "most varying",
+   "seed": 32601,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.938,
+      0.0
+     ],
+     "now": [
+      0.938,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9679679679679679,
+      0.005005005005005005
+     ],
+     "now": [
+      0.9679679679679679,
+      0.005005005005005005
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.8659274193548387,
+      0.004032258064516129
+     ],
+     "now": [
+      0.8659274193548387,
+      0.004032258064516129
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9669669669669669,
+      0.005005005005005005
+     ],
+     "now": [
+      0.9669669669669669,
+      0.005005005005005005
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.6856256463288521,
+      0.02171664943123061
+     ],
+     "now": [
+      0.6049638055842813,
+      0.01344364012409514
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.996,
+      0.0
+     ],
+     "now": [
+      0.996,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE140145",
+   "rows": "by chance",
+   "seed": 32600,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.997997997997998,
+      0.001001001001001001
+     ],
+     "now": [
+      0.997997997997998,
+      0.001001001001001001
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9778449144008057,
+      0.005035246727089627
+     ],
+     "now": [
+      0.9778449144008057,
+      0.005035246727089627
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.8707692307692307,
+      0.0071794871794871795
+     ],
+     "now": [
+      0.8707692307692307,
+      0.0071794871794871795
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE137310",
+   "rows": "most varying",
+   "seed": 32700,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.997997997997998,
+      0.001001001001001001
+     ],
+     "now": [
+      0.997997997997998,
+      0.001001001001001001
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.978894472361809,
+      0.006030150753768844
+     ],
+     "now": [
+      0.978894472361809,
+      0.006030150753768844
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9869083585095669,
+      0.006042296072507553
+     ],
+     "now": [
+      0.9869083585095669,
+      0.006042296072507553
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.9788519637462235,
+      0.004028197381671702
+     ],
+     "now": [
+      0.9788519637462235,
+      0.004028197381671702
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE137310",
+   "rows": "most varying",
+   "seed": 32701,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.995987963891675,
+      0.0010030090270812437
+     ],
+     "now": [
+      0.995987963891675,
+      0.0010030090270812437
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.967741935483871,
+      0.0
+     ],
+     "now": [
+      0.967741935483871,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.997997997997998,
+      0.001001001001001001
+     ],
+     "now": [
+      0.997997997997998,
+      0.001001001001001001
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.7639620653319283,
+      0.026343519494204427
+     ],
+     "now": [
+      0.7639620653319283,
+      0.026343519494204427
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE137310",
+   "rows": "by chance",
+   "seed": 32700,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9959919839679359,
+      0.0
+     ],
+     "now": [
+      0.9959919839679359,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9617321248741189,
+      0.00906344410876133
+     ],
+     "now": [
+      0.9617321248741189,
+      0.00906344410876133
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9858870967741935,
+      0.0010080645161290322
+     ],
+     "now": [
+      0.9858870967741935,
+      0.0010080645161290322
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.848421052631579,
+      0.010526315789473684
+     ],
+     "now": [
+      0.848421052631579,
+      0.010526315789473684
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE118683",
+   "rows": "most varying",
+   "seed": 32800,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9959919839679359,
+      0.002004008016032064
+     ],
+     "now": [
+      0.9959919839679359,
+      0.002004008016032064
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.973816717019134,
+      0.004028197381671702
+     ],
+     "now": [
+      0.973816717019134,
+      0.004028197381671702
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9828801611278952,
+      0.006042296072507553
+     ],
+     "now": [
+      0.9828801611278952,
+      0.006042296072507553
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.9859013091641491,
+      0.004028197381671702
+     ],
+     "now": [
+      0.9859013091641491,
+      0.004028197381671702
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE118683",
+   "rows": "most varying",
+   "seed": 32801,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9969909729187563,
+      0.0
+     ],
+     "now": [
+      0.9969909729187563,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.959718026183283,
+      0.011077542799597181
+     ],
+     "now": [
+      0.959718026183283,
+      0.011077542799597181
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9667338709677419,
+      0.004032258064516129
+     ],
+     "now": [
+      0.9667338709677419,
+      0.004032258064516129
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.9494949494949495,
+      0.005050505050505051
+     ],
+     "now": [
+      0.9494949494949495,
+      0.005050505050505051
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE118683",
+   "rows": "by chance",
+   "seed": 32800,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.995987963891675,
+      0.0010030090270812437
+     ],
+     "now": [
+      0.995987963891675,
+      0.0010030090270812437
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.967741935483871,
+      0.004032258064516129
+     ],
+     "now": [
+      0.967741935483871,
+      0.004032258064516129
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.997997997997998,
+      0.001001001001001001
+     ],
+     "now": [
+      0.997997997997998,
+      0.001001001001001001
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.960325534079349,
+      0.009155645981688708
+     ],
+     "now": [
+      0.960325534079349,
+      0.009155645981688708
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE114915",
+   "rows": "most varying",
+   "seed": 32900,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.995995995995996,
+      0.001001001001001001
+     ],
+     "now": [
+      0.995995995995996,
+      0.001001001001001001
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9778225806451613,
+      0.007056451612903226
+     ],
+     "now": [
+      0.9778225806451613,
+      0.007056451612903226
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9879275653923542,
+      0.002012072434607646
+     ],
+     "now": [
+      0.9879275653923542,
+      0.002012072434607646
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.9439918533604889,
+      0.007128309572301426
+     ],
+     "now": [
+      0.9439918533604889,
+      0.007128309572301426
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE114915",
+   "rows": "most varying",
+   "seed": 32901,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.996993987975952,
+      0.001002004008016032
+     ],
+     "now": [
+      0.996993987975952,
+      0.001002004008016032
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9728370221327968,
+      0.001006036217303823
+     ],
+     "now": [
+      0.9728370221327968,
+      0.001006036217303823
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9929789368104313,
+      0.0010030090270812437
+     ],
+     "now": [
+      0.9929789368104313,
+      0.0010030090270812437
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.9559877175025588,
+      0.012282497441146366
+     ],
+     "now": [
+      0.9559877175025588,
+      0.012282497441146366
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE114915",
+   "rows": "by chance",
+   "seed": 32900,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.998998998998999,
+      0.0
+     ],
+     "now": [
+      0.998998998998999,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9738955823293173,
+      0.001004016064257028
+     ],
+     "now": [
+      0.9738955823293173,
+      0.001004016064257028
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9949899799599199,
+      0.0
+     ],
+     "now": [
+      0.9949899799599199,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.9356486210418795,
+      0.011235955056179775
+     ],
+     "now": [
+      0.9356486210418795,
+      0.011235955056179775
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE65576",
+   "rows": "most varying",
+   "seed": 33000,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.99,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.984984984984985,
+      0.009009009009009009
+     ],
+     "now": [
+      0.984984984984985,
+      0.003003003003003003
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.8034274193548387,
+      0.04133064516129032
+     ],
+     "now": [
+      0.8014112903225806,
+      0.04133064516129032
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.996996996996997,
+      0.0
+     ],
+     "now": [
+      0.995995995995996,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.974,
+      0.0
+     ],
+     "now": [
+      0.974,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE65576",
+   "rows": "most varying",
+   "seed": 33001,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.99,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9949849548645938,
+      0.0010030090270812437
+     ],
+     "now": [
+      0.995987963891675,
+      0.0010030090270812437
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9104627766599598,
+      0.03722334004024145
+     ],
+     "now": [
+      0.9215291750503019,
+      0.05030181086519115
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9163306451612904,
+      0.009072580645161291
+     ],
+     "now": [
+      0.938508064516129,
+      0.011088709677419355
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.974,
+      0.0
+     ],
+     "now": [
+      0.974,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE65576",
+   "rows": "by chance",
+   "seed": 33000,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.996993987975952,
+      0.001002004008016032
+     ],
+     "now": [
+      0.996993987975952,
+      0.001002004008016032
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9485887096774194,
+      0.011088709677419355
+     ],
+     "now": [
+      0.9485887096774194,
+      0.011088709677419355
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.996996996996997,
+      0.001001001001001001
+     ],
+     "now": [
+      0.996996996996997,
+      0.001001001001001001
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.8912820512820513,
+      0.012307692307692308
+     ],
+     "now": [
+      0.8912820512820513,
+      0.012307692307692308
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE58399",
+   "rows": "most varying",
+   "seed": 33100,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.935,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9298597194388778,
+      0.0
+     ],
+     "now": [
+      0.9298597194388778,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.4959758551307847,
+      0.0
+     ],
+     "now": [
+      0.4014084507042254,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9319319319319319,
+      0.001001001001001001
+     ],
+     "now": [
+      0.928928928928929,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.741,
+      0.0
+     ],
+     "now": [
+      0.739,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE58399",
+   "rows": "most varying",
+   "seed": 33101,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.935,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9438877755511023,
+      0.0
+     ],
+     "now": [
+      0.9298597194388778,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.8026183282980867,
+      0.025176233635448138
+     ],
+     "now": [
+      0.7945619335347432,
+      0.026183282980866064
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.8966900702106319,
+      0.0
+     ],
+     "now": [
+      0.9027081243731193,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.741,
+      0.0
+     ],
+     "now": [
+      0.739,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE58399",
+   "rows": "by chance",
+   "seed": 33100,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9879638916750251,
+      0.0
+     ],
+     "now": [
+      0.9879638916750251,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9848942598187311,
+      0.0
+     ],
+     "now": [
+      0.9848942598187311,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.9848942598187311,
+      0.007049345417925478
+     ],
+     "now": [
+      0.9848942598187311,
+      0.007049345417925478
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.848643006263048,
+      0.026096033402922755
+     ],
+     "now": [
+      0.848643006263048,
+      0.026096033402922755
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE14581",
+   "rows": "most varying",
+   "seed": 33200,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.996993987975952,
+      0.0
+     ],
+     "now": [
+      0.996993987975952,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9375,
+      0.009072580645161291
+     ],
+     "now": [
+      0.9375,
+      0.009072580645161291
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.959758551307847,
+      0.011066398390342052
+     ],
+     "now": [
+      0.959758551307847,
+      0.011066398390342052
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.5726405090137858,
+      0.036055143160127257
+     ],
+     "now": [
+      0.5726405090137858,
+      0.036055143160127257
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.999,
+      0.0
+     ],
+     "now": [
+      0.999,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE14581",
+   "rows": "most varying",
+   "seed": 33201,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.9979959919839679,
+      0.0
+     ],
+     "now": [
+      0.9979959919839679,
+      0.0
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9346076458752515,
+      0.01710261569416499
+     ],
+     "now": [
+      0.9346076458752515,
+      0.01710261569416499
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      0.997997997997998,
+      0.0
+     ],
+     "now": [
+      0.997997997997998,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      0.999,
+      0.0
+     ],
+     "now": [
+      0.999,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "group": "check",
+   "table": "GSE14581",
+   "rows": "by chance",
+   "seed": 33200,
+   "runs": [
+    {
+     "kind": "none",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "slip",
+     "before": [
+      0.994994994994995,
+      0.003003003003003003
+     ],
+     "now": [
+      0.994994994994995,
+      0.003003003003003003
+     ]
+    },
+    {
+     "kind": "slips on both sides",
+     "before": [
+      0.9809045226130654,
+      0.006030150753768844
+     ],
+     "now": [
+      0.9809045226130654,
+      0.006030150753768844
+     ]
+    },
+    {
+     "kind": "resort",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "resort, many names lost",
+     "before": [
+      0.7933618843683083,
+      0.019271948608137045
+     ],
+     "now": [
+      0.7933618843683083,
+      0.019271948608137045
+     ]
+    },
+    {
+     "kind": "moved block",
+     "before": [
+      1.0,
+      0.0
+     ],
+     "now": [
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "kind": "random",
+     "before": [
+      0.0,
+      0.0
+     ],
+     "now": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "whole": [
+  {
+   "table": "GSE40904",
+   "kind": "none",
+   "same_names": true,
+   "before": [
+    0.9992135345221765,
+    0.0
+   ],
+   "now": [
+    0.9992135345221765,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE40904",
+   "kind": "slip",
+   "same_names": true,
+   "before": [
+    0.9989940005853087,
+    0.0
+   ],
+   "now": [
+    0.9989940005853087,
+    0.0
+   ]
+  },
+  {
+   "table": "GSE104291",
+   "kind": "none",
+   "same_names": true,
+   "before": [
+    0.9579149519890261,
+    0.0003657978966620942
+   ],
+   "now": [
+    0.9579149519890261,
+    0.0003657978966620942
+   ]
+  },
+  {
+   "table": "GSE104291",
+   "kind": "slip",
+   "same_names": true,
+   "before": [
+    0.9948421553206277,
+    3.6580458718952335e-05
+   ],
+   "now": [
+    0.9948421553206277,
+    3.6580458718952335e-05
+   ]
+  },
+  {
+   "table": "GSE43378",
+   "kind": "none",
+   "same_names": true,
+   "before": [
+    0.9653040695016004,
+    0.000951074531321445
+   ],
+   "now": [
+    0.9653040695016004,
+    0.000951074531321445
+   ]
+  },
+  {
+   "table": "GSE43378",
+   "kind": "slip",
+   "same_names": true,
+   "before": [
+    0.9532867542158978,
+    0.0004938361927058566
+   ],
+   "now": [
+    0.9532867542158978,
+    0.0004938361927058566
+   ]
+  },
+  {
+   "table": "GSE35493",
+   "kind": "none",
+   "same_names": true,
+   "before": [
+    0.6428649815268683,
+    0.04409774298569704
+   ],
+   "now": [
+    0.6428649815268683,
+    0.04409774298569704
+   ]
+  },
+  {
+   "table": "GSE35493",
+   "kind": "slip",
+   "same_names": true,
+   "before": [
+    0.6388578954107297,
+    0.03305225805271533
+   ],
+   "now": [
+    0.6388578954107297,
+    0.03305225805271533
+   ]
+  }
+ ]
+}

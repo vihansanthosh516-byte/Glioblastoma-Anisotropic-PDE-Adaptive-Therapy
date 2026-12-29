@@ -15,3 +15,4 @@ output/rowfix_small_whole_tables_2026-12-28.json -filter -diff -merge text
 output/rowfix_test4_2026-12-29.json -filter -diff -merge text
 output/rowfix_test4_used_tables_2026-12-29.json -filter -diff -merge text
 output/rowfix_keep_2026-12-29.json -filter -diff -merge text
+output/rowfix_weak_2026-12-29.json -filter -diff -merge text

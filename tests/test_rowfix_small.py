@@ -48,3 +48,16 @@ def test_a_piece_with_little_evidence_loses_its_names(seed):
         fit, chance = W.pieces(names, np.zeros(n, int), O, [(0, 0)], true, known, F, np.array([1.]))
         out.append(((fit[300:340] > 2 * chance).any(), (fit[:300] > 2 * chance).all()))
     assert out[0] == (False, True) and not out[1][0]
+
+
+@pytest.mark.parametrize("seed", [0, 1, 2])
+def test_names_stay_if_only_the_levels_help(seed):
+    """no partner genes move together here, so the second pass has nothing to add and must not throw away what the levels showed"""
+    rng = np.random.default_rng(seed)
+    base, names = rng.standard_normal(1000), [f"p{i:05d}" for i in range(1000)]
+    lab = lambda: (8 + .67 * base + .74 * rng.standard_normal(1000))[:, None] + .5 * rng.standard_normal((1000, 40))
+    X, R = lab(), lab()
+    got = W.repair(X, names, R, names, sure=.8)["name"]
+    assert np.mean([g == t for g, t in zip(got, names)]) > .9
+    got = W.repair(X[rng.permutation(1000)], names, R, names, sure=.8)["name"]
+    assert sum(g is not None for g in got) == 0
