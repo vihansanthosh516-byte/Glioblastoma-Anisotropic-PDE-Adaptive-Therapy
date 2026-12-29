@@ -62,3 +62,20 @@ The runner refuses to overwrite its result file. No rerun or retune after the ru
 - [ ] Run `lock` on the PC, where the A23 cache with R, CNVkit, CopyKAT and RCANE lives. The rivals need it.
 - [ ] Commit and push the manifest hash, the runner hash and this file as `_LOCKED`.
 - [ ] Get Vihan's go-ahead for the one run.
+
+## Amendment 1 (2026-12-28 local, approved by Vihan 2026-12-29 03:53 UTC, before any TCGA test file was downloaded or opened)
+The A23 cache was lost from the Windows Temp folder and rebuilt. 83 of its 84 pinned files match. `mixtools/libs/x64/mixtools.dll` does not: CRAN rebuilt the mixtools 2.0.0.1 Windows binary on 2026-12-26, and the A23 build was not found on the CRAN mirrors that answered or in dated Posit snapshots.
+
+- A23 SHA-256: `ba07908d9b1f330b3eb6f06969ed05de626be2f6d8219d4454e27b2480638078`
+- Accepted SHA-256: `bae8360d9a4d476780dc85e10f15aa4868159f7bd8d5bd9fcdfd52abd3083076`
+
+Only this expected hash changes, in `src/trackA_a23_copy.py` and `src/trackA_tcga_transfer.py`. The model, cutoff, endpoint, cohort and pass rule are unchanged. The primary rule does not use the file. Only the CopyKAT rival loads it, and the frozen apply step does not call it. A repeat of the A23 artificial-data CopyKAT fixture, which does call it, gave the same two scores at all 12 saved digits.
+
+**Weak point.** One artificial test does not prove the two binaries are equivalent. Print this amendment beside the result.
+
+## Amendment 2 (2026-12-28 local, approved by Vihan, before any TCGA test file was downloaded or opened)
+GDC lists no `workflow_version` for any of the 172 ASCAT3 files. The frozen grading code (`stratified` in `src/trackA_a23_metrics.py`) crashes on an empty value, which would have happened after the cohort was opened. `src/trackA_tcga_transfer.py` now passes the text "none" where the value is empty. The field is used only in the workflow-stratified sensitivity check, so the DNA side forms one stratum. The model, cutoff, endpoint, cohort and pass rule are unchanged.
+
+The full `once` step was rehearsed in a scratch copy with 64 artificial patients and git disabled. It completed. That shows the code runs and says nothing about the real result.
+
+**Not implemented.** The descriptive sensitivity analysis on known pretreatment status is not in the runner, and the manifest has no field for it. Report it as not done.

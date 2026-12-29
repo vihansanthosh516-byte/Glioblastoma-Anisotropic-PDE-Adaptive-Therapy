@@ -24,7 +24,7 @@ def run(cache, rscript, job, dest, *paths):
         require(sha256((cache/f"copykat-{REV}"/name).read_bytes()).hexdigest() == digest, "Wrong CopyKAT "+name)
     for filename,expected in [
         ("mixtools-src.tar.gz","9aa341d85e418d481105da267f92a3def4504f7c143583617770c5d6aa8c97c1"),
-        ("mixtools/libs/x64/mixtools.dll","ba07908d9b1f330b3eb6f06969ed05de626be2f6d8219d4454e27b2480638078")]:
+        ("mixtools/libs/x64/mixtools.dll","bae8360d9a4d476780dc85e10f15aa4868159f7bd8d5bd9fcdfd52abd3083076")]:
         require(sha256((cache/filename).read_bytes()).hexdigest()==expected,"Mixture component drift")
     start = time.monotonic()
     cmd = [rscript,"--vanilla","-",cache,job,dest,*paths]

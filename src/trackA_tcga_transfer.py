@@ -32,6 +32,8 @@ MANIFEST = ROOT / "output/trackA_tcga_manifest.json"
 PROTOCOL = ROOT / "paper/trackA_tcga_transfer_prereg_LOCKED_2026-12-28.md"
 A23_LOCK = ROOT / "output/trackA_a23_release/lock.json"
 A23_LOCK_SHA = "9a739cf886c418a83123ca9e68a5b723ffad292d327d927377baf8665e761ee1"
+# Amendment 1 in PROTOCOL: CRAN rebuilt this binary; the A23 build is no longer obtainable.
+AMENDED = {"mixtools/libs/x64/mixtools.dll": "bae8360d9a4d476780dc85e10f15aa4868159f7bd8d5bd9fcdfd52abd3083076"}
 ENDPOINT = "GDC ASCAT3 (SNP6) GRCh38 CDKN2A gene row. Whole gene min=copy_number=max=0. Mixed excluded."
 
 
@@ -117,6 +119,7 @@ def lockdata(cache, rscript):
     require(PROTOCOL.exists(), "Rename the draft to _LOCKED first")
     require(json.loads(PREFLIGHT.read_text())["pass"], "Format preflight failed")
     for name, h in a23["cache_sha256"].items():
+        h = AMENDED.get(name, h)
         require((cache / name).is_file() and digest(cache / name) == h, "Rival tool file differs from A23: " + name)
     sources = sorted((ROOT / "src").glob("trackA_a23_*.py")) + sorted((ROOT / "src").glob("trackA_a23_*.R"))
     sources += [ROOT / "src/trackA_tcga_transfer.py", ROOT / "src/trackA_tcga_manifest.py"]
@@ -125,7 +128,7 @@ def lockdata(cache, rscript):
                 manifest_sha256=json.loads(MANIFEST.read_text())["manifest_sha256"], pairs=len(rows()),
                 rule="Frozen A23-R primary rule, unchanged. No refit, recalibration or new cutoff. One run.",
                 endpoint=ENDPOINT, runtime=environment(cache, rscript),
-                sha256={rel(p): digest(p) for p in files}, a23_cache_sha256=a23["cache_sha256"])
+                sha256={rel(p): digest(p) for p in files}, a23_cache_sha256={**a23["cache_sha256"], **AMENDED})
 
 
 def check(cache, rscript):
@@ -191,7 +194,7 @@ def once(cache, rscript, commit, branch, rs, folder):
         if len(y) < 50 or min(np.bincount(y, minlength=2)) < 15:
             data.update(primary_pass=False, stop="Not evaluable: fewer than 50 cases or 15 per class")
         else:
-            data.update(assess(y, {k: p[pos] for k, p in scores.items()}, groups, [rs[i] for i in ix], policy))
+            data.update(assess(y, {k: p[pos] for k, p in scores.items()}, groups, [{k: {"workflow_version": rs[i][k]["workflow_version"] or "none"} for k in ("rna", "dna")} for i in ix], policy))
             referred = scores[policy["winner"]] >= policy["primary_cut"]
             extra = np.setdiff1d(np.arange(len(rna_ix)), pos)
             data["all_rna_workload"] = dict(usable=len(rna_ix), referred=int(referred.sum()),
