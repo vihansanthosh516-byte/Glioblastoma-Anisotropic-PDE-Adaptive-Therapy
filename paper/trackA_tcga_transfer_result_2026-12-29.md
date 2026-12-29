@@ -33,13 +33,15 @@ The primary rule is `constrained`. RCANE is unfair here because it was trained o
 ## Calibration
 The scores are too extreme. In the lowest bin, the mean prediction was 0.019 and 0.067 of patients had loss (60 patients). In the top bin, the mean prediction was 0.965 and 0.871 had loss (85 patients). Weighted absolute gap 0.090 ([aggregate.json](../output/trackA_tcga_transfer/aggregate.json), `methods.constrained.calibration`). This matches the over-prediction seen on CPTAC.
 
+Logistic recalibration on logit(score), using the estimator from `src/trackA_cdkn2a_handoff.py`: intercept -0.03 (Wald 95% -0.49 to 0.43), slope 0.46 (0.32 to 0.61). This was computed after the run from the saved predictions on the PC. It is not in aggregate.json, and no script or output file for it is committed.
+
 ## Exploratory clue (post hoc, untested)
 Misses were concentrated by RNA workflow build. Build `5d8c131bb`: 19 of 32 losses found (n 59). Build `9aaeecd`: 56 of 59 found (n 113) (`stratified_sensitivity`). This was noticed after the result and needs fresh data to test.
 
 ## Weak points
 1. **Reference changed.** DNA truth here is ASCAT3 on SNP6 arrays, not AscatNGS WGS as in A23. Part of the miss could come from the reference.
 2. **Not untouched for CDKN2A.** Other tracks had already looked at TCGA CDKN2A DNA, and at single-gene RNA vs WGS. The rule was frozen before that and nothing in it changed.
-3. **Amendments before opening.** Amendment 1 rebuilt `mixtools.dll` (CopyKAT rival only; Vihan approved it in this thread, 2026-12-29 03:53 UTC). Amendment 2 writes "none" for the blank DNA workflow version, which feeds only the stratified table. I can't find Vihan's typed yes for Amendment 2 in the project thread. His last message before the run was "continue" (04:00 UTC), sent before Amendment 2 was proposed. Neither amendment touches the primary rule.
+3. **Amendments before opening.** Amendment 1 rebuilt `mixtools.dll` (CopyKAT rival only; Vihan approved it in this thread, 2026-12-29 03:53 UTC). Amendment 2 writes "none" for the blank DNA workflow version, which feeds only the stratified table. Vihan approved it before the lock by typing "ok" in the session on the PC, in direct reply to the question that proposed the fix and the run (about 04:00 to 04:03 UTC). That reply is not in the project thread, so an earlier version of this note listed it as missing. Neither amendment touches the primary rule.
 4. **Not done.** The planned sensitivity check on patients with known pretreatment status was not run, because the runner has no field for it.
 5. **Stale text.** The `limits` line in aggregate.json ("One operational WGS call. Same CPTAC/GDC program.") was carried over from A23 and is wrong for TCGA.
 6. **Not a new method.** The uniqueness rule is not met.
