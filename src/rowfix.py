@@ -13,6 +13,8 @@ from scipy.stats import norm
 
 Z = lambda a, ax=-1: (a - a.mean(ax, keepdims=True)) / (a.std(ax, keepdims=True) + 1e-9)
 nscore = lambda m: norm.ppf((np.argsort(np.argsort(m)) + .5) / len(m))
+JOINT = True
+LOW = float(np.log(.05))  # some genes differ between two labs: one row cannot count more than this against its place
 PULL = 25  # few rows with weak levels: how strongly the learned weights are held near the simple level clue
 FULL = ("level", "spread", "partners")
 
@@ -107,7 +109,7 @@ def bands(x, y, O, wins=(400, 150), band=200, most=16):
 
 
 @nb.njit(fastmath=True, cache=True)
-def _emit(t, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, N, E):
+def _emit(t, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, low, N, E):
     k = P.shape[1]
     for q in range(len(cen)):
         for d in range(w):
@@ -129,7 +131,7 @@ def _emit(t, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, N, E):
                 for i in range(k):
                     c += P[t, i] * Q[n, i]
                 e += b[7] * c + b[8] * c * max(sx[t], -1.) + b[9] * c * abs(c)
-            E[s] = np.exp(min(max(e, -12.), 12.))
+            E[s] = np.exp(min(max(e, low), 12.))
     N[-1], E[-1] = -1, 1.
 
 
@@ -157,7 +159,7 @@ def _step(f, out, B, w, slip, hop, jump):
 
 
 @nb.njit(fastmath=True, cache=True)
-def _walk(n, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, slip, hop, jump, block):
+def _walk(n, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, low, slip, hop, jump, block):
     B = len(cen)
     K = B * w + 1
     nk = (n + block - 1) // block
@@ -166,7 +168,7 @@ def _walk(n, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, slip, hop, jump,
     for t in range(n):
         if t % block == 0:
             keep[t // block] = f
-        _emit(t, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, N, E)
+        _emit(t, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, low, N, E)
         _step(f, g, B, w, slip[t], hop, jump)
         s = 0.
         for i in range(K):
@@ -181,7 +183,7 @@ def _walk(n, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, slip, hop, jump,
         a, z = c * block, min(n, (c + 1) * block)
         f[:] = keep[c]
         for t in range(a, z):
-            _emit(t, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, NN[t - a], EE[t - a])
+            _emit(t, OO, olen, cen, w, h, x, y, sx, sy, known, P, Q, b, low, NN[t - a], EE[t - a])
             _step(f, g, B, w, slip[t], hop, jump)
             s = 0.
             for i in range(K):
@@ -238,6 +240,32 @@ def newton(F, l, w, b, to=0., pull=1e-2):
     return b
 
 
+def directions(X, R, x, y, sx, sy, row, nam, est, most=100):
+    """canonical correlation over the genes: the mixes of samples of table X and of table R that agree best on the sure pairs (row, nam).
+    est: other sure pairs, on which the agreement of each direction is measured. Returns P, Q so that P[i] @ Q[j] is the log odds that row i
+    belongs to name j, if both sides are normal: sum of -log(1-r^2)/2 + (2 r p q - r^2 (p^2 + q^2)) / (2 (1 - r^2))"""
+    def side(M, m, sm):
+        z = Z(M).astype(float)
+        if z.shape[1] > most:
+            z = z @ np.linalg.eigh(z.T @ z)[1][:, -most:]
+        return np.c_[z, z * sm[:, None], m, sm, m ** 2, sm ** 2, m * sm]
+    A, C = side(X, x, sx), side(R, y[:len(R)], sy[:len(R)])  # y also has places for names that R does not have
+    A, C = A - A[row].mean(0), C - C[nam].mean(0)
+    def white(M):
+        c = M.T @ M / len(M)
+        v, U = np.linalg.eigh(c + 1e-3 * np.trace(c) / len(c) * np.eye(len(c)))
+        return U / np.sqrt(v) @ U.T
+    a, c = white(A[row]), white(C[nam])
+    U, _, V = np.linalg.svd(a @ (A[row].T @ C[nam] / len(row)) @ c, full_matrices=False)
+    p, q = A @ (a @ U), C @ (c @ V.T)
+    p, q = [(m - m[i].mean(0)) / (m[i].std(0) + 1e-9) for m, i in ((p, est[0]), (q, est[1]))]
+    g = np.clip((p[est[0]] * q[est[1]]).mean(0), 0, .99)
+    p, q, g = p[:, g > .02], q[:, g > .02], g[g > .02]
+    w, h, one = g / (1 - g ** 2), g ** 2 / (2 * (1 - g ** 2)), lambda m: np.ones(len(m))
+    return (np.c_[p * np.sqrt(w), -(p ** 2) @ h - .5 * np.log(1 - g ** 2).sum(), one(p)].astype("f4"),
+            np.c_[q * np.sqrt(w), one(q), -(q ** 2) @ h].astype("f4"))
+
+
 def evidence(X, R, x, y, sx, sy, row, nam, use=FULL, anchors=1500, k=40, seed=0, start=None):
     """learn from sure pairs (row, nam) how much level, spread and partners say about a right pair. Returns weights, partner profiles and the AUC on held-out sure pairs."""
     rng = np.random.default_rng(seed)
@@ -247,7 +275,10 @@ def evidence(X, R, x, y, sx, sy, row, nam, use=FULL, anchors=1500, k=40, seed=0,
         held, learn = np.split(rng.permutation(len(row)), [len(row) // 4])
     P, Q = np.zeros((len(X), 0), "f4"), np.zeros((len(R), 0), "f4")
     a = np.array([], int)
-    if "partners" in use and min(X.shape[1], R.shape[1]) >= 8:
+    if "partners" in use and min(X.shape[1], R.shape[1]) >= 8 and len(row) >= 1000 and JOINT:
+        a, o = np.split(rng.permutation(len(row)), [len(row) // 2])  # one half for the directions, the other half for everything that is learned from them
+        P, Q = directions(X, R, x, y, sx, sy, row[a], nam[a], (row[o], nam[o]))
+    elif "partners" in use and min(X.shape[1], R.shape[1]) >= 8:
         a = rng.permutation(learn[np.argsort(-(sx[row] + sy[nam])[learn])][:min(3 * anchors, len(learn) // 2)])[:anchors]
         f = lambda M, i: Z((Z(M) @ Z(M[i]).T) / M.shape[1]).astype("f4")
         P, Q = f(X, row[a]), f(R, nam[a])
@@ -349,6 +380,32 @@ def pieces(name, bd, O, B, given, known, F, b, fake=3, seed=0, step=0):
     return D, float(np.median(top)) if top else 0.
 
 
+def refill(name, bd, O, B, known, F, b, skip, low):
+    """a stretch without names gets them back if the named rows on both sides have the same shift, the names in between are free,
+    and the rows of the stretch together clearly fit these names (more than twice the log of the number of places a stretch can go to)"""
+    name, back, used = name.copy(), np.zeros(len(name), bool), np.zeros(max(len(known), name.max() + 1), bool)
+    used[name[name >= 0]] = True
+    place = [np.zeros(len(known), int) for _ in B]
+    for t, (o, _) in zip(place, B):
+        t[O[o]] = np.arange(len(O[o]))
+    r = np.where(name >= 0)[0]
+    if not len(r):
+        return name, back
+    for u, v in zip(np.r_[-1, r], np.r_[r, len(name)]):
+        a, z = u if u >= 0 else v, v if v < len(name) else u  # at the ends of the table only one side has names
+        q = bd[a]
+        d = place[q][name[a]] - a
+        if v - u < 10 or q != bd[z] or q in skip or d != place[q][name[z]] - z:
+            continue
+        i, o = np.arange(u + 1, v), O[B[q][0]]
+        i = i[(i + d >= 0) & (i + d < len(o))]
+        m = o[i + d]
+        i, m = i[known[m]], m[known[m]]
+        if len(i) and not used[m].any() and np.maximum(F(i, m) @ b, low).sum() > 2 * np.log(401 * len(name)):
+            name[i], back[i], used[m] = m, True, True
+    return name, back
+
+
 def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.002, hop=3e-4, jump=2e-5, say=False, symbol=None, most_slip=.01, trust=2.):
     """X: table with doubtful names. R, rnames: correct table of the same platform.
     symbol: probe name -> gene symbol, if the table may have been sorted by gene (see by_symbol).
@@ -392,11 +449,11 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
     for o, c in B:
         for u, v in blocks.get(o, []):
             loose[max(u - c - band, 0):max(v - c + band, 0)] = True
-    weak = False
+    weak, low = False, -12. if mine.mean() <= .5 else LOW  # small tables did better without the limit
     for p in range(passes):
         m = max(len(O[o]) for o, _ in B)
         OO = np.array([np.concatenate([O[o], np.zeros(m - len(O[o]), int)]) for o, _ in B])
-        walk = lambda w, v: _walk(len(X), OO, np.array([len(O[o]) for o, _ in B]), np.array([q for _, q in B]), 2 * band + 1, band, v, y, sx, sy, known, P, Q, w, np.where(loose, max(slip, .1), slip), hop, jump, 1000)
+        walk = lambda w, v: _walk(len(X), OO, np.array([len(O[o]) for o, _ in B]), np.array([q for _, q in B]), 2 * band + 1, band, v, y, sx, sy, known, P, Q, w, low, np.where(loose, max(slip, .1), slip), hop, jump, 1000)
         name, prob, bd, place = walk(b, x)
         named = lambda n, q: float(((n >= 0) & (q >= sure)).mean())
         if p == 0 and named(name, prob) < .5:  # maybe the levels agree less than usual (for example if only some genes were kept): learn how much
@@ -448,4 +505,6 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
     if ok.any():  # a few weak rows in a line can fit a wrong shift by chance
         fit, chance = pieces(np.where(ok, name, -1), bd, O, B, given, known, F, b, step=0 if mine.mean() <= .5 else 10)  # whole tables can hold hundreds of small slips, which are too short to be judged one by one
         ok &= fit > trust * chance
+    name, back = refill(np.where(ok, name, -1), np.where(ok, bd, -1), O, B, known, F, b, [i for i, (o, _) in enumerate(B) if o in more], low)
+    ok, prob, fit = ok | back, np.where(back, np.maximum(prob, sure), prob), np.where(back, np.inf, fit)
     return dict(first=first, name=[alln[q] if o else None for q, o in zip(name, ok)], prob=prob, agree=float((name[ok] == given[ok]).mean()) if ok.any() else np.nan, evidence=auc, shifts=B, strangers=strangers, fit=fit, chance=chance)
