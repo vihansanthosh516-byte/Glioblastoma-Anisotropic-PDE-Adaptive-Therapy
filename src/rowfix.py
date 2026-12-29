@@ -319,7 +319,7 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
     given = np.array([at[k] for k in names])
     mine = np.zeros(len(alln), bool)
     mine[given] = True
-    use_scale = mine[:len(rnames)] if mine[:len(rnames)].sum() > 1000 else np.ones(len(rnames), bool)
+    use_scale = mine[:len(rnames)] if mine[:len(rnames)].sum() >= 200 else np.ones(len(rnames), bool)
     pad = lambda v: np.concatenate([v, np.zeros(len(extra))])
     def scale(v):  # normal score among the probes that this table has
         s = np.sort(v[use_scale])
@@ -327,7 +327,7 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
     x, sx, y, sy = nscore(X.mean(1)), nscore(X.std(1)), scale(R.mean(1)), scale(R.std(1))
     O = {k: np.array([at[q] for q in o]) for k, o in orders(names).items()}
     O |= {k: np.array([at[q] for q in o if q in at]) for k, o in more.items()}  # orders by another column, for example by gene symbol (see by_symbol)
-    if mine.mean() < .999:
+    if .5 < mine.mean() < .999:  # a small part of the genes never stands in the order of the whole list
         O |= {"all " + k: np.array([at[q] for q in o]) for k, o in orders(rnames).items()}
     B = bands(x, y, O, band=band)
     none = dict(first=[None] * len(X), name=[None] * len(X), prob=np.zeros(len(X)), agree=np.nan, evidence=np.nan, shifts=[])
