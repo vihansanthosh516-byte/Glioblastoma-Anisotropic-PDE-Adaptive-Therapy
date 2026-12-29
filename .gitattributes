@@ -16,3 +16,5 @@ output/rowfix_test4_2026-12-29.json -filter -diff -merge text
 output/rowfix_test4_used_tables_2026-12-29.json -filter -diff -merge text
 output/rowfix_keep_2026-12-29.json -filter -diff -merge text
 output/rowfix_weak_2026-12-29.json -filter -diff -merge text
+output/rowfix_keep_whole_2026-12-29.json -filter -diff -merge text
+output/rowfix_keep_whole_first_try_2026-12-29.json -filter -diff -merge text

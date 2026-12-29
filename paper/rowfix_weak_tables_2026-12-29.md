@@ -35,5 +35,5 @@ Built on 13 tables, checked afterwards on 10 others. New made-up mistakes for bo
 2. Runs with more than 5% wrong names: 2 before and 5 now on the tables it was built on, 1 before and 2 now on the check tables.
 3. GSE35493 still gets no names in any of its 12 runs, GSE104291 in 8 and GSE100935 in 6. In GSE35493 the levels agree very weakly (correlation 0.17 in one draw), so there may be too little to work with.
 4. The strength 25 was chosen on the tables it was built on.
-5. The whole table of GSE35493 still gets 4.4% wrong names although it has no mistake. That problem is older than this change and is not solved.
+5. The whole table of GSE35493 still gets 4.4% wrong names although it has no mistake. That problem is older than this change. A later change lowers it to 0.7% (`paper/rowfix_whole_tables_2026-12-29.md`).
 6. Holding weights near a starting value is a standard method. We do not claim that it is new.

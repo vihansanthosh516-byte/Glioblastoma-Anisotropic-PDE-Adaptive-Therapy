@@ -308,9 +308,9 @@ def alone(F, F0, rounds=30):
     return w, float(1 - w.mean())
 
 
-def pieces(name, bd, O, B, given, known, F, b, fake=3, seed=0):
+def pieces(name, bd, O, B, given, known, F, b, fake=3, seed=0, step=0):
     """Each piece of rows with one shift must fit better than the names next to it (the shift of the piece before, of the piece after, the given names),
-    and by more than chance can do. Chance: the best that wrong shifts reach anywhere in this table against the names found.
+    and by more than chance can do. Pieces next to each other whose shifts differ by at most `step` rows are judged together. Chance: the best that wrong shifts reach anywhere in this table against the names found.
     Returns for each row the evidence of its piece, and the largest evidence that sets of wrong shifts reached (middle of `fake` sets)."""
     n, place = len(name), {}
     for q, (o, _) in enumerate(B):
@@ -325,16 +325,23 @@ def pieces(name, bd, O, B, given, known, F, b, fake=3, seed=0):
     at = lambda r, q, d: np.where((r + d >= 0) & (r + d < len(O[B[q][0]])), O[B[q][0]][np.clip(r + d, 0, len(O[B[q][0]]) - 1)], -1)
     own, D = say(rows, name[rows]), np.full(n, np.inf)
     P = [(cut[i], cut[i + 1], bd[rows[cut[i]]], off[cut[i]]) for i in range(len(cut) - 1)] if len(rows) else []
-    for i, (u, v, q, d) in enumerate(P):
-        r, best = rows[u:v], np.inf
-        for m in [given[r]] + [at(r, P[j][2], P[j][3]) for j in (i - 1, i + 1) if 0 <= j < len(P)]:
+    G = []  # groups of pieces: first and last piece
+    for i in range(len(P)):
+        if G and P[i][2] == P[i - 1][2] and abs(P[i][3] - P[i - 1][3]) <= step:
+            G[-1][1] = i
+        else:
+            G.append([i, i])
+    for i, j in G:
+        u, v, best = P[i][0], P[j][1], np.inf
+        r = rows[u:v]
+        for m in [given[r]] + [at(r, P[h][2], P[h][3]) for h in (i - 1, j + 1) if 0 <= h < len(P)]:
             if (m != name[r]).mean() > .5:
                 best = min(best, (own[u:v] - say(r, m)).sum())
         D[r] = best
     rng, top = np.random.default_rng(seed), []
     for _ in range(fake if P else 0):
         m = 0.
-        for d in rng.choice(np.r_[-600:-200, 201:601], 401, replace=False):
+        for d in rng.choice(np.r_[-600:-200, 201:601], 401 if n <= 5000 else 40, replace=False):  # whole tables: fewer shifts, to save time
             e = np.concatenate([say(rows[u:v], at(rows[u:v], q, dd + d)) for u, v, q, dd in P]) - own
             c = np.cumsum(e)
             m = max(m, float((c - np.minimum.accumulate(np.r_[0., c[:-1]])).max()))
@@ -345,7 +352,7 @@ def pieces(name, bd, O, B, given, known, F, b, fake=3, seed=0):
 def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.002, hop=3e-4, jump=2e-5, say=False, symbol=None, most_slip=.01, trust=2.):
     """X: table with doubtful names. R, rnames: correct table of the same platform.
     symbol: probe name -> gene symbol, if the table may have been sorted by gene (see by_symbol).
-    trust: in a small table each piece of rows must fit this many times better than chance, against the given names and the names next to it.
+    trust: each piece of rows must fit this many times better than chance, against the given names and the names next to it.
     Returns dict: name per row (None = not sure), prob, agree (share of named rows where the given name stays), evidence (AUC), shifts tried"""
     more, blocks = (by_symbol(names, symbol), big_blocks(names, symbol)) if symbol else ({}, {})
     X, R, names, rnames = clean(X), clean(R), [str(k) for k in names], [str(k) for k in rnames]
@@ -438,7 +445,7 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
         prob[r] *= 1 - strangers  # a name that the correct table does not have cannot be checked
         prob[q] *= w / (1 - strangers)
     ok, fit, chance = (name >= 0) & (prob >= sure), np.full(len(X), np.inf), 0.
-    if mine.mean() <= .5 and ok.any():  # a small table: a few weak rows in a line can fit a wrong shift by chance
-        fit, chance = pieces(np.where(ok, name, -1), bd, O, B, given, known, F, b)
+    if ok.any():  # a few weak rows in a line can fit a wrong shift by chance
+        fit, chance = pieces(np.where(ok, name, -1), bd, O, B, given, known, F, b, step=0 if mine.mean() <= .5 else 10)  # whole tables can hold hundreds of small slips, which are too short to be judged one by one
         ok &= fit > trust * chance
     return dict(first=first, name=[alln[q] if o else None for q, o in zip(name, ok)], prob=prob, agree=float((name[ok] == given[ok]).mean()) if ok.any() else np.nan, evidence=auc, shifts=B, strangers=strangers, fit=fit, chance=chance)
