@@ -51,6 +51,6 @@ GSE100935 stays silent (0 / 0), and GSE62153 gets only 23.3% right. **All 7 tabl
 - GSE100935 and GSE45117 stay silent. Without the check by other clues, GSE100935 got a part of its names back but also many wrong ones (roughly one wrong for every two to four right, from trial runs that were not saved), so silence is the better answer there.
 - The numbers 200, 2% and one half were chosen by hand on the three "built on" tables.
 - In some kinds the reference table stands in the right row order, which makes the repair easier. This was the same before and after.
-- Not tested on fresh tables yet. The rules for that test are locked, the run is not done.
+- Tested once on fresh tables on 2026-12-29: **FAIL**, see `rowfix_test4_result_2026-12-29.md`.
 
 Code: `src/rowfix.py`, `src/rowfix_small.py`, `tests/test_rowfix_small.py` (the old version fails 3 of its 6 tests).

@@ -323,3 +323,9 @@ Report: `paper/rowfix_report_2026-12-28.md`. Test 2 (12 tables): `paper/rowfix_t
 - Test 3: rowfix 93.1% right and 1.7% wrong; best rival, a simple method, 86.4% and 13.4%. MuFu is our copy, and CADE was not made for this task.
 - Weakest points: tables sorted by gene (about 72% right, 7% wrong), and no names in 7 of 16 easy cases when an exact copy is the correct table.
 - These are not survival tests, so the real-survival score stays 3 PASS, 9 FAIL.
+
+## Update 2026-12-29: rowfix after changes, locked test 4: FAIL (small tables, made-up mistakes in 16 real tables)
+Rules and result: `paper/rowfix_test4_rules_2026-12-29.md`, `paper/rowfix_test4_result_2026-12-29.md`; output `output/rowfix_test4_2026-12-29.json`.
+- 6 of 7 rules held. Broken: wrong names in small tables without a mistake (14.6%, 6.8% and 5.4% in three cases, at most 3% allowed).
+- On the 1,000 most varying genes: 59.8% right and 1.2% wrong, before the changes 9.1% and 0.1%. With an exact copy: 93.8% right, before 78.1%.
+- Not a survival test, so the real-survival score stays 3 PASS, 9 FAIL.
