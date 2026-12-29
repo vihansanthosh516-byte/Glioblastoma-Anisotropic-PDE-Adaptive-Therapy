@@ -31,3 +31,20 @@ def test_random_order_stays_without_names(seed):
     names, X, R = make(seed)
     got = W.repair(X[np.random.default_rng(seed + 9).permutation(len(X))], names, R, names, sure=.8)["name"]
     assert sum(g is not None for g in got) == 0
+
+
+@pytest.mark.parametrize("seed", [0, 1])
+def test_a_piece_with_little_evidence_loses_its_names(seed):
+    rng = np.random.default_rng(seed)
+    n = 600
+    names, true = np.arange(n), np.arange(n)
+    names[300:340] = np.arange(300, 340) + 70  # 40 rows that jump away from their given names
+    known, value = np.ones(n, bool), rng.standard_normal(n)
+    F = lambda r, m: -(value[r] - value[m] + noise[r])[:, None] ** 2
+    out = []
+    for size in (.1, 4.):  # clear rows and very unclear rows
+        noise = size * rng.standard_normal(n)
+        O = [np.arange(n)]
+        fit, chance = W.pieces(names, np.zeros(n, int), O, [(0, 0)], true, known, F, np.array([1.]))
+        out.append(((fit[300:340] > 2 * chance).any(), (fit[:300] > 2 * chance).all()))
+    assert out[0] == (False, True) and not out[1][0]
