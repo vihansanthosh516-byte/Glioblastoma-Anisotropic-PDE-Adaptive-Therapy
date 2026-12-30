@@ -329,3 +329,10 @@ Rules and result: `paper/rowfix_test4_rules_2026-12-29.md`, `paper/rowfix_test4_
 - 6 of 7 rules held. Broken: wrong names in small tables without a mistake (14.6%, 6.8% and 5.4% in three cases, at most 3% allowed).
 - On the 1,000 most varying genes: 59.8% right and 1.2% wrong, before the changes 9.1% and 0.1%. With an exact copy: 93.8% right, before 78.1%.
 - Not a survival test, so the real-survival score stays 3 PASS, 9 FAIL.
+
+## Update 2026-12-30: rowfix after more changes, locked test 5: FAIL (made-up mistakes in 16 real tables)
+Rules and result: `paper/rowfix_test5_rules_2026-12-30.md`, `paper/rowfix_test5_result_2026-12-30.md`; output `output/rowfix_test5_2026-12-30.json`.
+- 8 of 9 rules held. Broken: on the 1,000 most varying genes not clearly above rowfix of test 4 (lead 0.041, interval -0.004 to 0.096).
+- Far above the simple rivals (lead 0.495 there, 0.153 on whole tables). Correct tables were left alone (worst small table 0.1% wrong).
+- One limit (rule 3) was made looser before the run; with the old limit it would be broken too. With an exact copy of a sorted table rowfix got worse (88.0% to 82.3% right).
+- Not a survival test, so the real-survival score stays 3 PASS, 9 FAIL.
