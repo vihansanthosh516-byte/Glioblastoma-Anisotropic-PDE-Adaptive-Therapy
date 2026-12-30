@@ -37,3 +37,28 @@ Do not add assay totals or treat a mutation file as a deletion-negative roster. 
 - Keep mixed exports closed. A custodian may need to certify overlap and eligibility without releasing identifiers. No new lock or test without Vihan's explicit approval.
 
 **Recommendation — stop before modelling.** Missing evidence of a usable cohort is the blocker. This screen cannot establish that no such cohort exists.
+
+## Follow-up | CGGA-linked East Asian series
+
+The [East Asian GBM paper, data availability and copy-number methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC12432365/) links the CGGA accessions to an analysis using Sequenza for allele-specific integer DNA copy number, purity and ploidy, then GISTIC for regional significance. STAR/RSEM provided RNA counts and TPM. This resolves the published caller for this analysis only. The CGGA mutation download is a separate product.
+
+**Published comparison subset falls short.** The same methods section reports 46 samples with both WES and RNA for an arm-level CaSpER comparison. Even if each represented a different eligible patient, that subset falls below the [50-patient requirement](trackA_a23_prereg_R_2026-12-12.md). The subset does not bound the full archive. The paper's larger assay totals cannot establish patient, resection or block identity. CaSpER calls from RNA cannot serve as independent DNA truth. No verified public whole-gene CDKN2A homozygous-deletion export or evaluable class counts. CGGA reuse is explicit, so do not pool as independent of CGGA. Other overlap remains unresolved under the convention above.
+
+**Archive access.** [HRA000073 / PRJCA001746](https://ngdc.cncb.ac.cn/gsa-human/browse/HRA000073), [HRA000074 / PRJCA001747](https://ngdc.cncb.ac.cn/gsa-human/browse/HRA000074) and [HRA011526 / PRJCA039039](https://ngdc.cncb.ac.cn/gsa-human/browse/HRA011526) list controlled access. This applies to the archive deposits. It does not establish the terms of separately processed downloads or [PRJCA001636](https://ngdc.cncb.ac.cn/bioproject/browse/PRJCA001636).
+
+**Separate Chinese malignant glioma series.** [EGA EGAS00001005583](https://ega-archive.org/studies/EGAS00001005583) describes WES throughout and RNA sequencing in only 27 patients. This is a patient-level ceiling before primary IDH-wildtype GBM filtering. Same-block matching, RNA units, DNA CN caller, absolute deletion availability and external overlap unverified. Controlled EGA variant files cannot establish those requirements from catalogue information alone.
+
+### Draft for Vihan to send if desired | No message sent
+
+Subject — Metadata-only feasibility question about matched primary GBM specimens
+
+Dear East Asian GBM study team,
+
+I’m a student studying whether bulk RNA can help prioritize primary glioblastoma specimens for DNA confirmation of complete CDKN2A loss. Your paper describes a paired subset for the CaSpER comparison. Does a larger matched series exist across the deposits?
+
+Could you confirm whether the study minimum of 50 independent untreated primary IDH-wildtype GBM patients with at least 15 in each class could be met after excluding TCGA, CPTAC, GLASS, G-SAM and HCMI overlap? We need bulk RNA and DNA from the same tumour specimen, with DNA evidence distinguishing absolute zero copies across the entire gene from partial or uncertain loss.
+
+A yes/no feasibility answer is enough. Please do not send patient identifiers or molecular measurements. Is there a metadata-only crosswalk and documentation for the Sequenza calls, RNA processing and student access route?
+
+Thank you,
+Vihan
