@@ -270,6 +270,7 @@ def evidence(X, R, x, y, sx, sy, row, nam, use=FULL, anchors=1500, k=40, seed=0,
     """learn from sure pairs (row, nam) how much level, spread and partners say about a right pair. Returns weights, partner profiles and the AUC on held-out sure pairs."""
     rng = np.random.default_rng(seed)
     held, learn = np.array([], int), np.arange(len(row))
+    good = np.ones(len(row), bool)
     if len(row) < 1000:  # few rows: learn fewer directions, and keep the test rows out of every step
         k = max(2, min(k, len(row) // 50))
         held, learn = np.split(rng.permutation(len(row)), [len(row) // 4])
@@ -277,7 +278,10 @@ def evidence(X, R, x, y, sx, sy, row, nam, use=FULL, anchors=1500, k=40, seed=0,
     a = np.array([], int)
     if "partners" in use and min(X.shape[1], R.shape[1]) >= 8 and len(row) >= 1000 and JOINT:
         a, o = np.split(rng.permutation(len(row)), [len(row) // 2])  # one half for the directions, the other half for everything that is learned from them
-        P, Q = directions(X, R, x, y, sx, sy, row[a], nam[a], (row[o], nam[o]))
+        for _ in range(2):  # some sure rows are wrong all the same (single strangers). They blur the directions, so they are left out and the directions are learned again
+            P, Q = directions(X, R, x, y, sx, sy, row[a][good[a]], nam[a][good[a]], (row[o][good[o]], nam[o][good[o]]))
+            pairs = lambda n: features(x, y, sx, sy, P, Q, row, n)
+            good = alone(pairs(nam), pairs(nam[rng.permutation(len(nam))]), 10)[0] > .5
     elif "partners" in use and min(X.shape[1], R.shape[1]) >= 8:
         a = rng.permutation(learn[np.argsort(-(sx[row] + sy[nam])[learn])][:min(3 * anchors, len(learn) // 2)])[:anchors]
         f = lambda M, i: Z((Z(M) @ Z(M[i]).T) / M.shape[1]).astype("f4")
@@ -303,6 +307,7 @@ def evidence(X, R, x, y, sx, sy, row, nam, use=FULL, anchors=1500, k=40, seed=0,
 
     t = rng.permutation(np.setdiff1d(np.arange(len(row)), a))[:20000]
     t, v = (t[len(t) // 4:], t[:len(t) // 4]) if not len(held) else (np.setdiff1d(t, held), held)
+    t = t[good[t]]  # only for learning: the test rows v keep the bad ones, so that the AUC stays honest
     pair = lambda q: (np.vstack([feats(row[q], nam[q]), feats(row[q], nam[rng.permutation(q)])]), np.repeat([1., 0.], len(q)))
     F, l = pair(t)
     # few rows: the weights stay near those of the first pass, unless the rows clearly say otherwise
@@ -503,7 +508,8 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
         prob[q] *= w / (1 - strangers)
     ok, fit, chance = (name >= 0) & (prob >= sure), np.full(len(X), np.inf), 0.
     if ok.any():  # a few weak rows in a line can fit a wrong shift by chance
-        fit, chance = pieces(np.where(ok, name, -1), bd, O, B, given, known, F, b, step=0 if mine.mean() <= .5 else 10)  # whole tables can hold hundreds of small slips, which are too short to be judged one by one
+        strict = mine.mean() <= .5 and (name[ok] == given[ok]).mean() > .5  # most names look right: then every small piece that leaves them must fit well by itself
+        fit, chance = pieces(np.where(ok, name, -1), bd, O, B, given, known, F, b, step=0 if strict else 10)  # whole tables can hold hundreds of small slips, which are too short to be judged one by one
         ok &= fit > trust * chance
     name, back = refill(np.where(ok, name, -1), np.where(ok, bd, -1), O, B, known, F, b, [i for i, (o, _) in enumerate(B) if o in more], low)
     ok, prob, fit = ok | back, np.where(back, np.maximum(prob, sure), prob), np.where(back, np.inf, fit)
