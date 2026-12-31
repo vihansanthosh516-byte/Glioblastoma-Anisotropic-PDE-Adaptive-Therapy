@@ -1,0 +1,49 @@
+constrained  AUC old 0.947 new 0.938
+   frozen cutoff     found 75/91 (old 19/32 new 56/59) sent  88/172 fail
+   two-group split   found 91/91 (old 32/32 new 59/59) sent 122/172 PASSlike
+   rank share 0.54   found 82/91 (old 29/32 new 53/59) sent  93/172 PASSlike
+   rank share, only 20 per batch: median recall 0.89, 5th pct 0.77
+single       AUC old 0.894 new 0.924
+   frozen cutoff     found 68/91 (old 11/32 new 57/59) sent  78/172 fail
+   two-group split   found 88/91 (old 31/32 new 57/59) sent 106/172 PASSlike
+   rank share 0.54   found 80/91 (old 27/32 new 53/59) sent  93/172 PASSlike
+   rank share, only 20 per batch: median recall 0.86, 5th pct 0.74
+trio         AUC old 0.973 new 0.951
+   frozen cutoff     found 87/91 (old 29/32 new 58/59) sent 101/172 PASSlike
+   two-group split   found 90/91 (old 32/32 new 58/59) sent 104/172 PASSlike
+   rank share 0.54   found 84/91 (old 29/32 new 55/59) sent  93/172 PASSlike
+   rank share, only 20 per batch: median recall 0.91, 5th pct 0.79
+no_context   AUC old 0.963 new 0.969
+   frozen cutoff     found 82/91 (old 26/32 new 56/59) sent  89/172 PASSlike
+   two-group split   found 89/91 (old 32/32 new 57/59) sent 107/172 PASSlike
+   rank share 0.54   found 85/91 (old 29/32 new 56/59) sent  93/172 PASSlike
+   rank share, only 20 per batch: median recall 0.91, 5th pct 0.81
+locus_only   AUC old 0.971 new 0.951
+   frozen cutoff     found 86/91 (old 28/32 new 58/59) sent  98/172 PASSlike
+   two-group split   found 89/91 (old 32/32 new 57/59) sent 103/172 PASSlike
+   rank share 0.54   found 84/91 (old 29/32 new 55/59) sent  93/172 PASSlike
+   rank share, only 20 per batch: median recall 0.91, 5th pct 0.79
+genome       AUC old 0.997 new 0.951
+   frozen cutoff     found 81/91 (old 23/32 new 58/59) sent  96/172 PASSlike
+   two-group split   found 86/91 (old 30/32 new 56/59) sent  92/172 PASSlike
+   rank share 0.54   found 86/91 (old 31/32 new 55/59) sent  93/172 PASSlike
+   rank share, only 20 per batch: median recall 0.95, 5th pct 0.81
+cnape        AUC old 0.988 new 0.973
+   frozen cutoff     found 89/91 (old 32/32 new 57/59) sent 113/172 PASSlike
+   two-group split   found 89/91 (old 32/32 new 57/59) sent 108/172 PASSlike
+   rank share 0.54   found 85/91 (old 31/32 new 54/59) sent  93/172 PASSlike
+   rank share, only 20 per batch: median recall 0.94, 5th pct 0.81
+cnvkit       AUC old 0.889 new 0.924
+   frozen cutoff     found 85/91 (old 32/32 new 53/59) sent 110/172 PASSlike
+   two-group split   found 87/91 (old 32/32 new 55/59) sent 113/172 PASSlike
+   rank share 0.54   found 77/91 (old 28/32 new 49/59) sent  93/172 fail
+   rank share, only 20 per batch: median recall 0.86, 5th pct 0.76
+split        AUC old 0.949 new 0.937
+   frozen cutoff     found 72/91 (old 16/32 new 56/59) sent  83/172 fail
+   two-group split   found 88/91 (old 31/32 new 57/59) sent 114/172 PASSlike
+   rank share 0.54   found 83/91 (old 29/32 new 54/59) sent  93/172 PASSlike
+   rank share, only 20 per batch: median recall 0.89, 5th pct 0.77
+constrained, new batch, n=40, true loss rate 0.2: {'rank': 0.99, 'split': 0.98, 'sentR': 0.55, 'sentS': 0.54}
+constrained, new batch, n=40, true loss rate 0.35: {'rank': 0.96, 'split': 0.98, 'sentR': 0.55, 'sentS': 0.63}
+constrained, new batch, n=40, true loss rate 0.54: {'rank': 0.89, 'split': 0.96, 'sentR': 0.55, 'sentS': 0.7}
+constrained, new batch, n=40, true loss rate 0.75: {'rank': 0.71, 'split': 0.98, 'sentR': 0.55, 'sentS': 0.84}

@@ -1,0 +1,4 @@
+as measured (AUC all/old/new, Brier) {'trio': array([0.942, 0.973, 0.941, 0.083]), 'mixture': array([0.92 , 0.918, 0.924, 0.092]), 'trio+immune': array([0.94 , 0.97 , 0.938, 0.086])}
+test samples diluted by 0.25 {'trio': array([0.945, 0.974, 0.944, 0.084]), 'mixture': array([0.919, 0.917, 0.923, 0.092]), 'trio+immune': array([0.943, 0.972, 0.942, 0.086])}
+test samples diluted by 0.5 {'trio': array([0.945, 0.974, 0.944, 0.09 ]), 'mixture': array([0.918, 0.916, 0.922, 0.101]), 'trio+immune': array([0.943, 0.97 , 0.941, 0.093])}
+test samples diluted by 0.75 {'trio': array([0.944, 0.974, 0.94 , 0.109]), 'mixture': array([0.913, 0.915, 0.915, 0.131]), 'trio+immune': array([0.937, 0.964, 0.933, 0.116])}

@@ -1,0 +1,17 @@
+GBM runs in recount3 175 primary 157
+matched by length {12: 0, 15: 0, 16: 59, 20: 0}
+patients 59 {'5d8c': (32, 27)}
+TCGA junctions spanning all CDKN2A 112 GTEx 8
+any spanning                       reads>=1: losses 1/32 non-losses 1/27 p=1
+any spanning                       reads>=2: losses 1/32 non-losses 1/27 p=1
+any spanning                       reads>=3: losses 1/32 non-losses 1/27 p=1
+any spanning                       reads>=5: losses 1/32 non-losses 1/27 p=1
+spanning, seen in <=5 GTEx runs    reads>=1: losses 1/32 non-losses 1/27 p=1
+spanning, seen in <=5 GTEx runs    reads>=2: losses 1/32 non-losses 1/27 p=1
+spanning, seen in <=5 GTEx runs    reads>=3: losses 1/32 non-losses 1/27 p=1
+spanning, seen in <=5 GTEx runs    reads>=5: losses 1/32 non-losses 1/27 p=1
+frozen-rule misses available 13 with spanning>=2 0 cancer-only>=2 0
+non-loss carriers (cancer-only>=2): [('two', 46)]
+top junctions: patients, losses, reads, start,end,strand,annot,GTExruns
+1 1 13 21859426 22210663 + 0 0
+1 0 46 21865878 21999531 ? 0 0
