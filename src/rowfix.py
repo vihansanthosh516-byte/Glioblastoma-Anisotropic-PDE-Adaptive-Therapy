@@ -408,6 +408,29 @@ def pool(tables):
     return ids, (np.concatenate(parts, 1) + level.mean(1)[:, None]).astype("f4"), (level, spread)
 
 
+def agree_on(runs):
+    """one answer from several: the run that names the most rows, without the names that most of the runs that name the row do not give.
+    runs: lists of names (None = not sure). Returns names, number of the run"""
+    best = max(range(len(runs)), key=lambda i: sum(a is not None for a in runs[i]))
+    out = []
+    for r in zip(*runs):
+        given = [a for a in r if a is not None]
+        top = max(given, key=given.count) if given else None
+        out.append(None if given and top != r[best] and 2 * given.count(top) > len(given) else r[best])
+    return out, best
+
+
+def repair_many(X, names, tables, **k):
+    """repair() with several correct tables of the same platform, [(names, values)], one per lab: once with all of them together (see pool)
+    and, for a table of at most 5,000 rows, once with each of them alone. In a whole table the pool alone is enough, and each run is slow"""
+    ids, R, labs = pool(tables)
+    L = [repair(X, names, R, ids, labs=labs, **k)]
+    if len(X) <= 5000:
+        L += [repair(X, names, V, n, **k) for n, V in tables]
+    name, best = agree_on([r["name"] for r in L])
+    return L[best] | dict(name=name, run=best, named=[sum(a is not None for a in r["name"]) for r in L])
+
+
 def weigh(x, L, row, nam, prior=50.):
     """mix of the labs that is most like this table, learned on sure rows. With few rows it stays near equal weights"""
     q = L.shape[1]

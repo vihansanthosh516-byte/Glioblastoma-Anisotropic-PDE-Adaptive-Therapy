@@ -27,3 +27,6 @@ output/rowfix_test6_2026-12-31.json -filter -diff -merge text
 output/rowfix_pool_2026-12-31.json -filter -diff -merge text
 output/rowfix_test7_used_tables_2026-12-31.json -filter -diff -merge text
 output/rowfix_test7_2026-12-31.json -filter -diff -merge text
+output/rowfix_choose_2026-12-31.json -filter -diff -merge text
+output/rowfix_test8_practice_2026-12-31.json -filter -diff -merge text
+output/rowfix_test8_2026-12-31.json -filter -diff -merge text
