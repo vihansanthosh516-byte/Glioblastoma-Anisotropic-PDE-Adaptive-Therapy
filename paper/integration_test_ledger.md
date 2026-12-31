@@ -342,3 +342,8 @@ Rules and result: `paper/rowfix_test6_rules_2026-12-31.md`, `paper/rowfix_test6_
 - 9 of 10 rules held. Broken, as in test 5: on the 1,000 most varying genes not clearly above rowfix of test 4 (lead 0.0190, interval -0.0002 to 0.0449).
 - Far above the simple rivals (lead 0.506 there, 0.478 on whole tables). Correct tables were left alone (worst 0.2% wrong).
 - Not a survival test, so the real-survival score stays 3 PASS, 9 FAIL.
+
+## Update 2026-12-31: rowfix with several correct tables, locked test 7: FAIL (made-up mistakes in 11 real tables, one chip type)
+- Rules locked in commit 1694f1f, one run, no crashes. 10 of 11 rules held. Broken: small tables, pool against one correct table, lead 0.072 (-0.016 to 0.165).
+- Held: above every rival with the same pool (most varying rows 0.485, whole tables 0.137); whole tables, pool against one table 0.050 (0.036 to 0.064); correct tables at most 0.002% wrong; random order 0 names.
+- The rule that broke was easier than in test 6, as said in the rules. Source: `output/rowfix_test7_2026-12-31.json`, `paper/rowfix_test7_result_2026-12-31.md`. The 11 tables are spent.
