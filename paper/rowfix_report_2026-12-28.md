@@ -103,5 +103,6 @@ This list is our own reading of the goal: a new, unique method that beats the ot
 - Tables sorted by gene, a stronger partner clue, used tables only: `paper/rowfix_sorted_tables_2026-12-29.md`
 - Fifth test: rules `paper/rowfix_test5_rules_2026-12-30.md`, result **FAIL** (8 of 9 rules held) `paper/rowfix_test5_result_2026-12-30.md`
 - Repair after test 5, used tables only: `paper/rowfix_easy_tables_2026-12-30.md`
+- Sixth test: rules `paper/rowfix_test6_rules_2026-12-31.md`, result **FAIL** (9 of 10 rules held) `paper/rowfix_test6_result_2026-12-31.md`
 - Mathematics: `paper/rowfix_math_2026-12-28.md`
 - Mathematics for real tables: `paper/rowfix_math2_2026-12-28.md`
