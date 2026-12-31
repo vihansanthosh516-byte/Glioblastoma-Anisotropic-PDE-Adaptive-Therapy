@@ -385,6 +385,36 @@ def pieces(name, bd, O, B, given, known, F, b, fake=3, seed=0, step=0):
     return D, float(np.median(top)) if top else 0.
 
 
+def pool(tables):
+    """several correct tables of the same platform as one. tables: [(names, values)], one per lab.
+    Each sample is ranked, each gene is centred within its lab, and the usual level is the mean over the labs, so a big lab does not count more.
+    Returns names, values, and the usual level and spread of each lab (names x labs), for repair(..., labs=)"""
+    tables = [(list(map(str, n)), V) for n, V in tables]
+    count = {}
+    for n, _ in tables:
+        for q in set(n):
+            count[q] = count.get(q, 0) + 1
+    ids = sorted(q for q, c in count.items() if c > len(tables) / 2)  # one lab that has only a part of the names must not take them away
+    parts, level, spread = [], np.full((len(ids), len(tables)), np.nan), np.full((len(ids), len(tables)), np.nan)
+    for t, (n, V) in enumerate(tables):
+        at = {q: i for i, q in enumerate(n)}
+        have = np.array([q in at for q in ids])
+        V = np.apply_along_axis(nscore, 0, clean(V)[[at[q] for q in ids if q in at]])
+        level[have, t], spread[have, t] = V.mean(1), V.std(1)
+        E = np.zeros((len(ids), V.shape[1]))
+        E[have] = V - V.mean(1)[:, None]
+        parts.append(E)
+    level, spread = [np.where(np.isnan(m), np.nanmean(m, 1)[:, None], m) for m in (level, spread)]
+    return ids, (np.concatenate(parts, 1) + level.mean(1)[:, None]).astype("f4"), (level, spread)
+
+
+def weigh(x, L, row, nam, prior=50.):
+    """mix of the labs that is most like this table, learned on sure rows. With few rows it stays near equal weights"""
+    q = L.shape[1]
+    A, w0 = L[nam], np.full(q, 1 / q)
+    return L @ (w0 + np.linalg.solve(A.T @ A + prior * np.eye(q), A.T @ (x[row] - A @ w0)))
+
+
 def refill(name, bd, O, B, known, F, b, skip, low):
     """a stretch without names gets them back if the named rows on both sides have the same shift, the names in between are free,
     and the rows of the stretch together clearly fit these names (more than twice the log of the number of places a stretch can go to)"""
@@ -411,9 +441,10 @@ def refill(name, bd, O, B, known, F, b, skip, low):
     return name, back
 
 
-def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.002, hop=3e-4, jump=2e-5, say=False, symbol=None, most_slip=.01, trust=2.):
+def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.002, hop=3e-4, jump=2e-5, say=False, symbol=None, most_slip=.01, trust=2., labs=None):
     """X: table with doubtful names. R, rnames: correct table of the same platform.
     symbol: probe name -> gene symbol, if the table may have been sorted by gene (see by_symbol).
+    labs: level and spread of each lab if R is a pool of several tables (see pool).
     trust: each piece of rows must fit this many times better than chance, against the given names and the names next to it.
     Returns dict: name per row (None = not sure), prob, agree (share of named rows where the given name stays), evidence (AUC), shifts tried"""
     more, blocks = (by_symbol(names, symbol), big_blocks(names, symbol)) if symbol else ({}, {})
@@ -432,7 +463,7 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
     def scale(v):  # normal score among the probes that this table has
         s = np.sort(v[use_scale])
         return pad(norm.ppf(np.clip((np.searchsorted(s, v, "left") + np.searchsorted(s, v, "right") + 1) / 2 / (len(s) + 1), .5 / len(s), 1 - .5 / len(s))))
-    x, sx, y, sy = nscore(X.mean(1)), nscore(X.std(1)), scale(R.mean(1)), scale(R.std(1))
+    x, sx, y, sy = nscore(X.mean(1)), nscore(X.std(1)), scale(R.mean(1)), scale(R.std(1) if labs is None else labs[1].mean(1))
     O = {k: np.array([at[q] for q in o]) for k, o in orders(names).items()}
     O |= {k: np.array([at[q] for q in o if q in at]) for k, o in more.items()}  # orders by another column, for example by gene symbol (see by_symbol)
     if .5 < mine.mean() < .999:  # a small part of the genes never stands in the order of the whole list
@@ -492,6 +523,8 @@ def repair(X, names, R, rnames, sure=.95, band=200, use=FULL, passes=2, slip=.00
         slip = float(np.clip(((moved > 0) & (moved <= 10)).sum() / max(near.sum(), 1), 1e-4, most_slip))
         used = np.bincount(bd[k], minlength=len(B)) >= 30  # shifts that no sure row uses are dropped
         old, B = (b, P, Q, B), [q for q, u in zip(B, used) if u]
+        if labs is not None:
+            y, sy = [scale(weigh(v, np.column_stack([scale(c) for c in m.T]), k, name[k])[:len(rnames)]) for v, m in ((x, labs[0]), (sx, labs[1]))]
         b, P, Q, auc = evidence(X, R, x, y, sx, sy, k, name[k], use, start=b if weak and len(k) < 1000 else None)
         Q = np.vstack([Q, np.zeros((len(extra), Q.shape[1]), "f4")])
         if auc < .6:  # the first pass was not real: names of sure rows say nothing about their values
