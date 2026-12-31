@@ -52,3 +52,11 @@ Otherwise FAIL. Report all numbers either way.
 
 ## Output for other tracks (if pass)
 `output/trackC_mgmt_rna/caller_params.json` + per-sample calls, usable by Track A on RNA-only cohorts.
+
+## Run note, 2026-12-31 (written before any real-label AUC was seen)
+Vihan approved the development check on the 693 batch ("Yes, MGMT from RNA", 17:35 UTC). No test is approved.
+- **No change to the model, baselines, CV or go/no-go rule.** The 2,000-gene elastic net and 5-fold x 10 repeats are kept. A lighter version was tried only for speed, on shuffled labels, with no AUC printed. It was not needed: one full repeat took 148 s and memory was enough.
+- Code changes: the elastic-net input is stored as 32-bit numbers, the data folder can be set with `CGGA_DIR`, and the output adds a paired split summary and the planned secondary group (primary, IDH-wildtype). The solver can stop at its iteration limit before full convergence in some fits.
+- Labelled WHO IV tumours with RNA in the 693 batch: 199. This is fewer than the 250 guessed above.
+- The 693 and 325 batches share no sample ID. Only the header line of the 325 expression file was read. This does not rule out one patient having two different IDs.
+- The Zhang ten-gene baseline is retrained on 693, as planned.

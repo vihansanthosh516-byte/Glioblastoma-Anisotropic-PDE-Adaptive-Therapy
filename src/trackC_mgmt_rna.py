@@ -5,7 +5,9 @@ Usage:
   python src/trackC_mgmt_rna.py test    # only after the prereg is committed; fits on 693, scores 325 once
 """
 import json
+import os
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +18,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import RepeatedStratifiedKFold
 
 ROOT = Path(__file__).resolve().parent.parent
-CGGA = ROOT / "data" / "external" / "cgga"
+CGGA = Path(os.environ.get("CGGA_DIR", ROOT / "data" / "external" / "cgga"))
 OUT_DEV = ROOT / "output" / "trackC_mgmt_rna_dev"
 OUT_TEST = ROOT / "output" / "trackC_mgmt_rna_test"
 SEED = 20261211
@@ -91,7 +93,7 @@ def fit_predict(name, ftr, ytr, fte, etr=None, ete=None):
         return ((fte[cols] - b) * F).sum(1).values / F.abs().sum()
     if name == "B3_enet":
         var = etr.var(1).sort_values(ascending=False).index[:2000]
-        xtr, xte = np.log2(etr.loc[var].T.values + 1), np.log2(ete.loc[var].T.values + 1)
+        xtr, xte = (np.log2(e.loc[var].T.values + 1).astype(np.float32) for e in (etr, ete))
         mu, sd = xtr.mean(0), xtr.std(0) + 1e-9
         m = LogisticRegressionCV(Cs=[0.01, 0.03, 0.1, 0.3, 1], cv=3, penalty="elasticnet", l1_ratios=[0.5],
                                  solver="saga", max_iter=3000, scoring="roc_auc", random_state=SEED)
@@ -126,16 +128,38 @@ def fit_predict(name, ftr, ytr, fte, etr=None, ete=None):
 METHODS = ["B1_mgmt", "B2_zhang10", "B3_enet", "B4_mgmt_purity", "B5_mgmt_compartments", "M1_residual", "M2_residual_lr"]
 
 
-def dev():
-    clin, expr = load("693")
-    f = features(expr)
-    y = clin["y"].values
-    cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=10, random_state=SEED)
+def ids_only(batch):
+    """Sample IDs from the expression header line. Reads no value and no label."""
+    with (CGGA / f"CGGA.mRNAseq_{batch}.RSEM-genes.20200506.txt").open(encoding="utf-8") as f:
+        return set(f.readline().strip().split("\t")[1:])
+
+
+def cv_run(f, expr, y, repeats=10):
+    cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=repeats, random_state=SEED)
     aucs = {m: [] for m in METHODS}
     for tr, te in cv.split(f, y):
         for m in METHODS:
             s = fit_predict(m, f.iloc[tr], y[tr], f.iloc[te], expr.iloc[:, tr], expr.iloc[:, te])
             aucs[m].append(roc_auc_score(y[te], s))
+    return aucs
+
+
+def timing():
+    """One repeat on shuffled labels, to check speed and memory. Prints no AUC."""
+    import time
+    clin, expr = load("693")
+    y = np.random.default_rng(SEED).permutation(clin["y"].values)
+    t = time.time()
+    cv_run(features(expr), expr, y, 1)
+    print("n", len(y), "seconds per repeat, shuffled labels:", round(time.time() - t, 1))
+
+
+def dev():
+    clin, expr = load("693")
+    assert not set(clin.index) & ids_only("325"), "A 325 patient is in development"
+    f = features(expr)
+    y = clin["y"].values
+    aucs = cv_run(f, expr, y)
     res = {m: {"mean_auc": float(np.mean(v)), "sd_auc": float(np.std(v))} for m, v in aucs.items()}
     base = {m: r for m, r in res.items() if m.startswith("B")}
     best_b = max(base, key=lambda m: base[m]["mean_auc"])
@@ -145,10 +169,17 @@ def dev():
            "delta_auc_best_method_vs_best_baseline": res[best_m]["mean_auc"] - res[best_b]["mean_auc"],
            "go_rule": "delta >= 0.05", "note": "dev only; variants M1/M2 both reported (selection on dev)"}
     out["go"] = bool(out["delta_auc_best_method_vs_best_baseline"] >= 0.05)
+    d = np.array(aucs[best_m]) - np.array(aucs[best_b])
+    out["paired_split_delta"] = {"mean": float(d.mean()), "sd": float(d.std()), "splits_better": int((d > 0).sum()), "splits": len(d)}
+    k = ((clin["PRS_type"].str.strip() == "Primary") & (clin["IDH_mutation_status"].str.strip() == "Wildtype")).values
+    if min(y[k].sum(), k.sum() - y[k].sum()) >= 20:
+        sub = cv_run(f[k], expr.loc[:, k], y[k])
+        out["secondary_primary_IDHwt"] = {"n": int(k.sum()), "n_methylated": int(y[k].sum()), "mean_auc": {m: float(np.mean(v)) for m, v in sub.items()}}
     OUT_DEV.mkdir(parents=True, exist_ok=True)
     (OUT_DEV / "dev_cv.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":
-    {"dev": dev}[sys.argv[1]]()
+    warnings.filterwarnings("ignore", category=FutureWarning)
+    {"dev": dev, "timing": timing}[sys.argv[1]]()
