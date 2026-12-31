@@ -1,4 +1,4 @@
-# Track A: idea sweep with four quick checks (2026-12-31)
+# Track A: idea sweep with five quick checks (2026-12-31)
 
 Adds to the [angle map](trackA_angle_map_2026-12-31.md) and Codex's [prior-art](https://github.com/vihansanthosh516-byte/Glioblastoma-Anisotropic-PDE-Adaptive-Therapy/blob/codex/purity-aware-check/paper/trackA_purity_prior_art_2026-12-29.md) and [cohort](https://github.com/vihansanthosh516-byte/Glioblastoma-Anisotropic-PDE-Adaptive-Therapy/blob/codex/purity-aware-check/paper/trackA_fresh_cohort_check_2026-12-29.md) notes.
 
@@ -45,14 +45,19 @@ Weak points:
 
 What MIX says it leaves open: use on a single patient, very small or one-class batches, and low-prevalence screening. Its target is balanced accuracy, not a set recall. Its cohorts are not cancer copy number.
 
-## Candidate for a new method (untested; prior art NOT checked)
-**Anchor-gene cutoff.** Learn, for each batch, what "deleted" RNA looks like from *other* genes, then place the CDKN2A cutoff from those anchors and aim for a set recall. Anchors could be neighbours lost together with CDKN2A and other genes with known whole-gene losses. It could work where MIX is weak: small batches, batches where nearly everyone or nobody has the loss, and possibly one patient at a time.
-Main risk: whole-gene losses elsewhere are rare, so anchors may be too few. It must beat MIX, BG14, the trio and CNAPE on the same data.
+## Check 5. Anchor genes to set the cutoff: does not hold up in GBM, drop as designed
+Idea: learn what "deleted" RNA looks like in each batch from *other* deleted genes, then place the CDKN2A cutoff from them. This could have covered the small and one-class batches that MIX leaves open.
+- Too few anchors: only 47 of 172 patients have any coding gene fully lost outside the 9p21 window (19 of 59 old, 28 of 113 new). Only 21 such genes are lost in 5 or more patients.
+- Wrong scale: the RNA drop when a gene is deleted differs a lot by gene. Median log2 drop was 4.8 (old) and 3.8 (new) for CDKN2A, against 1.0 and 1.8 for genes outside 9p21.
+- Wrong direction: from the new batch to the old one, the CDKN2A drop gets larger while the outside-gene drop gets smaller. The anchors would move the cutoff the wrong way.
+- Limits: "outside" means outside chr9 19-26 Mb, so some anchors are still on chr9 and lost in the same event. Only a short abstract search was done for prior art. It found no exact match, which is not proof.
+
+([output](../output/trackA_explore_2026-12-31/anchors.txt))
 
 ## Wider idea list
 | Idea | Can we do it now? | View |
 |---|---|---|
-| Anchor-gene cutoff | Yes, on spent data | **Try first**, after a prior-art check |
+| Anchor-gene cutoff | Done | Dropped in GBM (check 5) |
 | MIX / BG14 on CDKN2A scores | Yes | Required rival, not new |
 | Three answers: loss, no loss, can't tell | Yes | Useful add-on. Conformal deferral is published |
 | Within-sample gene ranks, no batch needed | Yes | Rival. Rank classifiers are published |
@@ -69,9 +74,12 @@ Main risk: whole-gene losses elsewhere are rare, so anchors may be too few. It m
 | Single-cell GBM data as truth for tumour cells | Partly | Small patient counts likely |
 
 ## Recommendation
-1. Do the prior-art check for the anchor-gene cutoff.
-2. If clear, build it on spent CPTAC-GBM and TCGA-GBM, with TCGA non-GBM as development if Vihan agrees.
-3. Compare with MIX, BG14, trio, CNAPE and the genome-wide model on the same data. Stop if it does not win.
-4. Keep CPTAC non-GBM sealed until one method is frozen and Vihan approves the test.
+**In GBM there is little room left for a new RNA method.** On TCGA the fixed-cutoff trio found 87 of 91 losses and the CNAPE refit found 89 of 91. A new method would have to beat those, and a published method (MIX) already repairs cutoff shifts.
+
+If there is room, it is most likely in cancers where tumour samples contain many normal cells. The next step is one cheap check, before any new method is built:
+1. Use TCGA non-GBM cancers as development data only (Vihan's yes needed, because this uses them up as a test).
+2. Run the simple rivals there: CDKN2A alone, trio, a genome-wide model, and MIX and BG14 cutoffs. CNAPE and RCANE were trained on TCGA, so mark them unfair.
+3. If the simple rivals already do well at low purity, stop this question and pick a new one.
+4. If they fail at low purity, that gap is the target. Then do a prior-art check, build one method, freeze it, and ask Vihan before any CPTAC non-GBM file is opened.
 
 Scripts: `src/trackA_explore_*.py`. They need the local cache and the Snaptron query results, which are not in git.
