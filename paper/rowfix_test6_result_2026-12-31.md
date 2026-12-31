@@ -5,7 +5,7 @@ Rules: `paper/rowfix_test6_rules_2026-12-31.md` (locked in commit 118a2e6 before
 ## The rule that broke
 **1b. On the 1,000 most varying genes, rowfix is not clearly better than its own version of test 4.** The lead is 0.0190 and the interval goes from -0.0002 to 0.0449. It had to be above 0. It missed by very little, but it missed, and the same rule broke in test 5.
 
-Why: most tables show no difference. In 11 of 20 the change is under half a point. 6 tables gained more than that (the most: GSE121718, 41.2% to 61.2% right) and 3 lost (the most: GSE75003, 40.9% to 36.0%).
+Why: most tables show no difference. In 10 of 20 the change is under half a point. 7 tables gained more than that (the most: GSE121718, 41.2% to 61.2% right) and 3 lost (the most: GSE75003, 40.9% to 36.0%).
 
 ## All rules
 | Rule | Result | |
