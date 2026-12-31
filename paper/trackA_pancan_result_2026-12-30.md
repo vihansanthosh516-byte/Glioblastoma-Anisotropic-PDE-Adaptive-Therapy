@@ -13,7 +13,7 @@ The frozen rule, trained only on TCGA, found **110 of 126** whole-gene CDKN2A lo
 | Recall above random sending within site | 0.631 | at least 0.15 |
 | Site-stratified enrichment p | 4.7e-66 | at most 0.05 |
 
-It was close on the first mark: 108 found was the minimum, and the rule found 110. About half of the patients it sent had the loss (110 of 222), against 10% of all evaluable patients.
+It was close: at least 109 losses had to be found to meet both recall marks, and the rule found 110. With 108, the lower bound would have been 0.796 and the test would have failed. About half of the patients it sent had the loss (110 of 222), against 10% of all evaluable patients.
 
 1,318 patients were listed. No RNA file was rejected. 53 mixed DNA calls were excluded.
 
@@ -57,9 +57,9 @@ No superiority test was locked, so these are not claims. The label-free cutoffs 
 
 ## Weak points
 1. **Not a new method.** RNA prediction of CDKN2A loss is published (CNAPE, RCANE). The uniqueness rule is not met.
-2. **A narrow pass on recall**, and uneven. Two fewer losses found would still have passed; three fewer would have failed.
+2. **A narrow pass on recall**, and uneven. Two fewer losses found would have failed the test.
 3. Class counts by site were small. Only four sites could be read on their own.
-4. The five cancers seen in training supply most of the losses. Kidney and uterus were new types, but had 2 losses between them, so the test says almost nothing about finding losses in unseen cancer types.
+4. The six cancer types also seen in training supply 124 of the 126 losses. Kidney and uterus were new types, but had 2 losses between them, so the test says almost nothing about finding losses in unseen cancer types.
 5. Training truth was ASCAT3 on arrays; test truth was AscatNGS on sequencing. Either can be wrong when a sample has few tumour cells.
 6. Patient overlap between CPTAC and TCGA was not checked per patient.
 7. CNVkit and CopyKAT were not run. MIX and BG14 were re-implemented from the paper's description. The CNAPE rival is a refit using its gene map, not the authors' trained model.
