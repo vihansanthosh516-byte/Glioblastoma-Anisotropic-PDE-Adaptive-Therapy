@@ -1,11 +1,11 @@
 # rowfix: putting gene names back on the right rows
 
-Report of 2026-12-28, by an independent student researcher. Written with the help of an AI assistant (Claude). Not peer reviewed.
+Report by an independent student researcher, with AI assistance. Updated 2027-01-01. Pre-peer-review.
 
 ## Summary
-Some public gene expression tables have correct values but gene names on the wrong rows. Every result for a single gene is then wrong, and the table still looks normal. rowfix finds and repairs this. It needs no raw files. It uses one correct table of the same chip type, which can come from another lab. It gives a confidence for each row and leaves a row without a name when it is not sure.
+RowFix detects misplaced probe names in microarray expression tables and proposes repairs using one or more correctly labeled tables from the same platform. It can leave uncertain rows unnamed. A shift can change which genes appear at the top of a differential-expression analysis even when sample clustering looks normal.
 
-It passed three locked tests on real tables with **made-up** mistakes. In a scan of 212 public brain tumor series, 3 series from 2 labs had names on the wrong rows, and outside data agree. The idea of repairing names is not new. We found no earlier tool that combines all parts of rowfix.
+Four prespecified tests of intentionally corrupted tables passed (tests 1–3 and 8). Four intervening versions failed their tests (4–7). The two scans found 15 distinct public series with evidence of real mislabeling, including 12 newly confirmed against raw files in the second scan. A post hoc comparison of the nine scorable new cases recovered 99.4% of names on average, with 0.01% assigned a wrong name. The confirmed cases favored detectable shifts. The contributing labs have yet to confirm the errors.
 
 ## The problem
 A table has one row for each probe (a spot on the chip that measures one gene). If the name column is sorted in another way than the values, or if one name is lost, names and values no longer fit. Clustering of samples does not show it, because clustering does not use names.
@@ -16,11 +16,11 @@ A table has one row for each probe (a spot on the chip that measures one gene). 
 3. **Learn from sure rows.** Sure rows become anchors. Logistic regression on level, spread and similarity to the anchors gives new evidence. The path is then searched again.
 4. **Refuse when unsure.** Rows below the wanted confidence get no name.
 
-Each part is a standard building block. The new part is how they are put together for this problem.
+The method combines standard building blocks. The multi-reference version pools evidence across labs and checks separate lab fits for small tables.
 
 ## Results
 
-### Two locked tests (rules written first, each run once, made-up mistakes)
+### First two locked tests (deliberate corruption)
 | Test | Tables | rowfix right / wrong | Best rival (window by window) right / wrong | Lead in net score (95% interval) |
 |---|---|---|---|---|
 | 1: six kinds of mistakes | 11 | 94.5% / 0.2% | 83.8% / 16.1% | 0.266 (0.199 to 0.345) |
@@ -32,12 +32,20 @@ Net score = share right minus share wrong. **Counted by gene instead of by probe
 ### Third locked test: against MuFu and CADE (added later on 2026-12-28)
 16 fresh tables, ten kinds of made-up mistakes, only a table of another lab as help. rowfix 93.1% right / 1.7% wrong, window by window 86.4% / 13.4%, best of our MuFu copies 39.2% / 13.0%, CADE 0% / 0% (it was not made for this). On MuFu's own plate mistakes rowfix is not worse (lead 0.075, 0.019 to 0.145). Counted by gene, rowfix leads by 0.106 (0.092 to 0.123); for tables sorted by gene only by 0.045 (0.023 to 0.067). With an exact copy of the same data, rowfix gave no names in 7 of 16 easy cases, so there CADE is the better tool. Details: `paper/rowfix_test3_result_2026-12-28.md`.
 
-### Real tables
+### Later locked tests (deliberate corruption)
+
+Tests 4–7 failed their prespecified criteria. After the intervening revisions, test 8 met all 12 criteria across 28 new tables from two platforms. For the hardest small tables, RowFix recovered 84.4% of names and misassigned 1.2%. The best simple rival given the same reference pool recovered 56.5% and misassigned 34.6%. On that subset, the lead in share right minus share wrong over that rival was 0.614 (95% interval 0.546 to 0.687). Some individual runs still made many errors. This was the fifth attempt after test 3. [Rules](rowfix_test8_rules_2026-12-31.md) · [Results and limits](rowfix_test8_result_2026-12-31.md)
+
+### Real mislabeling, first scan
 - **Scan:** 550 samples in 212 public brain tumor series. 3 series from 2 labs had names on the wrong rows. 23 more series were "strange" and could not be judged.
 - **Lead 1:** the published names do not match the lab's raw files (-0.01 to -0.02). After the repair the match is 0.98 on 24,766 rows. rowfix was changed for this table (gene order was added), so this is development and not a test. Before the change it named only 12.6% of the rows.
 - **Leads 2 and 3 (one shared mistake):** the processed values do not match the lab's own files under the published names (about 0.00). With the rowfix names the match is 1.000 on the 83% and 84% of rows that it named. The lab's own files carry the right names, so these two can also be repaired without rowfix.
 - **All three missed one limit of the scan rules** (too few rows named, or evidence 0.84 and 0.85 where 0.9 was asked). The outside checks are stronger than that limit, but they were not planned in the rules.
 - Both labs were emailed on 2026-12-28. No answer yet. We do not name the studies before they answer. We do not know if any paper used the wrong names.
+
+### Real mislabeling, second scan
+
+The scan screened 11,609 checkable entries on seven platforms and found 12 new series whose raw files met the prespecified confirmation thresholds. All three earlier cases were detected again. Nine new cases could be scored by row. Mean rates across those tables were 99.4% right and 0.01% wrong for RowFix with multiple references, and 98.8% right and 0.9% wrong for a window-based baseline. Per-row scoring and the competitor comparison were added after the first discoveries. Most confirmed cases involved simple shifts, and 11 of the 12 were on one platform. The scan does not estimate prevalence. [Rules](rowfix_scan2_rules_2026-12-31.md) · [Results and limits](rowfix_scan2_result_2026-12-31.md)
 
 ### Does the mistake matter?
 Rules were locked first (`paper/rowfix_harm_rules_2026-12-28.md`), one run, passed. With the published names, 0 or 1 of the 100 top genes is right. With the rowfix names it is 83, 90 and 85 against the lab's own files. For the table with no such file, the correlation with another lab goes from 0.00 to 0.76. The first half is nearly sure by logic, and that last table was used for development. Details: `paper/rowfix_harm_result_2026-12-28.md`.
@@ -52,16 +60,16 @@ Rules were locked first (`paper/rowfix_harm_rules_2026-12-28.md`), one run, pass
 Neither tool was made for the last column. This shows that they solve different problems, not that they are bad tools. rowfix was developed on these practice tables.
 
 ## Is it new?
-The idea is not new: MuFu repaired swapped plates in 2004, and CADE repairs from an exact copy. We found no earlier tool that uses a table of an unrelated lab, handles several name orders and many shifts in one table, gives a confidence for each row, and refuses when unsure. Patents, theses and work not in English were not searched properly. So: "we found no earlier tool that combines these", not "the first tool".
+The idea is not new: MuFu repaired swapped plates in 2004, and CADE repairs from an exact copy. We found no earlier tool that uses a table of an unrelated lab, handles several name orders and many shifts in one table, gives a confidence for each row, and refuses when unsure. A later keyword search also covered patents and theses. The search supports a specific combination of features as a contribution. A priority claim would need broader review. [Search record](rowfix_novelty3_2026-12-31.md)
 
 ## Limits
-1. The mistakes in all three locked tests are made up, and the tool was built for such mistakes.
+1. All eight locked tests used deliberately corrupted tables. The later real-case comparison covers the nine confirmed cases that could be scored by row.
 2. In test 2, 5.8% wrong names is not low, and the tool expected 4.3%.
 3. The limit for wrong names was made easier before test 2 was locked (from 1% to half of the best rival).
 4. Most rivals are simple methods that we wrote. "Window by window" often names as many rows right. The gain of rowfix is mostly fewer wrong names.
 5. rowfix needs the rows in the order of the lab. GEO series tables are sorted by name, which hides it. The single sample files are needed.
 6. It cannot repair a random order.
-7. Only microarrays and mostly brain tissue were used. RNA sequencing was not tested.
+7. The benchmarks and scan concern microarrays. The initial tests focused on brain tissue, and test 8 and the second scan included other diseases. RNA-sequencing applicability is untested.
 8. Nobody outside this project has checked the work.
 
 ## How far is the goal?
@@ -74,7 +82,7 @@ This list is our own reading of the goal: a new, unique method that beats the ot
 | 3. Does not harm correct tables | Done | At most 0.31% wrong names in test 1, 0.0% in every table of test 2 |
 | 4. Repairs real tables | Done (2026-12-31) | 12 new series, rowfix unchanged. In the 9 that could be scored 99.4% right and 0.01% wrong. The scan finds mostly simple mistakes |
 | 5. Beats the other methods | Done | Test 3: by probe and by gene, with only a table of another lab. For tables sorted by gene the lead by gene is small, and it was a tie in test 2 |
-| 6. Compared with all close tools | Done | CADE (real code) and MuFu (our copy) in locked test 3; these are the close tools we found |
+| 6. Compared with identified close tools | Done | CADE (real code) and MuFu (our copy) in locked test 3; these are the close tools we found |
 | 7. Clearly unique | Partly | The combination, not the idea; papers, patents and theses searched by keyword, no legal search |
 | 8. The labs confirm the mistake | Open | Waiting for answers |
 | 9. The mistake changes a scientific result | Done | For a user of the public tables: 0 or 1 of the 100 top genes is right, after the repair 83 to 90 (31 against another lab) |
@@ -82,9 +90,24 @@ This list is our own reading of the goal: a new, unique method that beats the ot
 
 **7 done, 2 partly, 1 open** (updated 2026-12-31). What is left needs people outside: the labs, a mathematician, and a patent or field expert.
 
-## Next
-1. Find out why rowfix gives no names in some easy cases when the correct table is an exact copy.
-2. Check 10: extend the proofs to neighbors that are not independent, because real tables need more rows than the proofs say (`paper/rowfix_math_2026-12-28.md`). Done in part: `paper/rowfix_math2_2026-12-28.md` (loose bounds, not checked by a mathematician).
+## Run on a table
+
+Use Python 3.14 with NumPy, SciPy and Numba. Import from the repository root. Keep the suspect table in its original row order and use probe IDs. Each value matrix has probe rows and sample columns. Each reference must be a correctly labeled table from the same platform.
+
+```python
+from src.rowfix import repair, repair_many
+
+single = repair(values, probe_ids, reference_values, reference_ids)
+pooled = repair_many(values, probe_ids, [(ref_ids_a, ref_a), (ref_ids_b, ref_b)])
+```
+
+Both calls return a dictionary whose `name` list has one entry per input row. An entry of `None` means the tool abstained. Treat the scores as internal decision scores. When a raw or exact verified copy is available, match directly to it and check all retained labels before downstream analysis.
+
+## Open checks
+
+- External lab confirmation and independent replication are pending. The scan’s count and identification records are reported separately.
+- The exact-copy instability was fixed and checked on spent tables. [Fix and checks](rowfix_fix_exact_copy_2026-12-28.md)
+- The dependence bounds are looser than the independent-row results. External mathematical review remains open. [Bounds](rowfix_math2_2026-12-28.md) · [Internal review](rowfix_math_check_2026-12-31.md)
 
 ## Sources
 - Test 1: `paper/rowfix_test_rules_2026-12-26.md`, `output/rowfix_test_2026-12-26.json`
