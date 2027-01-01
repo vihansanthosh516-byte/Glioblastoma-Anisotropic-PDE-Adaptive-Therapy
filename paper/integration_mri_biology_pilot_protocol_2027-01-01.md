@@ -1,0 +1,23 @@
+# Integration pilot: MRI biopsy location and MES-like RNA in glioblastoma
+
+Protocol fixed on 2027-01-01 before opening Mathur Table S5 expression values. This is one retrospective, single-center spatial pilot. The existing project used Mathur Table S1 for a design audit. The source publication already studied relationships between geometry, purity, and RNA programs.
+
+## Question
+
+Within a patient with newly diagnosed IDH-wildtype glioblastoma, does bulk RNA expression of the externally defined Neftel MESlike2 program decrease from the MRI-defined tumor centroid toward the periphery, after accounting for contrast enhancement and tumor purity? Neftel describes this program as hypoxia- and glycolysis-associated. Mathur reports that a cohort-derived hypoxia module overlaps MES2 and describes a core-associated necrotic example. The contribution here is a patient-by-patient estimate of this fixed module's geometry association with the same covariate adjustment, including directional consistency and dependence on individual patients. [Ravi et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC10337060/) previously reported core enrichment of a hypoxia-associated MES2 program.
+
+## Data and eligibility
+
+- Mathur [source article](https://doi.org/10.1016/j.cell.2023.12.013), public [Table S1](https://ars.els-cdn.com/content/image/1-s2.0-S0092867423013454-mmc1.xlsx) sheet B and [Table S5](https://ars.els-cdn.com/content/image/1-s2.0-S0092867423013454-mmc5.xlsx) section A. The two supplements provide specimen and patient identifiers, MRI-derived relative distance and contrast-enhancement status, DNA-derived purity, and normalized bulk RNA. Measure distance on the published scale from centroid (0) toward the segmented periphery (1).
+- Include biopsy rows with RNA marked Yes, numeric distance and genomic purity in [0,1], and unambiguous contrast enhancement (Yes or No). Exclude Border. Match each biopsy to exactly one expression column by its published sample identifier. The metadata-only screen yielded 88 eligible biopsy rows across 10 donors before verifying expression. Six patients have both contrast-enhancement categories among these rows.
+- Use the fixed 50 genes in the MESlike2 column of the existing Neftel module file (SHA-256 `046905b6ba1e336f28c9c4dca9e8a2fa8f05cd011c2508cf2d8a78826545ce25`). Compute their arithmetic mean in the published quantile-normalized log2(TPM+1) matrix. Match exact gene symbols. If a symbol occurs on multiple expression rows, average those rows before calculating the program score. Require at least 40 of the 50 genes globally and finite values for every matched gene in a scored biopsy. [Neftel et al.](https://doi.org/10.1016/j.cell.2019.06.024) · [Module release](https://singlecell.broadinstitute.org/single_cell/study/SCP393/single-cell-rna-seq-of-adult-and-pediatric-glioblastoma)
+
+## Analysis
+
+Fit separate ordinary least squares regressions per patient. The response is the program score. Predictors are an intercept, relative distance, genomic purity, and contrast enhancement. In patients where purity or contrast enhancement is constant, omit the constant term for that predictor. Include a patient only with positive residual degrees of freedom and a full-rank design. Express each slope per 0.25 increase in relative distance and weight patients equally. Report patient count, biopsy count, effect signs, median slope, and a conservative exact sign-based interval for the population median of the slope estimates. Keep zero slopes out of the sign test and report them separately. Use a two-sided exact sign test and describe directional support if the interval is entirely below zero. Interpret wide intervals as uncertainty. The inference treats patients as the independent units and reflects heterogeneous and noisy within-patient slope estimates.
+
+Report unadjusted slopes on the same biopsies and leave-one-patient-out median slopes as sensitivities. For purity-method sensitivity, use only biopsies with a numeric pathologist estimate of tumor nuclei and compute matched genomic- and pathology-adjusted slopes on those same rows and patients. Summarize how many primary-patient slope signs are stable across all estimable single-biopsy deletions. The sensitivity checks do not select the primary estimate.
+
+## Limits
+
+The bulk score also reflects tissue composition. Purity adjustment cannot isolate the malignant-cell program or eliminate all composition bias. MRI distance summarizes sampled geometry and contrast enhancement. These data cannot estimate the effect of ADC, perfusion, or MRI texture. The cohort is small and accessible for retrospective analysis. Independent replication would require a separate, harmonized MRI-biopsy cohort.
