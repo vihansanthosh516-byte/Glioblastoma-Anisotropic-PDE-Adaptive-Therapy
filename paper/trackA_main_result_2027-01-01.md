@@ -12,7 +12,9 @@ A three-gene rule scores CDKN2A, CDKN2B and MTAP as log2(1+TPM) ([model.json](..
 
 On 1,265 evaluable CPTAC non-brain tumours, it sent **222 (17.5%)** for DNA testing first and found **110 of 126** whole-gene losses. Recall was **0.873**, with a one-sided 95% lower bound of **0.814**.
 
-All five locked pass marks were met ([aggregate.json](../output/trackA_pancan_test/aggregate.json); rules in [prereg](trackA_pancan_prereg_LOCKED_2026-12-30.md), lock `9aa13bc`, start marker `8ab0a13`).
+All five locked pass marks were met ([aggregate.json](../output/trackA_pancan_test/aggregate.json); rules in [prereg](trackA_pancan_prereg_LOCKED_2026-12-30.md), lock `9aa13bc`, start marker `8ab0a13`). An independent recount of the aggregate file confirms the site totals, the exact lower bound, and that 109 losses were the minimum needed to pass. The bound at 108 would have been 0.796 ([readback](../output/trackA_pancan_test_readback.json), [script](../src/trackA_pancan_readback.py)).
+
+![Losses found per CPTAC site by the frozen three-gene rule](../output/trackA_pancan_test_figure.png)
 
 | Pass mark | Needed | Observed |
 |---|---:|---:|

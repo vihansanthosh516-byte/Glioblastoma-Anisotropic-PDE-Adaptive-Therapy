@@ -60,3 +60,10 @@ Vihan approved the development check on the 693 batch ("Yes, MGMT from RNA", 17:
 - Labelled WHO IV tumours with RNA in the 693 batch: 199. This is fewer than the 250 guessed above.
 - The 693 and 325 batches share no sample ID. Only the header line of the 325 expression file was read. This does not rule out one patient having two different IDs.
 - The Zhang ten-gene baseline is retrained on 693, as planned.
+
+## Closed, 2027-01-01
+Development said no-go on both sets, so no test was run and CGGA 325 stays unopened.
+- CGGA 693: best method +0.035 over the best baseline, below the +0.05 rule. Every method was near chance, and the labels look unreliable ([result](trackA_mgmt_dev_result_2026-12-31.md)).
+- TCGA-GBM with STP27 array labels: the mixture model scored 0.917, below MGMT plus cell markers at 0.941 (`output/trackA_mgmt_tcga_dev.json`).
+
+The idea is closed. Vihan chose to finish Track A with the CPTAC CDKN2A result ([main result](trackA_main_result_2027-01-01.md)).
