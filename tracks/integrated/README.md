@@ -1,5 +1,7 @@
 # Integrated phase — synthetic bridge across Tracks A, B, and C
 
+**Current Integration study (2027-01-01).** The [real MRI and biopsy RNA results](../../paper/integration_mri_biology_result_2027-01-01.md) are the entry point for the restarted science track. This page records the earlier simulation plan.
+
 ## Question
 
 In synthetic glioblastoma-like worlds, will a finite-set dependence-aware minimax treatment controller improve the predeclared utility over a matched finite-set conditional-independence (`d = 0`) controller when both receive the same molecular-like and MRI-like observations and treatment options?
