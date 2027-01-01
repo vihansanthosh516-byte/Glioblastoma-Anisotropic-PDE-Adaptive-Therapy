@@ -29,6 +29,7 @@
 1. The per-biopsy metadata file in the authors' `LeeCurtin/HGG_Monocle_CIBERSORTx` repository. This session was refused access, and the user got a 404 page on 2027-01-01, so its columns are unknown.
 2. A relative centroid-to-boundary distance and a DNA-based purity value for each biopsy. The paper reports neither.
    Update, 2027-01-01: the [supplementary methods](https://www.biorxiv.org/content/biorxiv/early/2026/09/12/2022.03.23.485500/DC2/embed/media-2.pdf) say the authors obtained three-dimensional biopsy coordinates and segmented the MRI abnormalities, so they could compute the distance. [Tables S2 and S3](https://www.biorxiv.org/content/biorxiv/early/2026/09/12/2022.03.23.485500/DC1/embed/media-1.pdf) give cohort totals only: 46 of 54 patients with known status are IDH-wildtype, 153 of 202 samples are primary, and 72 of 195 located samples are nonenhancing. No per-biopsy row, coordinate or purity value is in the supplement.
+   Size: the public [Synapse page](https://www.synapse.org/Synapse:syn74801419) describes D6 as 45 biopsies from 15 high-grade glioma patients, a mean of 3 each. The Mathur model needs at least 5 biopsies in a patient when distance, purity and enhancement all vary, so D6 alone probably cannot support an exact replication. The per-patient counts are not known.
 3. Proof that D6 patients are not in Hu 2023 or any other set used here. Primary and recurrent cases must also be separated (the recurrent subcohort is 38 samples from 12 patients).
 
 Synapse needed a login for the earlier Hu counts, so the same is likely here.
