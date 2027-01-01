@@ -353,3 +353,8 @@ Rules and result: `paper/rowfix_test6_rules_2026-12-31.md`, `paper/rowfix_test6_
 - Small tables, most varying rows: 84.4% right, 1.2% wrong; lead over one correct table 0.292 (0.188 to 0.404), over the best rival with the same help 0.614 (0.546 to 0.687).
 - Weakest: many names lost (34.2% right on most varying rows), sorted by gene (3.8% wrong). No real mistakes in this test.
 - Not a survival test, so the real-survival score stays 3 PASS, 9 FAIL. Source: `output/rowfix_test8_2026-12-31.json`, `paper/rowfix_test8_result_2026-12-31.md`.
+
+## Update 2026-12-31: second scan for real misplaced names, all diseases (not a locked test of rowfix)
+- 13,239 entries of seven chips, 11,609 checkable. 12 new series from 12 contact persons confirmed by the labs' raw files, 9 with a paper. The 3 known ones were found again.
+- 9 tables could be scored by row: rowfix 99.4% right, 0.01% wrong; window by window 98.8% and 0.9%. Weak: the scan finds only mistakes that a shift explains; scoring was added after the first finds.
+- Not a survival test, so the real-survival score stays 3 PASS, 9 FAIL. Source: `output/rowfix_scan2_2026-12-31.json`, `paper/rowfix_scan2_result_2026-12-31.md`.

@@ -69,18 +69,18 @@ This list is our own reading of the goal: a new, unique method that beats the ot
 
 | Check | State | Why |
 |---|---|---|
-| 1. The problem is real | Done | 3 public series, confirmed with outside data |
-| 2. Passes a locked test | Done | 3 of 3 |
+| 1. The problem is real | Done | 3 public series in the first scan and 12 more from 12 labs in the second, confirmed with outside data |
+| 2. Passes a locked test | Done | Tests 1, 2, 3 and 8 passed; tests 4 to 7 of versions in between failed |
 | 3. Does not harm correct tables | Done | At most 0.31% wrong names in test 1, 0.0% in every table of test 2 |
-| 4. Repairs real tables | Partly | 3 series, but one was used for development and all missed one scan limit |
+| 4. Repairs real tables | Done (2026-12-31) | 12 new series, rowfix unchanged. In the 9 that could be scored 99.4% right and 0.01% wrong. The scan finds mostly simple mistakes |
 | 5. Beats the other methods | Done | Test 3: by probe and by gene, with only a table of another lab. For tables sorted by gene the lead by gene is small, and it was a tie in test 2 |
 | 6. Compared with all close tools | Done | CADE (real code) and MuFu (our copy) in locked test 3; these are the close tools we found |
-| 7. Clearly unique | Partly | The combination, not the idea; search not complete |
+| 7. Clearly unique | Partly | The combination, not the idea; papers, patents and theses searched by keyword, no legal search |
 | 8. The labs confirm the mistake | Open | Waiting for answers |
 | 9. The mistake changes a scientific result | Done | For a user of the public tables: 0 or 1 of the 100 top genes is right, after the repair 83 to 90 (31 against another lab) |
-| 10. Real mathematics | Partly | Four short proofs, right in simulation; real tables break one assumption, and the tools are standard |
+| 10. Real mathematics | Partly | Six short proofs, checked twice by us; the tools are standard, and no mathematician has checked them |
 
-**6 done, 3 partly, 1 open.**
+**7 done, 2 partly, 1 open** (updated 2026-12-31). What is left needs people outside: the labs, a mathematician, and a patent or field expert.
 
 ## Next
 1. Find out why rowfix gives no names in some easy cases when the correct table is an exact copy.
@@ -91,6 +91,7 @@ This list is our own reading of the goal: a new, unique method that beats the ot
 - Test 2: `paper/rowfix_test2_rules_2026-12-26.md`, `paper/rowfix_test2_result_2026-12-27.md`, `output/rowfix2_test_2026-12-26.json`
 - Test 3: `paper/rowfix_test3_rules_2026-12-28.md`, `paper/rowfix_test3_result_2026-12-28.md`, `output/rowfix_test3_2026-12-28.json`
 - Scan: `paper/rowfix_scan_rules_2026-12-26.md`. The files with study numbers are kept private until the labs answer.
+- Second scan, all diseases: `paper/rowfix_scan2_rules_2026-12-31.md`, `paper/rowfix_scan2_result_2026-12-31.md`
 - Older tools: `paper/rowfix_vs_cade_2026-12-28.md`, `paper/rowfix_vs_mufu_2026-12-28.md`
 - Novelty: `paper/rowfix_novelty_2026-12-27.md`
 - Novelty, second search: `paper/rowfix_novelty2_2026-12-28.md`
