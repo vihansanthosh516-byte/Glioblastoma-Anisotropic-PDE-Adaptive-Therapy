@@ -30,7 +30,7 @@ def read_metadata(path):
         raise ValueError("Mathur Table S1 does not match the audited release")
     workbook = load_workbook(path, read_only=True, data_only=True)
     try:
-        rows = workbook["B. Sample information"].iter_rows(min_row=3, values_only=True)
+        rows = workbook["B. Sample information"].iter_rows(min_row=2, values_only=True)
         header = next(rows)
         required = {"ID", "Patient", "Dist", "Purity", "CEL", "RNA-Seq", "Estimated tumor nuclei (%)"}
         if not required.issubset(header):
