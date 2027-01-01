@@ -2,6 +2,7 @@
 
 ## Track navigation and integrated handoff
 
+- **Integration replication search (2027-01-01, latest): no checked cohort qualified, no test run.** The STEMRI lead remains unreplicated. Best distance-route lead is Curtin et al. batch D6 (Synapse syn74801419); its per-biopsy metadata, distance, purity and patient overlap with the already used Hu 2023 set are unverified. Best spectroscopy lead is the Amsterdam FRONTIER cohort, which reports no RNA. The GEO screen is incomplete. Next: get the Curtin metadata file, finish the GEO screen, and lock rules before opening expression. [Search record](paper/integration_replication_cohort_search_2027-01-01.md).
 - **Integration, real MRI plus tumor biology (2027-01-01, read first): two pilots complete, both inconclusive.** The Mathur distance analysis used 88 biopsies from 10 patients. The independent STEMRI spectroscopy analysis used 20 biopsies from 10 patients. The fixed MESlike2 score showed no consistent distance gradient, and the high-CNI association was suggestive with an interval spanning zero. [Results and cohort audit](paper/integration_mri_biology_result_2027-01-01.md).
 
 **Track A roadmap.** See the [completion plan](paper/trackA_completion_plan.md) for the three evidence gates, parallel workstreams, lock checklist, and decisions after failure.
