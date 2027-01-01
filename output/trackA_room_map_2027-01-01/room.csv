@@ -1,0 +1,26 @@
+kind,gene,pos,neg,auc_cognate_rna
+mut,PDGFRA,8,164,0.159
+mut,EGFR,32,140,0.297
+mut,PIK3R1,14,158,0.398
+mut,TP53,38,134,0.416
+mut_or_homdel,TP53,38,134,0.416
+mut,PTEN,42,130,0.529
+chr7_gain,arm mean,143,29,0.549
+mut,ATRX,8,164,0.556
+mut,PIK3CA,13,159,0.596
+amp,CDK6,9,163,0.615
+mut,SPTA1,13,159,0.617
+mut_or_homdel,PTEN,54,118,0.621
+chr10_loss,arm mean,160,12,0.691
+mut_or_homdel,NF1,12,160,0.701
+mut,NF1,12,160,0.701
+amp,MET,10,162,0.712
+mut_or_homdel,RB1,20,152,0.715
+mut,RB1,20,152,0.715
+homdel,PTEN,12,160,0.819
+homdel,CDKN2A,91,81,0.908
+amp,EGFR,87,85,0.93
+amp,PDGFRA,24,148,0.944
+amp,MDM4,16,156,0.967
+amp,CDK4,25,147,0.987
+amp,MDM2,16,156,0.987
