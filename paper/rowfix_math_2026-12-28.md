@@ -39,7 +39,7 @@ If all M places are equally likely, then for **every** method
 
 *Proof.* Fano's inequality. Given y, the information in x about the place is at most the sum over rows of h(x_i) - h(x_i | y, place) = (1/2) ln(1 / (1 - r^2)) = I. QED
 
-So fewer than about ln(M) / I rows can never be enough, and 2 ln(M) / I rows always are. The gap is a factor of 2. In the simulation 5% error was reached at 1.4 to 2.2 times ln(M) / I (on a coarse grid of L).
+So fewer than about ln(M) / I rows can never be enough. At 2 ln(M) / I rows the bound of theorem 1 is 1/2, and with 6 / I rows more it is 2.5%. So for large M the gap is a factor of 2. (Corrected 2026-12-31. The first version said that 2 ln(M) / I rows are "always enough", which was too strong.) In the simulation 5% error was reached at 1.4 to 2.2 times ln(M) / I (on a coarse grid of L).
 
 ## Theorem 3: without an order it does not work
 Let the n rows be in a random order. For every method that uses one level per row, the chance to name at least the share f of the rows right is at most

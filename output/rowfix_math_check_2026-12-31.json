@@ -1,0 +1,77 @@
+{
+ "T1 largest eigenvalue at most 4": {
+  "ok": true,
+  "largest": 4.0
+ },
+ "T1 determinant step (slack, must be 0 or more)": {
+  "ok": true,
+  "smallest": 0.0006077494079340384
+ },
+ "T1 shift step (slack, must be 0 or more)": {
+  "ok": true,
+  "smallest": 0.00012948378872121302
+ },
+ "T1 one wrong place, r 0.5, L 30": {
+  "ok": true,
+  "exact": 0.018299052944933464,
+  "shift_bound": 0.053488727860025946,
+  "bound": 0.05780021844716092
+ },
+ "T1 one wrong place, r 0.8, L 12": {
+  "ok": true,
+  "exact": 0.005004007919669566,
+  "shift_bound": 0.015838176012039164,
+  "bound": 0.023327999999999974
+ },
+ "T1 one wrong place, r 0.9, L 6": {
+  "ok": true,
+  "exact": 0.008787086602426511,
+  "shift_bound": 0.02504286124418681,
+  "bound": 0.04140953996363638
+ },
+ "T2 only a value: error allowed by theorem 1 at 2 ln(M)/I rows, and at 6/I rows more": {
+  "ok": null,
+  "at": 0.5,
+  "more": 0.024893534183931972
+ },
+ "T2 information per row at most I": {
+  "ok": true,
+  "real": 0.1598611432211145,
+  "limit": 0.22314355131420974
+ },
+ "T2 error at least Fano": {
+  "ok": true,
+  "real": 0.602129123524875,
+  "limit": 0.3390359525563189
+ },
+ "T3 ball count": {
+  "ok": true
+ },
+ "T3 only a value: the 18% example": {
+  "ok": null,
+  "chance": 0.18019902255773598
+ },
+ "T4 r 0.5": {
+  "ok": true,
+  "formula": 0.37662414278557504,
+  "simulated": 0.37665000260730286
+ },
+ "T4 r 0.9": {
+  "ok": true,
+  "formula": 0.19115891201919882,
+  "simulated": 0.19121519614867621
+ },
+ "T5 formula for one wrong place": {
+  "ok": true,
+  "largest_gap": 0.0025440496115344546
+ },
+ "T6 one wrong segment stays under its term": {
+  "ok": true,
+  "largest_excess": -0.0001395440492620184
+ },
+ "T6 whole path, all rows under the bound": {
+  "ok": true,
+  "most_real": 0.089025,
+  "bound_there": 1.657980803201846
+ }
+}
