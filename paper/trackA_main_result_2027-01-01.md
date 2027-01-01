@@ -1,0 +1,87 @@
+# Track A main result: a frozen three-gene RNA rule sends DNA tests first to tumours with whole-gene CDKN2A loss (2027-01-01)
+
+**Status.** Vihan chose this as the Track A write-up on 2027-01-01, after the search for a new method found no open-data route with room. **It is a transfer result and a strong baseline, not a new method. The project's uniqueness rule is not met.** Research on stored public data only. No clinical claim.
+
+## Question
+In an archive of tumours with bulk RNA but no DNA test yet, can RNA decide which tumours to send for DNA testing first, so that most tumours with whole-gene CDKN2A loss are found while only a minority are sent?
+
+**DNA truth:** the CDKN2A gene row with minimum = copy number = maximum = 0. Mixed rows are excluded.
+
+## Headline (one locked run, A23-P)
+A three-gene rule scores CDKN2A, CDKN2B and MTAP as log2(1+TPM) ([model.json](../output/trackA_pancan_release/model.json)). It was trained, and its cutoff set, on nine TCGA cancers, then frozen before any CPTAC file was opened.
+
+On 1,265 evaluable CPTAC non-brain tumours, it sent **222 (17.5%)** for DNA testing first and found **110 of 126** whole-gene losses. Recall was **0.873**, with a one-sided 95% lower bound of **0.814**.
+
+All five locked pass marks were met ([aggregate.json](../output/trackA_pancan_test/aggregate.json); rules in [prereg](trackA_pancan_prereg_LOCKED_2026-12-30.md), lock `9aa13bc`, start marker `8ab0a13`).
+
+| Pass mark | Needed | Observed |
+|---|---:|---:|
+| Recall | at least 0.85 | 0.873 |
+| One-sided 95% lower bound | at least 0.80 | 0.814 |
+| Share sent | at most 0.50 | 0.175 |
+| Recall above random sending within site | at least 0.15 | 0.631 |
+| Site-stratified enrichment p | at most 0.05 | 4.7e-66 |
+
+**Weakest point: the pass was narrow and uneven.**
+- 109 losses were needed, and 110 were found ([write-up](trackA_pancan_result_2026-12-30.md)).
+- Three of the four sites with enough patients reached 0.85 on their own: lung squamous 21/21, lung adeno 28/29 and head and neck 19/22. Melanoma reached 26/31 (0.84).
+- Pancreas, with too few patients for its own reading, found 9 of 14.
+
+## The three locked tests of the CDKN2A lane
+| Test | Data (truth) | Rule | Result | File |
+|---|---|---|---|---|
+| A23-R, 2026-12-13 | CPTAC GBM, 62 evaluable (AscatNGS) | A23 constrained model, GBM-trained | **Passed triage**: 29 of 30 losses in 37 sent. Superiority over baselines failed | [result](trackA_a23_result_2026-12-13.md), [aggregate](../output/trackA_a23_confirmation/aggregate.json) |
+| A23-T, 2026-12-29 | TCGA-GBM, 172 (ASCAT3 on SNP6) | Same frozen model | **Failed**: 75/91 = 0.824, needed 0.85. 88 of 172 sent | [result](trackA_tcga_transfer_result_2026-12-29.md), [aggregate](../output/trackA_tcga_transfer/aggregate.json) |
+| A23-P, 2026-12-31 | CPTAC non-brain, 1,265 (AscatNGS) | Three-gene rule, TCGA-trained | **Passed**, pooled, uneven across cancers | as above |
+
+The A23-T failure was diagnosed after the outcome was known (post hoc). The misses sat in an older TCGA sequencing batch. The frozen score still ranked well within each batch, but its fixed cutoff did not carry over ([miss diagnosis](trackA_tcga_miss_diagnosis_2026-12-30.md), [idea sweep](trackA_idea_sweep_2026-12-31.md)). That led to the simpler rule with a cutoff learned across cancers.
+
+## Rivals on the same CPTAC tumours (descriptive only; no superiority test was locked)
+From [aggregate.json](../output/trackA_pancan_test/aggregate.json):
+
+| Method | Same-site AUC | Found / sent |
+|---|---:|---:|
+| **Three-gene, TCGA-trained (tested rule)** | 0.954 | 110 / 222 |
+| CDKN2A alone, TCGA-trained | 0.938 | 122 / 346 |
+| Three-gene, GBM-frozen cutoff | 0.947 | 80 / 113 |
+| CNAPE refit, GBM-frozen | 0.939 | 78 / 95 |
+| Genome-wide elastic net, GBM-frozen | 0.912 | 8 / 12 |
+| A23 constrained, GBM-frozen | 0.879 | 100 / 523 |
+| RCANE (published checkpoint) | 0.853 | no fixed cutoff |
+| Three-gene, MIX-style per-site cutoff, no labels | 0.954 | 125 / 632 |
+
+**Read this honestly:**
+- CDKN2A alone, at its TCGA cutoff, would also have met the marks: 122/126 found, 27% sent. It was not the locked rule, and it sends more tumours.
+- The gap between the trio and the CNAPE refit is not clear. The 95% bootstrap interval for the AUC gain is -0.006 to 0.039.
+- Cutoffs carried over from GBM fail outside GBM. So what transfers is a cutoff learned across cancers, not the scoring model.
+
+## What was tried and did not work (negative results, kept)
+- **Purity-aware rule.** On nine TCGA practice cancers (2,771 patients), adding published purity gave no gain, even at low purity. The gain over the trio was -0.0005 AUC, with a 95% interval of -0.0058 to 0.0044 ([gap check](trackA_pancan_gap_2026-12-31.md), [output](../output/trackA_pancan_gap_dev.json)).
+- **Reads spanning the deletion in RNA.** 1 of 32 losses had them, against 1 of 27 non-losses ([idea sweep](trackA_idea_sweep_2026-12-31.md)).
+- **MGMT promoter methylation from RNA, modelling normal-cell MGMT.** Both development checks said no-go, and no test set was used.
+  - TCGA: the new model scored 0.917, below the simple marker model's 0.941 ([output](../output/trackA_mgmt_tcga_dev.json)).
+  - CGGA: everything was near chance, and the labels look unreliable ([result](trackA_mgmt_dev_result_2026-12-31.md)).
+- **Other RNA-to-DNA questions in GBM.** Copy-number changes are already called by their own gene's RNA, with AUC 0.82-0.99. Point mutations leave almost no signal in processed RNA, at 0.60-0.66 even with 2,000 genes. PTEN protein (RPPA) did not beat RNA ([room map](trackA_room_map_2027-01-01.md), [screen](trackA_question_types_screen_2027-01-01.md)).
+
+## Weak points (all of them)
+1. **Not a new method.** RNA calls of CDKN2A loss are published (CNAPE, RCANE), and so is label-free cutoff recalibration (MIX, [arXiv 2612.43741](https://arxiv.org/abs/2612.43741)) ([prior art](trackA_pancan_prior_art_2026-12-31.md)).
+2. **Narrow and uneven pass.** Two fewer losses would have failed. Pancreas was weak, at 9/14.
+3. **Little evidence on unseen cancer types.** 124 of the 126 CPTAC losses came from types also used in training.
+4. **The DNA truth differs between training and test:** ASCAT3 on arrays, then AscatNGS on sequencing. Both can be wrong when a sample has few tumour cells.
+5. **Possible patient overlap.** It was not checked per patient between CPTAC and TCGA.
+6. **Rivals are reimplementations.** CNVkit and CopyKAT were not run on the pan-cancer set. MIX and BG14 were rebuilt from the paper. CNAPE is a refit of its gene map, not the authors' model.
+7. **The pathway was adaptive.** The pan-cancer rule was designed after the TCGA-GBM failure. Each test was locked before it ran, but the sequence of questions was not preregistered as a whole.
+8. **No clinical claim.** No cost, safety or treatment effect was measured.
+
+## Data now spent for CDKN2A RNA rules
+- CPTAC GBM
+- TCGA-GBM
+- CPTAC non-brain (1,318 listed)
+- Nine TCGA non-brain cancers
+
+**Still sealed:**
+- CPTAC GBM for MGMT (158)
+- CGGA 325 batch
+
+## What can be said
+A simple three-gene RNA rule, frozen in advance, carried over from TCGA to CPTAC. Across eight cancer sites, sending about 18% of tumours for DNA testing first would have found about 87% of whole-gene CDKN2A losses. It is a solid, reproducible baseline for any future method, and it shows that cutoff transfer, not model complexity, was the failure point in GBM.
