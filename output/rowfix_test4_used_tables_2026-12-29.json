@@ -1,0 +1,8962 @@
+[
+ {
+  "part": "small",
+  "table": "GSE5281",
+  "rows": "most varying",
+  "seed": 9600000,
+  "crash": [],
+  "runs": [
+   {
+    "kind": "none",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.985,
+      0.015
+     ],
+     "rowfix before": [
+      0.009,
+      0.015
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      0.985,
+      0.015
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.983983983983984,
+      0.014014014014014014
+     ],
+     "rowfix before": [
+      0.009009009009009009,
+      0.014014014014014014
+     ],
+     "window by window": [
+      0.8618618618618619,
+      0.03903903903903904
+     ],
+     "one shift": [
+      0.4964964964964965,
+      0.5025025025025025
+     ],
+     "nothing": [
+      0.48848848848848847,
+      0.5115115115115115
+     ],
+     "MuFu, all name orders and mean values": [
+      0.48848848848848847,
+      0.5115115115115115
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9486404833836858,
+      0.014098690835850957
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.6535750251762337,
+      0.2527693856998993
+     ],
+     "one shift": [
+      0.324269889224572,
+      0.675730110775428
+     ],
+     "nothing": [
+      0.33131923464249746,
+      0.6686807653575025
+     ],
+     "MuFu, all name orders and mean values": [
+      0.33131923464249746,
+      0.6686807653575025
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.983983983983984,
+      0.014014014014014014
+     ],
+     "rowfix before": [
+      0.009009009009009009,
+      0.014014014014014014
+     ],
+     "window by window": [
+      0.8698698698698699,
+      0.031031031031031032
+     ],
+     "one shift": [
+      0.5655655655655656,
+      0.43343343343343343
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.4194194194194194,
+      0.5805805805805806
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.6246153846153846,
+      0.009230769230769232
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.5066666666666667,
+      0.4164102564102564
+     ],
+     "one shift": [
+      0.14051282051282052,
+      0.8420512820512821
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.985,
+      0.015
+     ],
+     "rowfix before": [
+      0.008,
+      0.013
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.863
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.001,
+      0.905
+     ],
+     "nothing": [
+      0.001,
+      0.999
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.903
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.985,
+      0.015
+     ],
+     "rowfix before": [
+      0.009,
+      0.015
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      0.985,
+      0.015
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9789579158316634,
+      0.0
+     ],
+     "rowfix before": [
+      0.01903807615230461,
+      0.0
+     ],
+     "window by window": [
+      0.8376753507014028,
+      0.06412825651302605
+     ],
+     "one shift": [
+      0.7725450901803608,
+      0.22545090180360722
+     ],
+     "nothing": [
+      0.2124248496993988,
+      0.7875751503006012
+     ],
+     "MuFu, all name orders and mean values": [
+      0.2124248496993988,
+      0.7875751503006012
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.8508064516129032,
+      0.005040322580645161
+     ],
+     "rowfix before": [
+      0.006048387096774193,
+      0.01310483870967742
+     ],
+     "window by window": [
+      0.5897177419354839,
+      0.3175403225806452
+     ],
+     "one shift": [
+      0.4122983870967742,
+      0.5866935483870968
+     ],
+     "nothing": [
+      0.1280241935483871,
+      0.8719758064516129
+     ],
+     "MuFu, all name orders and mean values": [
+      0.1280241935483871,
+      0.8719758064516129
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.985,
+      0.015
+     ],
+     "rowfix before": [
+      0.009,
+      0.015
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      0.985,
+      0.015
+     ],
+     "nothing": [
+      0.009,
+      0.991
+     ],
+     "MuFu, all name orders and mean values": [
+      0.011,
+      0.989
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.09593326381647549,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.2283628779979145,
+      0.7101147028154328
+     ],
+     "one shift": [
+      0.043795620437956206,
+      0.9249217935349322
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0010427528675703858,
+      0.9989572471324296
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.985,
+      0.015
+     ],
+     "rowfix before": [
+      0.008,
+      0.013
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.863
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.002,
+      0.898
+     ],
+     "one shift": [
+      0.001,
+      0.859
+     ],
+     "nothing": [
+      0.001,
+      0.999
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.807
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.985,
+      0.015
+     ],
+     "rowfix before": [
+      0.009,
+      0.015
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      0.985,
+      0.015
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9949849548645938,
+      0.0020060180541624875
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.8816449348044132,
+      0.02106318956870612
+     ],
+     "one shift": [
+      0.5807422266800402,
+      0.4192577733199599
+     ],
+     "nothing": [
+      0.5807422266800402,
+      0.4192577733199599
+     ],
+     "MuFu, all name orders and mean values": [
+      0.5807422266800402,
+      0.4192577733199599
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.8993963782696177,
+      0.004024144869215292
+     ],
+     "rowfix before": [
+      0.0,
+      0.019114688128772636
+     ],
+     "window by window": [
+      0.641851106639839,
+      0.2635814889336016
+     ],
+     "one shift": [
+      0.5,
+      0.49798792756539234
+     ],
+     "nothing": [
+      0.06740442655935613,
+      0.9325955734406438
+     ],
+     "MuFu, all name orders and mean values": [
+      0.06740442655935613,
+      0.9325955734406438
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.97997997997998,
+      0.01901901901901902
+     ],
+     "rowfix before": [
+      0.009009009009009009,
+      0.014014014014014014
+     ],
+     "window by window": [
+      0.8818818818818819,
+      0.01901901901901902
+     ],
+     "one shift": [
+      0.8168168168168168,
+      0.18218218218218218
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.002002002002002002,
+      0.997997997997998
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.08602150537634409,
+      0.001075268817204301
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.3161290322580645,
+      0.6516129032258065
+     ],
+     "one shift": [
+      0.1053763440860215,
+      0.8698924731182796
+     ],
+     "nothing": [
+      0.001075268817204301,
+      0.9989247311827957
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001075268817204301,
+      0.9989247311827957
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.985,
+      0.015
+     ],
+     "rowfix before": [
+      0.008,
+      0.013
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.863
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.001,
+      0.858
+     ],
+     "nothing": [
+      0.001,
+      0.999
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.712
+     ]
+    }
+   }
+  ],
+  "seconds": 24
+ },
+ {
+  "part": "small",
+  "table": "GSE5281",
+  "rows": "by chance",
+  "seed": 9600010,
+  "crash": [],
+  "runs": [
+   {
+    "kind": "none",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.884,
+      0.0
+     ],
+     "rowfix before": [
+      0.969,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.7987987987987988,
+      0.0
+     ],
+     "rowfix before": [
+      0.9309309309309309,
+      0.0
+     ],
+     "window by window": [
+      0.8798798798798799,
+      0.021021021021021023
+     ],
+     "one shift": [
+      0.4294294294294294,
+      0.5705705705705706
+     ],
+     "nothing": [
+      0.4294294294294294,
+      0.5705705705705706
+     ],
+     "MuFu, all name orders and mean values": [
+      0.4294294294294294,
+      0.5705705705705706
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.7530241935483871,
+      0.0030241935483870967
+     ],
+     "rowfix before": [
+      0.780241935483871,
+      0.0010080645161290322
+     ],
+     "window by window": [
+      0.7147177419354839,
+      0.19254032258064516
+     ],
+     "one shift": [
+      0.14112903225806453,
+      0.8558467741935484
+     ],
+     "nothing": [
+      0.14717741935483872,
+      0.8528225806451613
+     ],
+     "MuFu, all name orders and mean values": [
+      0.14717741935483872,
+      0.6592741935483871
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.7997987927565392,
+      0.002012072434607646
+     ],
+     "rowfix before": [
+      0.9305835010060363,
+      0.008048289738430584
+     ],
+     "window by window": [
+      0.7364185110663984,
+      0.16901408450704225
+     ],
+     "one shift": [
+      0.37927565392354123,
+      0.6167002012072434
+     ],
+     "nothing": [
+      0.001006036217303823,
+      0.9989939637826962
+     ],
+     "MuFu, all name orders and mean values": [
+      0.24044265593561368,
+      0.7595573440643864
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.7274569402228976,
+      0.011144883485309016
+     ],
+     "rowfix before": [
+      0.6838905775075987,
+      0.0060790273556231
+     ],
+     "window by window": [
+      0.5724417426545086,
+      0.3394123606889564
+     ],
+     "one shift": [
+      0.2563323201621074,
+      0.7416413373860182
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.06281661600810537,
+      0.8125633232016211
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.836,
+      0.0
+     ],
+     "rowfix before": [
+      0.914,
+      0.0
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.959
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.0,
+      0.9
+     ],
+     "one shift": [
+      0.0,
+      0.467
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.864
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.96,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9919759277833501,
+      0.0
+     ],
+     "rowfix before": [
+      0.9538615847542627,
+      0.0010030090270812437
+     ],
+     "window by window": [
+      0.8545636910732196,
+      0.048144433299899696
+     ],
+     "one shift": [
+      0.49648946840521563,
+      0.5035105315947843
+     ],
+     "nothing": [
+      0.49648946840521563,
+      0.5035105315947843
+     ],
+     "MuFu, all name orders and mean values": [
+      0.49648946840521563,
+      0.5035105315947843
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9123867069486404,
+      0.01812688821752266
+     ],
+     "rowfix before": [
+      0.9063444108761329,
+      0.021148036253776436
+     ],
+     "window by window": [
+      0.5981873111782477,
+      0.3081570996978852
+     ],
+     "one shift": [
+      0.3393756294058409,
+      0.6606243705941591
+     ],
+     "nothing": [
+      0.3393756294058409,
+      0.6606243705941591
+     ],
+     "MuFu, all name orders and mean values": [
+      0.3393756294058409,
+      0.6606243705941591
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9939879759519038,
+      0.003006012024048096
+     ],
+     "rowfix before": [
+      0.9498997995991983,
+      0.001002004008016032
+     ],
+     "window by window": [
+      0.8336673346693386,
+      0.06813627254509018
+     ],
+     "one shift": [
+      0.6172344689378757,
+      0.38276553106212424
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.6172344689378757,
+      0.38276553106212424
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.6787564766839378,
+      0.03005181347150259
+     ],
+     "rowfix before": [
+      0.6290155440414508,
+      0.027979274611398965
+     ],
+     "window by window": [
+      0.28808290155440414,
+      0.644559585492228
+     ],
+     "one shift": [
+      0.20103626943005182,
+      0.78860103626943
+     ],
+     "nothing": [
+      0.0010362694300518134,
+      0.9989637305699481
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0010362694300518134,
+      0.894300518134715
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.96,
+      0.0
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.904
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.0,
+      0.9
+     ],
+     "one shift": [
+      0.003,
+      0.989
+     ],
+     "nothing": [
+      0.002,
+      0.998
+     ],
+     "MuFu, all name orders and mean values": [
+      0.002,
+      0.71
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.993,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9689067201604814,
+      0.0
+     ],
+     "rowfix before": [
+      0.9889669007021064,
+      0.0010030090270812437
+     ],
+     "window by window": [
+      0.753259779338014,
+      0.14944834503510532
+     ],
+     "one shift": [
+      0.9358074222668004,
+      0.06118355065195587
+     ],
+     "nothing": [
+      0.06118355065195587,
+      0.9388164493480441
+     ],
+     "MuFu, all name orders and mean values": [
+      0.06118355065195587,
+      0.9388164493480441
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9546370967741935,
+      0.014112903225806451
+     ],
+     "rowfix before": [
+      0.9163306451612904,
+      0.005040322580645161
+     ],
+     "window by window": [
+      0.6532258064516129,
+      0.2540322580645161
+     ],
+     "one shift": [
+      0.3165322580645161,
+      0.6824596774193549
+     ],
+     "nothing": [
+      0.27923387096774194,
+      0.7207661290322581
+     ],
+     "MuFu, all name orders and mean values": [
+      0.27923387096774194,
+      0.5917338709677419
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9809045226130654,
+      0.006030150753768844
+     ],
+     "rowfix before": [
+      0.964824120603015,
+      0.010050251256281407
+     ],
+     "window by window": [
+      0.7326633165829146,
+      0.17185929648241205
+     ],
+     "one shift": [
+      0.5226130653266332,
+      0.4723618090452261
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.11959798994974874,
+      0.8804020100502512
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.7735042735042735,
+      0.0405982905982906
+     ],
+     "rowfix before": [
+      0.4732905982905983,
+      0.08012820512820513
+     ],
+     "window by window": [
+      0.16987179487179488,
+      0.7916666666666666
+     ],
+     "one shift": [
+      0.0438034188034188,
+      0.9465811965811965
+     ],
+     "nothing": [
+      0.0010683760683760685,
+      0.9989316239316239
+     ],
+     "MuFu, all name orders and mean values": [
+      0.009615384615384616,
+      0.9134615384615384
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.988,
+      0.0
+     ],
+     "rowfix before": [
+      0.993,
+      0.0
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.848
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.003,
+      0.897
+     ],
+     "one shift": [
+      0.0,
+      0.952
+     ],
+     "nothing": [
+      0.001,
+      0.999
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.999
+     ]
+    }
+   }
+  ],
+  "seconds": 24
+ },
+ {
+  "part": "small",
+  "table": "GSE50161",
+  "rows": "most varying",
+  "seed": 9600100,
+  "crash": [],
+  "runs": [
+   {
+    "kind": "none",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.124,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9979959919839679,
+      0.0
+     ],
+     "rowfix before": [
+      0.12424849699398798,
+      0.0
+     ],
+     "window by window": [
+      0.8567134268537074,
+      0.045090180360721446
+     ],
+     "one shift": [
+      0.7424849699398798,
+      0.25551102204408815
+     ],
+     "nothing": [
+      0.25551102204408815,
+      0.7444889779559118
+     ],
+     "MuFu, all name orders and mean values": [
+      0.25551102204408815,
+      0.6482965931863728
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9838872104733132,
+      0.005035246727089627
+     ],
+     "rowfix before": [
+      0.08962739174219536,
+      0.0
+     ],
+     "window by window": [
+      0.49748237663645517,
+      0.40886203423967776
+     ],
+     "one shift": [
+      0.27492447129909364,
+      0.7230614300100705
+     ],
+     "nothing": [
+      0.25478348439073517,
+      0.7452165156092648
+     ],
+     "MuFu, all name orders and mean values": [
+      0.25478348439073517,
+      0.7452165156092648
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9899699097291875,
+      0.0020060180541624875
+     ],
+     "rowfix before": [
+      0.12437311935807423,
+      0.0
+     ],
+     "window by window": [
+      0.7522567703109327,
+      0.15045135406218657
+     ],
+     "one shift": [
+      0.6078234704112337,
+      0.3921765295887663
+     ],
+     "nothing": [
+      0.0010030090270812437,
+      0.9989969909729187
+     ],
+     "MuFu, all name orders and mean values": [
+      0.6078234704112337,
+      0.3921765295887663
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9979959919839679,
+      0.0
+     ],
+     "rowfix before": [
+      0.12424849699398798,
+      0.0
+     ],
+     "window by window": [
+      0.8557114228456913,
+      0.04609218436873747
+     ],
+     "one shift": [
+      0.40480961923847697,
+      0.5951903807615231
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.40480961923847697,
+      0.5951903807615231
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.093,
+      0.0
+     ],
+     "window by window": [
+      0.751,
+      0.149
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.52
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.002,
+      0.882
+     ],
+     "nothing": [
+      0.002,
+      0.998
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.56
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.124,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9979959919839679,
+      0.0
+     ],
+     "rowfix before": [
+      0.12424849699398798,
+      0.0
+     ],
+     "window by window": [
+      0.8537074148296593,
+      0.04809619238476954
+     ],
+     "one shift": [
+      0.7454909819639278,
+      0.25250501002004005
+     ],
+     "nothing": [
+      0.25250501002004005,
+      0.7474949899799599
+     ],
+     "MuFu, all name orders and mean values": [
+      0.25250501002004005,
+      0.6513026052104208
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9939759036144579,
+      0.0
+     ],
+     "rowfix before": [
+      0.1214859437751004,
+      0.001004016064257028
+     ],
+     "window by window": [
+      0.6024096385542169,
+      0.30120481927710846
+     ],
+     "one shift": [
+      0.48293172690763053,
+      0.5170682730923695
+     ],
+     "nothing": [
+      0.48293172690763053,
+      0.5170682730923695
+     ],
+     "MuFu, all name orders and mean values": [
+      0.48293172690763053,
+      0.5170682730923695
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9939698492462311,
+      0.0010050251256281408
+     ],
+     "rowfix before": [
+      0.12462311557788945,
+      0.0
+     ],
+     "window by window": [
+      0.7959798994974875,
+      0.10854271356783919
+     ],
+     "one shift": [
+      0.3437185929648241,
+      0.6552763819095477
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0010050251256281408,
+      0.6834170854271356
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9704081632653061,
+      0.01020408163265306
+     ],
+     "rowfix before": [
+      0.07857142857142857,
+      0.0020408163265306124
+     ],
+     "window by window": [
+      0.560204081632653,
+      0.35816326530612247
+     ],
+     "one shift": [
+      0.07040816326530612,
+      0.9193877551020408
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.8244897959183674
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.093,
+      0.0
+     ],
+     "window by window": [
+      0.751,
+      0.149
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.52
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.0,
+      0.9
+     ],
+     "one shift": [
+      0.0,
+      0.923
+     ],
+     "nothing": [
+      0.001,
+      0.999
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.711
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.124,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9969909729187563,
+      0.0
+     ],
+     "rowfix before": [
+      0.12437311935807423,
+      0.0
+     ],
+     "window by window": [
+      0.8365095285857572,
+      0.06619859578736209
+     ],
+     "one shift": [
+      0.5356068204613842,
+      0.46439317953861586
+     ],
+     "nothing": [
+      0.5356068204613842,
+      0.46439317953861586
+     ],
+     "MuFu, all name orders and mean values": [
+      0.5356068204613842,
+      0.46439317953861586
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9899396378269618,
+      0.001006036217303823
+     ],
+     "rowfix before": [
+      0.09456740442655935,
+      0.001006036217303823
+     ],
+     "window by window": [
+      0.6187122736418511,
+      0.28672032193158953
+     ],
+     "one shift": [
+      0.335010060362173,
+      0.6639839034205232
+     ],
+     "nothing": [
+      0.24346076458752516,
+      0.7565392354124748
+     ],
+     "MuFu, all name orders and mean values": [
+      0.24346076458752516,
+      0.7565392354124748
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9909547738693467,
+      0.0010050251256281408
+     ],
+     "rowfix before": [
+      0.12462311557788945,
+      0.0
+     ],
+     "window by window": [
+      0.7768844221105528,
+      0.12763819095477386
+     ],
+     "one shift": [
+      0.19396984924623115,
+      0.8050251256281407
+     ],
+     "nothing": [
+      0.0010050251256281408,
+      0.9989949748743718
+     ],
+     "MuFu, all name orders and mean values": [
+      0.16080402010050251,
+      0.8391959798994975
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.0,
+      0.9761388286334056
+     ],
+     "one shift": [
+      0.01193058568329718,
+      0.9761388286334056
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.7505422993492408
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.093,
+      0.0
+     ],
+     "window by window": [
+      0.751,
+      0.149
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.52
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.001,
+      0.952
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.711
+     ]
+    }
+   }
+  ],
+  "seconds": 26
+ },
+ {
+  "part": "small",
+  "table": "GSE50161",
+  "rows": "by chance",
+  "seed": 9600110,
+  "crash": [],
+  "runs": [
+   {
+    "kind": "none",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.735,
+      0.053
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.995987963891675,
+      0.0010030090270812437
+     ],
+     "rowfix before": [
+      0.7151454363089268,
+      0.05416248746238716
+     ],
+     "window by window": [
+      0.8565697091273822,
+      0.04613841524573721
+     ],
+     "one shift": [
+      0.4944834503510532,
+      0.5055165496489469
+     ],
+     "nothing": [
+      0.4944834503510532,
+      0.5055165496489469
+     ],
+     "MuFu, all name orders and mean values": [
+      0.4944834503510532,
+      0.5055165496489469
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9859154929577465,
+      0.004024144869215292
+     ],
+     "rowfix before": [
+      0.6509054325955734,
+      0.07042253521126761
+     ],
+     "window by window": [
+      0.5764587525150905,
+      0.3289738430583501
+     ],
+     "one shift": [
+      0.49798792756539234,
+      0.5010060362173038
+     ],
+     "nothing": [
+      0.37424547283702214,
+      0.6257545271629779
+     ],
+     "MuFu, all name orders and mean values": [
+      0.37424547283702214,
+      0.6257545271629779
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.735,
+      0.053
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9263485477178424,
+      0.017634854771784232
+     ],
+     "rowfix before": [
+      0.30186721991701243,
+      0.04149377593360996
+     ],
+     "window by window": [
+      0.2157676348547718,
+      0.7178423236514523
+     ],
+     "one shift": [
+      0.13174273858921162,
+      0.8506224066390041
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.996,
+      0.0
+     ],
+     "rowfix before": [
+      0.66,
+      0.064
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.001,
+      0.921
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.847
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.751,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.996996996996997,
+      0.002002002002002002
+     ],
+     "rowfix before": [
+      0.7547547547547547,
+      0.0
+     ],
+     "window by window": [
+      0.8708708708708709,
+      0.03003003003003003
+     ],
+     "one shift": [
+      0.6696696696696697,
+      0.32932932932932935
+     ],
+     "nothing": [
+      0.32932932932932935,
+      0.6706706706706707
+     ],
+     "MuFu, all name orders and mean values": [
+      0.32932932932932935,
+      0.6706706706706707
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9929718875502008,
+      0.002008032128514056
+     ],
+     "rowfix before": [
+      0.5592369477911646,
+      0.0
+     ],
+     "window by window": [
+      0.713855421686747,
+      0.1897590361445783
+     ],
+     "one shift": [
+      0.464859437751004,
+      0.5341365461847389
+     ],
+     "nothing": [
+      0.39457831325301207,
+      0.6054216867469879
+     ],
+     "MuFu, all name orders and mean values": [
+      0.39457831325301207,
+      0.6054216867469879
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9305835010060363,
+      0.009054325955734407
+     ],
+     "rowfix before": [
+      0.7253521126760564,
+      0.028169014084507043
+     ],
+     "window by window": [
+      0.7193158953722334,
+      0.18611670020120724
+     ],
+     "one shift": [
+      0.2414486921529175,
+      0.7535211267605634
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.060362173038229376,
+      0.9396378269617707
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.8267800212539851,
+      0.03400637619553666
+     ],
+     "rowfix before": [
+      0.2678002125398512,
+      0.057385759829968117
+     ],
+     "window by window": [
+      0.12327311370882041,
+      0.8331562167906482
+     ],
+     "one shift": [
+      0.03400637619553666,
+      0.9553666312433581
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0010626992561105207,
+      0.9989373007438895
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.999,
+      0.0
+     ],
+     "rowfix before": [
+      0.559,
+      0.0
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.848
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.002,
+      0.898
+     ],
+     "one shift": [
+      0.0,
+      0.932
+     ],
+     "nothing": [
+      0.002,
+      0.998
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.807
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.764,
+      0.008
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.998998998998999,
+      0.0
+     ],
+     "rowfix before": [
+      0.7567567567567568,
+      0.011011011011011011
+     ],
+     "window by window": [
+      0.8858858858858859,
+      0.015015015015015015
+     ],
+     "one shift": [
+      0.6846846846846847,
+      0.31431431431431434
+     ],
+     "nothing": [
+      0.31431431431431434,
+      0.6856856856856857
+     ],
+     "MuFu, all name orders and mean values": [
+      0.31431431431431434,
+      0.6856856856856857
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9838872104733132,
+      0.0030211480362537764
+     ],
+     "rowfix before": [
+      0.7099697885196374,
+      0.02014098690835851
+     ],
+     "window by window": [
+      0.6807653575025177,
+      0.2255790533736153
+     ],
+     "one shift": [
+      0.40483383685800606,
+      0.5911379657603223
+     ],
+     "nothing": [
+      0.019133937562940583,
+      0.9808660624370594
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.8398791540785498
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9798792756539235,
+      0.004024144869215292
+     ],
+     "rowfix before": [
+      0.7002012072434608,
+      0.0
+     ],
+     "window by window": [
+      0.7414486921529175,
+      0.16398390342052313
+     ],
+     "one shift": [
+      0.341046277665996,
+      0.6559356136820925
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.3423618634886241,
+      0.04983748645720477
+     ],
+     "rowfix before": [
+      0.13542795232936078,
+      0.005417118093174431
+     ],
+     "window by window": [
+      0.05417118093174431,
+      0.9209100758396533
+     ],
+     "one shift": [
+      0.021668472372697724,
+      0.9696641386782232
+     ],
+     "nothing": [
+      0.0010834236186348862,
+      0.9989165763813651
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.668,
+      0.0
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.847
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.002,
+      0.898
+     ],
+     "one shift": [
+      0.001,
+      0.82
+     ],
+     "nothing": [
+      0.002,
+      0.998
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.904
+     ]
+    }
+   }
+  ],
+  "seconds": 24
+ },
+ {
+  "part": "small",
+  "table": "GSE100935",
+  "rows": "most varying",
+  "seed": 9600200,
+  "crash": [],
+  "runs": [
+   {
+    "kind": "none",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.3,
+      0.6
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.2902902902902903,
+      0.6106106106106106
+     ],
+     "one shift": [
+      0.5395395395395396,
+      0.4594594594594595
+     ],
+     "nothing": [
+      0.4594594594594595,
+      0.5405405405405406
+     ],
+     "MuFu, all name orders and mean values": [
+      0.46046046046046046,
+      0.5395395395395396
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.05840886203423968,
+      0.8479355488418933
+     ],
+     "one shift": [
+      0.12487411883182276,
+      0.8721047331319235
+     ],
+     "nothing": [
+      0.16515609264853978,
+      0.8348439073514602
+     ],
+     "MuFu, all name orders and mean values": [
+      0.16515609264853978,
+      0.8348439073514602
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.15045135406218657,
+      0.7522567703109327
+     ],
+     "one shift": [
+      0.48746238716148443,
+      0.5095285857572718
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.8074222668004012
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.26188068756319516,
+      0.6481294236602629
+     ],
+     "one shift": [
+      0.12234580384226491,
+      0.8736097067745198
+     ],
+     "nothing": [
+      0.0010111223458038423,
+      0.9989888776541962
+     ],
+     "MuFu, all name orders and mean values": [
+      0.030333670374115267,
+      0.8048533872598584
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.15,
+      0.75
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.0,
+      0.9
+     ],
+     "one shift": [
+      0.001,
+      0.658
+     ],
+     "nothing": [
+      0.002,
+      0.998
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.903
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.3,
+      0.6
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.30090270812437314,
+      0.6018054162487463
+     ],
+     "one shift": [
+      0.7311935807422267,
+      0.23269809428284854
+     ],
+     "nothing": [
+      0.2597793380140421,
+      0.7402206619859579
+     ],
+     "MuFu, all name orders and mean values": [
+      0.26078234704112335,
+      0.5837512537612839
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.13205645161290322,
+      0.7752016129032258
+     ],
+     "one shift": [
+      0.2752016129032258,
+      0.7227822580645161
+     ],
+     "nothing": [
+      0.1310483870967742,
+      0.8689516129032258
+     ],
+     "MuFu, all name orders and mean values": [
+      0.1310483870967742,
+      0.8689516129032258
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.2587763289869609,
+      0.6439317953861585
+     ],
+     "one shift": [
+      0.6168505516549649,
+      0.3811434302908726
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.29889669007021064,
+      0.7011033099297894
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.00755939524838013,
+      0.9643628509719222
+     ],
+     "one shift": [
+      0.00755939524838013,
+      0.9006479481641468
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.04643628509719223,
+      0.7095032397408207
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.15,
+      0.75
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.0,
+      0.9
+     ],
+     "one shift": [
+      0.0,
+      0.892
+     ],
+     "nothing": [
+      0.002,
+      0.998
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.864
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.3,
+      0.6
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.3003003003003003,
+      0.6006006006006006
+     ],
+     "one shift": [
+      0.7357357357357357,
+      0.26326326326326327
+     ],
+     "nothing": [
+      0.26326326326326327,
+      0.7367367367367368
+     ],
+     "MuFu, all name orders and mean values": [
+      0.26426426426426425,
+      0.7357357357357357
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.3921765295887663,
+      0.5105315947843531
+     ],
+     "one shift": [
+      0.29689067201604813,
+      0.7011033099297894
+     ],
+     "nothing": [
+      0.518555667001003,
+      0.48144433299899697
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0020060180541624875,
+      0.8054162487462387
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.1514543630892678,
+      0.7512537612838516
+     ],
+     "one shift": [
+      0.6078234704112337,
+      0.39117352056168503
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.004012036108324975,
+      0.8034102306920762
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.0,
+      0.9615384615384616
+     ],
+     "one shift": [
+      0.03952991452991453,
+      0.8952991452991453
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.003205128205128205,
+      0.7916666666666666
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.15,
+      0.75
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.002,
+      0.898
+     ],
+     "one shift": [
+      0.003,
+      0.98
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.616
+     ]
+    }
+   }
+  ],
+  "seconds": 18
+ },
+ {
+  "part": "small",
+  "table": "GSE100935",
+  "rows": "by chance",
+  "seed": 9600210,
+  "crash": [],
+  "runs": [
+   {
+    "kind": "none",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.98,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.997997997997998,
+      0.0
+     ],
+     "rowfix before": [
+      0.9769769769769769,
+      0.001001001001001001
+     ],
+     "window by window": [
+      0.8258258258258259,
+      0.07507507507507508
+     ],
+     "one shift": [
+      0.6246246246246246,
+      0.3743743743743744
+     ],
+     "nothing": [
+      0.3743743743743744,
+      0.6256256256256256
+     ],
+     "MuFu, all name orders and mean values": [
+      0.3743743743743744,
+      0.6256256256256256
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9193548387096774,
+      0.011088709677419355
+     ],
+     "rowfix before": [
+      0.8961693548387096,
+      0.010080645161290322
+     ],
+     "window by window": [
+      0.5211693548387096,
+      0.3860887096774194
+     ],
+     "one shift": [
+      0.22681451612903225,
+      0.7691532258064516
+     ],
+     "nothing": [
+      0.15120967741935484,
+      0.8487903225806451
+     ],
+     "MuFu, all name orders and mean values": [
+      0.15120967741935484,
+      0.8487903225806451
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9859154929577465,
+      0.001006036217303823
+     ],
+     "rowfix before": [
+      0.9416498993963782,
+      0.005030181086519115
+     ],
+     "window by window": [
+      0.693158953722334,
+      0.21227364185110664
+     ],
+     "one shift": [
+      0.46981891348088534,
+      0.5261569416498993
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.079476861167002,
+      0.920523138832998
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9260780287474333,
+      0.011293634496919919
+     ],
+     "rowfix before": [
+      0.8480492813141683,
+      0.007186858316221766
+     ],
+     "window by window": [
+      0.5051334702258727,
+      0.4188911704312115
+     ],
+     "one shift": [
+      0.023613963039014373,
+      0.9599589322381931
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.004106776180698152,
+      0.9958932238193019
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.977,
+      0.0
+     ],
+     "rowfix before": [
+      0.956,
+      0.0
+     ],
+     "window by window": [
+      0.84,
+      0.06
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.96
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.0,
+      0.695
+     ],
+     "nothing": [
+      0.001,
+      0.999
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.671
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.984,
+      0.0
+     ],
+     "rowfix before": [
+      0.985,
+      0.0
+     ],
+     "window by window": [
+      0.899,
+      0.001
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9679037111334002,
+      0.0010030090270812437
+     ],
+     "rowfix before": [
+      0.9799398194583752,
+      0.0
+     ],
+     "window by window": [
+      0.8665997993981945,
+      0.03610832497492478
+     ],
+     "one shift": [
+      0.8816449348044132,
+      0.11534603811434303
+     ],
+     "nothing": [
+      0.11534603811434303,
+      0.8846539618856569
+     ],
+     "MuFu, all name orders and mean values": [
+      0.11534603811434303,
+      0.8846539618856569
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9598796389167502,
+      0.004012036108324975
+     ],
+     "rowfix before": [
+      0.9327983951855566,
+      0.003009027081243731
+     ],
+     "window by window": [
+      0.7221664994984955,
+      0.18054162487462388
+     ],
+     "one shift": [
+      0.4473420260782347,
+      0.5526579739217653
+     ],
+     "nothing": [
+      0.4473420260782347,
+      0.5526579739217653
+     ],
+     "MuFu, all name orders and mean values": [
+      0.4473420260782347,
+      0.5526579739217653
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.93158953722334,
+      0.0030181086519114686
+     ],
+     "rowfix before": [
+      0.93158953722334,
+      0.002012072434607646
+     ],
+     "window by window": [
+      0.7062374245472837,
+      0.19919517102615694
+     ],
+     "one shift": [
+      0.35311871227364183,
+      0.6438631790744467
+     ],
+     "nothing": [
+      0.001006036217303823,
+      0.9989939637826962
+     ],
+     "MuFu, all name orders and mean values": [
+      0.2515090543259557,
+      0.7484909456740443
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9538152610441767,
+      0.001004016064257028
+     ],
+     "rowfix before": [
+      0.9718875502008032,
+      0.0
+     ],
+     "window by window": [
+      0.8644578313253012,
+      0.0391566265060241
+     ],
+     "one shift": [
+      0.3172690763052209,
+      0.6827309236947792
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.3172690763052209,
+      0.6827309236947792
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.914,
+      0.0
+     ],
+     "rowfix before": [
+      0.985,
+      0.0
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.904
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.0,
+      0.9
+     ],
+     "one shift": [
+      0.0,
+      0.87
+     ],
+     "nothing": [
+      0.003,
+      0.997
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.959
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      1.0,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9949849548645938,
+      0.0020060180541624875
+     ],
+     "rowfix before": [
+      0.9939819458375125,
+      0.0020060180541624875
+     ],
+     "window by window": [
+      0.8605817452357071,
+      0.04212637913741224
+     ],
+     "one shift": [
+      0.49047141424272817,
+      0.5095285857572718
+     ],
+     "nothing": [
+      0.49047141424272817,
+      0.5095285857572718
+     ],
+     "MuFu, all name orders and mean values": [
+      0.49047141424272817,
+      0.5095285857572718
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.865055387713998,
+      0.005035246727089627
+     ],
+     "rowfix before": [
+      0.8952668680765358,
+      0.025176233635448138
+     ],
+     "window by window": [
+      0.6636455186304129,
+      0.24269889224572003
+     ],
+     "one shift": [
+      0.32124874118831825,
+      0.6787512588116817
+     ],
+     "nothing": [
+      0.32124874118831825,
+      0.6787512588116817
+     ],
+     "MuFu, all name orders and mean values": [
+      0.32124874118831825,
+      0.6787512588116817
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9788306451612904,
+      0.007056451612903226
+     ],
+     "rowfix before": [
+      0.9223790322580645,
+      0.0030241935483870967
+     ],
+     "window by window": [
+      0.7983870967741935,
+      0.10887096774193548
+     ],
+     "one shift": [
+      0.2651209677419355,
+      0.7308467741935484
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.16129032258064516,
+      0.8387096774193549
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.1684549356223176,
+      0.013948497854077254
+     ],
+     "rowfix before": [
+      0.434549356223176,
+      0.18991416309012876
+     ],
+     "window by window": [
+      0.09763948497854077,
+      0.8680257510729614
+     ],
+     "one shift": [
+      0.006437768240343348,
+      0.9603004291845494
+     ],
+     "nothing": [
+      0.001072961373390558,
+      0.9989270386266095
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.7939914163090128
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.998,
+      0.0
+     ],
+     "window by window": [
+      0.843,
+      0.057
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.0,
+      0.897
+     ],
+     "nothing": [
+      0.002,
+      0.998
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.671
+     ]
+    }
+   }
+  ],
+  "seconds": 22
+ },
+ {
+  "part": "small",
+  "table": "GSE62802",
+  "rows": "most varying",
+  "seed": 9600300,
+  "crash": [],
+  "runs": [
+   {
+    "kind": "none",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.597,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.984984984984985,
+      0.0
+     ],
+     "rowfix before": [
+      0.5945945945945946,
+      0.0
+     ],
+     "window by window": [
+      0.8538538538538538,
+      0.04704704704704705
+     ],
+     "one shift": [
+      0.4964964964964965,
+      0.5035035035035035
+     ],
+     "nothing": [
+      0.4964964964964965,
+      0.5035035035035035
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.972809667673716,
+      0.005035246727089627
+     ],
+     "rowfix before": [
+      0.2215508559919436,
+      0.023162134944612285
+     ],
+     "window by window": [
+      0.5991943605236657,
+      0.3071500503524673
+     ],
+     "one shift": [
+      0.34441087613293053,
+      0.6545820745216515
+     ],
+     "nothing": [
+      0.14904330312185296,
+      0.850956696878147
+     ],
+     "MuFu, all name orders and mean values": [
+      0.14904330312185296,
+      0.850956696878147
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.995987963891675,
+      0.0
+     ],
+     "rowfix before": [
+      0.5807422266800402,
+      0.0
+     ],
+     "window by window": [
+      0.7121364092276831,
+      0.1905717151454363
+     ],
+     "one shift": [
+      0.49147442326980945,
+      0.506519558676028
+     ],
+     "nothing": [
+      0.0010030090270812437,
+      0.9989969909729187
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.9037111334002006
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9489795918367347,
+      0.01020408163265306
+     ],
+     "rowfix before": [
+      0.31326530612244896,
+      0.004081632653061225
+     ],
+     "window by window": [
+      0.27755102040816326,
+      0.6408163265306123
+     ],
+     "one shift": [
+      0.04591836734693878,
+      0.95
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.97,
+      0.0
+     ],
+     "rowfix before": [
+      0.582,
+      0.0
+     ],
+     "window by window": [
+      0.841,
+      0.059
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.656
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.001,
+      0.735
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.616
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.597,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9839679358717435,
+      0.001002004008016032
+     ],
+     "rowfix before": [
+      0.5891783567134269,
+      0.0
+     ],
+     "window by window": [
+      0.8286573146292585,
+      0.07314629258517034
+     ],
+     "one shift": [
+      0.9208416833667334,
+      0.07715430861723446
+     ],
+     "nothing": [
+      0.07715430861723446,
+      0.9228456913827655
+     ],
+     "MuFu, all name orders and mean values": [
+      0.07715430861723446,
+      0.9228456913827655
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9657603222557906,
+      0.0030211480362537764
+     ],
+     "rowfix before": [
+      0.5558912386706949,
+      0.025176233635448138
+     ],
+     "window by window": [
+      0.5035246727089627,
+      0.4028197381671702
+     ],
+     "one shift": [
+      0.19436052366565962,
+      0.8056394763343404
+     ],
+     "nothing": [
+      0.19436052366565962,
+      0.8056394763343404
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0010070493454179255,
+      0.6455186304128903
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9768844221105528,
+      0.009045226130653266
+     ],
+     "rowfix before": [
+      0.5778894472361809,
+      0.006030150753768844
+     ],
+     "window by window": [
+      0.7829145728643216,
+      0.12160804020100502
+     ],
+     "one shift": [
+      0.46934673366834173,
+      0.5276381909547738
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.12361809045226131,
+      0.6834170854271356
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.14194236926360726,
+      0.0
+     ],
+     "rowfix before": [
+      0.10138740661686232,
+      0.03628601921024546
+     ],
+     "window by window": [
+      0.12593383137673425,
+      0.8345784418356457
+     ],
+     "one shift": [
+      0.03415154749199573,
+      0.9626467449306296
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.023479188900747065,
+      0.7716115261472786
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.97,
+      0.0
+     ],
+     "rowfix before": [
+      0.582,
+      0.0
+     ],
+     "window by window": [
+      0.841,
+      0.059
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.656
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.003,
+      0.897
+     ],
+     "one shift": [
+      0.002,
+      0.933
+     ],
+     "nothing": [
+      0.001,
+      0.999
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.807
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.597,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.98998998998999,
+      0.0
+     ],
+     "rowfix before": [
+      0.5215215215215215,
+      0.0
+     ],
+     "window by window": [
+      0.8728728728728729,
+      0.028028028028028028
+     ],
+     "one shift": [
+      0.6716716716716716,
+      0.32732732732732733
+     ],
+     "nothing": [
+      0.32732732732732733,
+      0.6726726726726727
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9839357429718876,
+      0.01104417670682731
+     ],
+     "rowfix before": [
+      0.535140562248996,
+      0.0050200803212851405
+     ],
+     "window by window": [
+      0.7700803212851406,
+      0.13353413654618473
+     ],
+     "one shift": [
+      0.7971887550200804,
+      0.20281124497991967
+     ],
+     "nothing": [
+      0.7971887550200804,
+      0.20281124497991967
+     ],
+     "MuFu, all name orders and mean values": [
+      0.7971887550200804,
+      0.20281124497991967
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9707661290322581,
+      0.008064516129032258
+     ],
+     "rowfix before": [
+      0.5120967741935484,
+      0.010080645161290322
+     ],
+     "window by window": [
+      0.6582661290322581,
+      0.24899193548387097
+     ],
+     "one shift": [
+      0.15725806451612903,
+      0.8377016129032258
+     ],
+     "nothing": [
+      0.0010080645161290322,
+      0.998991935483871
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9717171717171718,
+      0.010101010101010102
+     ],
+     "rowfix before": [
+      0.4626262626262626,
+      0.026262626262626262
+     ],
+     "window by window": [
+      0.46464646464646464,
+      0.4444444444444444
+     ],
+     "one shift": [
+      0.42828282828282827,
+      0.5656565656565656
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.00202020202020202,
+      0.997979797979798
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.97,
+      0.0
+     ],
+     "rowfix before": [
+      0.582,
+      0.0
+     ],
+     "window by window": [
+      0.841,
+      0.059
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.656
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.0,
+      0.844
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.712
+     ]
+    }
+   }
+  ],
+  "seconds": 21
+ },
+ {
+  "part": "small",
+  "table": "GSE62802",
+  "rows": "by chance",
+  "seed": 9600310,
+  "crash": [],
+  "runs": [
+   {
+    "kind": "none",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.995,
+      0.0
+     ],
+     "rowfix before": [
+      0.993,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      0.997,
+      0.003
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9769769769769769,
+      0.0
+     ],
+     "rowfix before": [
+      0.991991991991992,
+      0.0
+     ],
+     "window by window": [
+      0.8908908908908909,
+      0.01001001001001001
+     ],
+     "one shift": [
+      0.5905905905905906,
+      0.4094094094094094
+     ],
+     "nothing": [
+      0.5905905905905906,
+      0.4094094094094094
+     ],
+     "MuFu, all name orders and mean values": [
+      0.5905905905905906,
+      0.4094094094094094
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9708249496981891,
+      0.002012072434607646
+     ],
+     "rowfix before": [
+      0.9486921529175051,
+      0.002012072434607646
+     ],
+     "window by window": [
+      0.6881287726358148,
+      0.21730382293762576
+     ],
+     "one shift": [
+      0.2655935613682093,
+      0.7334004024144869
+     ],
+     "nothing": [
+      0.20321931589537223,
+      0.7967806841046278
+     ],
+     "MuFu, all name orders and mean values": [
+      0.20321931589537223,
+      0.7967806841046278
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9759277833500501,
+      0.0
+     ],
+     "rowfix before": [
+      0.9779338014042126,
+      0.00802407221664995
+     ],
+     "window by window": [
+      0.794383149448345,
+      0.10832497492477432
+     ],
+     "one shift": [
+      0.5165496489468405,
+      0.48044132397191575
+     ],
+     "nothing": [
+      0.0010030090270812437,
+      0.9989969909729187
+     ],
+     "MuFu, all name orders and mean values": [
+      0.31093279839518556,
+      0.6890672016048145
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9033915724563206,
+      0.050359712230215826
+     ],
+     "rowfix before": [
+      0.8643371017471737,
+      0.03905447070914697
+     ],
+     "window by window": [
+      0.447070914696814,
+      0.4779033915724563
+     ],
+     "one shift": [
+      0.09558067831449127,
+      0.8972250770811921
+     ],
+     "nothing": [
+      0.0010277492291880781,
+      0.998972250770812
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0010277492291880781,
+      0.998972250770812
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.957,
+      0.011
+     ],
+     "rowfix before": [
+      0.963,
+      0.0
+     ],
+     "window by window": [
+      0.839,
+      0.061
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.712
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.002,
+      0.898
+     ],
+     "one shift": [
+      0.0,
+      0.979
+     ],
+     "nothing": [
+      0.003,
+      0.997
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.998,
+      0.0
+     ],
+     "rowfix before": [
+      0.998,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9939819458375125,
+      0.003009027081243731
+     ],
+     "rowfix before": [
+      0.9939819458375125,
+      0.003009027081243731
+     ],
+     "window by window": [
+      0.8796389167502507,
+      0.023069207622868605
+     ],
+     "one shift": [
+      0.7191574724172518,
+      0.2778335005015045
+     ],
+     "nothing": [
+      0.2778335005015045,
+      0.7221664994984955
+     ],
+     "MuFu, all name orders and mean values": [
+      0.2778335005015045,
+      0.7221664994984955
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.96579476861167,
+      0.011066398390342052
+     ],
+     "rowfix before": [
+      0.9567404426559356,
+      0.008048289738430584
+     ],
+     "window by window": [
+      0.7796780684104627,
+      0.12575452716297786
+     ],
+     "one shift": [
+      0.49798792756539234,
+      0.5
+     ],
+     "nothing": [
+      0.2193158953722334,
+      0.7806841046277666
+     ],
+     "MuFu, all name orders and mean values": [
+      0.2193158953722334,
+      0.7806841046277666
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9919759277833501,
+      0.0020060180541624875
+     ],
+     "rowfix before": [
+      0.9879638916750251,
+      0.0020060180541624875
+     ],
+     "window by window": [
+      0.7512537612838516,
+      0.1514543630892678
+     ],
+     "one shift": [
+      0.5947843530591775,
+      0.40421263791374124
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.09227683049147442,
+      0.9077231695085256
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9688128772635815,
+      0.005030181086519115
+     ],
+     "rowfix before": [
+      0.9587525150905433,
+      0.002012072434607646
+     ],
+     "window by window": [
+      0.7052313883299799,
+      0.20020120724346077
+     ],
+     "one shift": [
+      0.4426559356136821,
+      0.5513078470824949
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.01006036217303823,
+      0.9899396378269618
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.974,
+      0.0
+     ],
+     "rowfix before": [
+      0.969,
+      0.0
+     ],
+     "window by window": [
+      0.839,
+      0.061
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.848
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.002,
+      0.898
+     ],
+     "one shift": [
+      0.002,
+      0.88
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.002,
+      0.998
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.997,
+      0.0
+     ],
+     "rowfix before": [
+      0.997,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9749498997995992,
+      0.0
+     ],
+     "rowfix before": [
+      0.9889779559118237,
+      0.0
+     ],
+     "window by window": [
+      0.8847695390781564,
+      0.017034068136272545
+     ],
+     "one shift": [
+      0.8647294589178357,
+      0.13326653306613226
+     ],
+     "nothing": [
+      0.13326653306613226,
+      0.8667334669338678
+     ],
+     "MuFu, all name orders and mean values": [
+      0.13326653306613226,
+      0.8667334669338678
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9143145161290323,
+      0.020161290322580645
+     ],
+     "rowfix before": [
+      0.8911290322580645,
+      0.016129032258064516
+     ],
+     "window by window": [
+      0.6754032258064516,
+      0.2318548387096774
+     ],
+     "one shift": [
+      0.4939516129032258,
+      0.5060483870967742
+     ],
+     "nothing": [
+      0.4939516129032258,
+      0.5060483870967742
+     ],
+     "MuFu, all name orders and mean values": [
+      0.4939516129032258,
+      0.5060483870967742
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9869477911646586,
+      0.0
+     ],
+     "rowfix before": [
+      0.9487951807228916,
+      0.001004016064257028
+     ],
+     "window by window": [
+      0.8333333333333334,
+      0.07028112449799197
+     ],
+     "one shift": [
+      0.4407630522088353,
+      0.5592369477911646
+     ],
+     "nothing": [
+      0.001004016064257028,
+      0.998995983935743
+     ],
+     "MuFu, all name orders and mean values": [
+      0.4407630522088353,
+      0.5592369477911646
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.7769477054429029,
+      0.033084311632870865
+     ],
+     "rowfix before": [
+      0.7310565635005336,
+      0.03628601921024546
+     ],
+     "window by window": [
+      0.1824973319103522,
+      0.7780149413020278
+     ],
+     "one shift": [
+      0.09391675560298826,
+      0.8676627534685165
+     ],
+     "nothing": [
+      0.0010672358591248667,
+      0.9989327641408752
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0010672358591248667,
+      0.6915688367129136
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.976,
+      0.0
+     ],
+     "rowfix before": [
+      0.955,
+      0.0
+     ],
+     "window by window": [
+      0.845,
+      0.055
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.904
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.001,
+      0.94
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.999
+     ]
+    }
+   }
+  ],
+  "seconds": 22
+ },
+ {
+  "part": "small",
+  "table": "GSE45117",
+  "rows": "most varying",
+  "seed": 9600400,
+  "crash": [],
+  "runs": [
+   {
+    "kind": "none",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.45,
+      0.45
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.6349047141424273,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.45035105315947843,
+      0.45235707121364094
+     ],
+     "one shift": [
+      0.45035105315947843,
+      0.5496489468405216
+     ],
+     "nothing": [
+      0.45035105315947843,
+      0.5496489468405216
+     ],
+     "MuFu, all name orders and mean values": [
+      0.45035105315947843,
+      0.5496489468405216
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.2527693856998993,
+      0.6535750251762337
+     ],
+     "one shift": [
+      0.6465256797583081,
+      0.31722054380664655
+     ],
+     "nothing": [
+      0.04934541792547835,
+      0.9506545820745217
+     ],
+     "MuFu, all name orders and mean values": [
+      0.050352467270896276,
+      0.6596173212487412
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.3953722334004024,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.30181086519114686,
+      0.6036217303822937
+     ],
+     "one shift": [
+      0.4134808853118712,
+      0.5865191146881288
+     ],
+     "nothing": [
+      0.001006036217303823,
+      0.9989939637826962
+     ],
+     "MuFu, all name orders and mean values": [
+      0.386317907444668,
+      0.193158953722334
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.04684317718940937,
+      0.869653767820774
+     ],
+     "one shift": [
+      0.016293279022403257,
+      0.9786150712830958
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.8268839103869654
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.343,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.3,
+      0.6
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.383
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.002,
+      0.898
+     ],
+     "one shift": [
+      0.001,
+      0.616
+     ],
+     "nothing": [
+      0.001,
+      0.999
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.424
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.45,
+      0.45
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9839518555667001,
+      0.0020060180541624875
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.30090270812437314,
+      0.6018054162487463
+     ],
+     "one shift": [
+      0.7903711133400201,
+      0.20661985957873621
+     ],
+     "nothing": [
+      0.20661985957873621,
+      0.7933801404212638
+     ],
+     "MuFu, all name orders and mean values": [
+      0.20661985957873621,
+      0.4082246740220662
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.49798387096774194,
+      0.005040322580645161
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.3377016129032258,
+      0.5695564516129032
+     ],
+     "one shift": [
+      0.2590725806451613,
+      0.7036290322580645
+     ],
+     "nothing": [
+      0.26310483870967744,
+      0.7368951612903226
+     ],
+     "MuFu, all name orders and mean values": [
+      0.14717741935483872,
+      0.3689516129032258
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.24245472837022133,
+      0.6629778672032193
+     ],
+     "one shift": [
+      0.5140845070422535,
+      0.48390342052313884
+     ],
+     "nothing": [
+      0.002012072434607646,
+      0.9979879275653923
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.613682092555332
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.07545271629778671,
+      0.12977867203219315
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.24346076458752516,
+      0.6619718309859155
+     ],
+     "one shift": [
+      0.4708249496981891,
+      0.4909456740442656
+     ],
+     "nothing": [
+      0.001006036217303823,
+      0.9989939637826962
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.710261569416499
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.343,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.3,
+      0.6
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.383
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.0,
+      0.9
+     ],
+     "one shift": [
+      0.001,
+      0.938
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.002,
+      0.694
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.45,
+      0.45
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9448345035105316,
+      0.003009027081243731
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.436308926780341,
+      0.4663991975927783
+     ],
+     "one shift": [
+      0.6840521564694082,
+      0.31293881644934807
+     ],
+     "nothing": [
+      0.31293881644934807,
+      0.6870611835506519
+     ],
+     "MuFu, all name orders and mean values": [
+      0.31293881644934807,
+      0.3981945837512538
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.795774647887324,
+      0.043259557344064385
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.45271629778672035,
+      0.45271629778672035
+     ],
+     "one shift": [
+      0.5764587525150905,
+      0.42354124748490946
+     ],
+     "nothing": [
+      0.5764587525150905,
+      0.42354124748490946
+     ],
+     "MuFu, all name orders and mean values": [
+      0.386317907444668,
+      0.22736418511066397
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.125,
+      0.782258064516129
+     ],
+     "one shift": [
+      0.34475806451612906,
+      0.6512096774193549
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.125,
+      0.3911290322580645
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.8328328328328328,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.45045045045045046,
+      0.45045045045045046
+     ],
+     "one shift": [
+      0.9229229229229229,
+      0.07707707707707707
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.9229229229229229,
+      0.07707707707707707
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.343,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.3,
+      0.6
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.383
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.001,
+      0.92
+     ],
+     "nothing": [
+      0.002,
+      0.998
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.327
+     ]
+    }
+   }
+  ],
+  "seconds": 20
+ },
+ {
+  "part": "small",
+  "table": "GSE45117",
+  "rows": "by chance",
+  "seed": 9600410,
+  "crash": [],
+  "runs": [
+   {
+    "kind": "none",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.995,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9919759277833501,
+      0.004012036108324975
+     ],
+     "rowfix before": [
+      0.9889669007021064,
+      0.003009027081243731
+     ],
+     "window by window": [
+      0.8485456369107321,
+      0.05416248746238716
+     ],
+     "one shift": [
+      0.5476429287863591,
+      0.45235707121364094
+     ],
+     "nothing": [
+      0.5476429287863591,
+      0.45235707121364094
+     ],
+     "MuFu, all name orders and mean values": [
+      0.5476429287863591,
+      0.45235707121364094
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9004024144869215,
+      0.04929577464788732
+     ],
+     "rowfix before": [
+      0.8812877263581489,
+      0.02012072434607646
+     ],
+     "window by window": [
+      0.6619718309859155,
+      0.24346076458752516
+     ],
+     "one shift": [
+      0.5372233400402414,
+      0.46177062374245476
+     ],
+     "nothing": [
+      0.2112676056338028,
+      0.7887323943661971
+     ],
+     "MuFu, all name orders and mean values": [
+      0.2112676056338028,
+      0.7887323943661971
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9224572004028198,
+      0.0030211480362537764
+     ],
+     "rowfix before": [
+      0.9274924471299094,
+      0.004028197381671702
+     ],
+     "window by window": [
+      0.5991943605236657,
+      0.3071500503524673
+     ],
+     "one shift": [
+      0.1510574018126888,
+      0.8459214501510574
+     ],
+     "nothing": [
+      0.0010070493454179255,
+      0.998992950654582
+     ],
+     "MuFu, all name orders and mean values": [
+      0.1379657603222558,
+      0.8620342396777442
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.30227518959913324,
+      0.1646803900325027
+     ],
+     "rowfix before": [
+      0.4463705308775731,
+      0.0314192849404117
+     ],
+     "window by window": [
+      0.1668472372697725,
+      0.8082340195016251
+     ],
+     "one shift": [
+      0.030335861321776816,
+      0.9371614301191766
+     ],
+     "nothing": [
+      0.0010834236186348862,
+      0.9989165763813651
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0010834236186348862,
+      0.7908992416034669
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.995,
+      0.0
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.96
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.0,
+      0.9
+     ],
+     "one shift": [
+      0.002,
+      0.956
+     ],
+     "nothing": [
+      0.001,
+      0.999
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.847
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.997,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.995987963891675,
+      0.0
+     ],
+     "rowfix before": [
+      0.9919759277833501,
+      0.0
+     ],
+     "window by window": [
+      0.8515546639919759,
+      0.05115346038114343
+     ],
+     "one shift": [
+      0.79839518555667,
+      0.19859578736208625
+     ],
+     "nothing": [
+      0.19859578736208625,
+      0.8014042126379137
+     ],
+     "MuFu, all name orders and mean values": [
+      0.19859578736208625,
+      0.8014042126379137
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9698492462311558,
+      0.009045226130653266
+     ],
+     "rowfix before": [
+      0.9628140703517588,
+      0.012060301507537688
+     ],
+     "window by window": [
+      0.6261306532663317,
+      0.27839195979899495
+     ],
+     "one shift": [
+      0.37386934673366834,
+      0.6231155778894473
+     ],
+     "nothing": [
+      0.3326633165829146,
+      0.6673366834170854
+     ],
+     "MuFu, all name orders and mean values": [
+      0.3326633165829146,
+      0.6673366834170854
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.973816717019134,
+      0.012084592145015106
+     ],
+     "rowfix before": [
+      0.9697885196374623,
+      0.0030211480362537764
+     ],
+     "window by window": [
+      0.7462235649546828,
+      0.16012084592145015
+     ],
+     "one shift": [
+      0.3796576032225579,
+      0.6153071500503524
+     ],
+     "nothing": [
+      0.0030211480362537764,
+      0.9969788519637462
+     ],
+     "MuFu, all name orders and mean values": [
+      0.1863041289023162,
+      0.8136958710976838
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.6485042735042735,
+      0.05235042735042735
+     ],
+     "rowfix before": [
+      0.6442307692307693,
+      0.0405982905982906
+     ],
+     "window by window": [
+      0.16773504273504272,
+      0.7938034188034188
+     ],
+     "one shift": [
+      0.028846153846153848,
+      0.9615384615384616
+     ],
+     "nothing": [
+      0.0010683760683760685,
+      0.9989316239316239
+     ],
+     "MuFu, all name orders and mean values": [
+      0.002136752136752137,
+      0.7927350427350427
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.993,
+      0.0
+     ],
+     "rowfix before": [
+      0.991,
+      0.0
+     ],
+     "window by window": [
+      0.84,
+      0.06
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.903
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.001,
+      0.998
+     ],
+     "nothing": [
+      0.001,
+      0.999
+     ],
+     "MuFu, all name orders and mean values": [
+      0.002,
+      0.846
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.991,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9839679358717435,
+      0.001002004008016032
+     ],
+     "rowfix before": [
+      0.9859719438877755,
+      0.0
+     ],
+     "window by window": [
+      0.8807615230460922,
+      0.021042084168336674
+     ],
+     "one shift": [
+      0.5801603206412825,
+      0.4198396793587174
+     ],
+     "nothing": [
+      0.5801603206412825,
+      0.4198396793587174
+     ],
+     "MuFu, all name orders and mean values": [
+      0.5801603206412825,
+      0.2655310621242485
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9395770392749244,
+      0.023162134944612285
+     ],
+     "rowfix before": [
+      0.9305135951661632,
+      0.026183282980866064
+     ],
+     "window by window": [
+      0.7150050352467271,
+      0.19133937562940584
+     ],
+     "one shift": [
+      0.3403826787512588,
+      0.6586102719033232
+     ],
+     "nothing": [
+      0.25176233635448136,
+      0.7482376636455186
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.991,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9413549039433772,
+      0.017189079878665317
+     ],
+     "rowfix before": [
+      0.910010111223458,
+      0.00910010111223458
+     ],
+     "window by window": [
+      0.5955510616784631,
+      0.31445904954499493
+     ],
+     "one shift": [
+      0.18402426693629928,
+      0.8109201213346815
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.01820020222446916,
+      0.8554095045500506
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.991,
+      0.0
+     ],
+     "window by window": [
+      0.84,
+      0.06
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.0,
+      0.9
+     ],
+     "one shift": [
+      0.001,
+      0.758
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "seconds": 21
+ },
+ {
+  "part": "small",
+  "table": "GSE62153",
+  "rows": "most varying",
+  "seed": 9600500,
+  "crash": [],
+  "runs": [
+   {
+    "kind": "none",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.6,
+      0.3
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.6012024048096193,
+      0.30060120240480964
+     ],
+     "one shift": [
+      0.41382765531062127,
+      0.5841683366733467
+     ],
+     "nothing": [
+      0.5841683366733467,
+      0.41583166332665333
+     ],
+     "MuFu, all name orders and mean values": [
+      0.5841683366733467,
+      0.18537074148296592
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.5979899497487438,
+      0.05527638190954774
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.15175879396984926,
+      0.7527638190954774
+     ],
+     "one shift": [
+      0.6170854271356784,
+      0.38190954773869346
+     ],
+     "nothing": [
+      0.1577889447236181,
+      0.842211055276382
+     ],
+     "MuFu, all name orders and mean values": [
+      0.10954773869346733,
+      0.5045226130653266
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.5937813440320963,
+      0.30892678034102306
+     ],
+     "one shift": [
+      0.47843530591775324,
+      0.5215646940822467
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0020060180541624875,
+      0.8054162487462387
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.040923399790136414,
+      0.9034627492130115
+     ],
+     "one shift": [
+      0.0,
+      0.8919202518363064
+     ],
+     "nothing": [
+      0.001049317943336831,
+      0.9989506820566632
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.3882476390346275
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.6,
+      0.3
+     ],
+     "one shift": [
+      0.4,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.576
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.002,
+      0.898
+     ],
+     "one shift": [
+      0.0,
+      0.813
+     ],
+     "nothing": [
+      0.002,
+      0.998
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.615
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.6,
+      0.3
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.37612838515546637,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.45135406218655966,
+      0.45135406218655966
+     ],
+     "one shift": [
+      0.9047141424272819,
+      0.09227683049147442
+     ],
+     "nothing": [
+      0.09227683049147442,
+      0.9077231695085256
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.3259779338014042
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.4310171198388721,
+      0.054380664652567974
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.1500503524672709,
+      0.756294058408862
+     ],
+     "one shift": [
+      0.38368580060422963,
+      0.6132930513595166
+     ],
+     "nothing": [
+      0.10976837865055387,
+      0.8902316213494461
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.5166163141993958
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.22759315206445116,
+      0.6787512588116817
+     ],
+     "one shift": [
+      0.0010070493454179255,
+      0.8257804632426989
+     ],
+     "nothing": [
+      0.0010070493454179255,
+      0.998992950654582
+     ],
+     "MuFu, all name orders and mean values": [
+      0.21651560926485397,
+      0.26686807653575023
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.893574297188755,
+      0.009036144578313253
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.5060240963855421,
+      0.39759036144578314
+     ],
+     "one shift": [
+      0.4879518072289157,
+      0.5110441767068273
+     ],
+     "nothing": [
+      0.001004016064257028,
+      0.998995983935743
+     ],
+     "MuFu, all name orders and mean values": [
+      0.17670682730923695,
+      0.5341365461847389
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.6,
+      0.3
+     ],
+     "one shift": [
+      0.4,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.576
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.001,
+      0.884
+     ],
+     "nothing": [
+      0.001,
+      0.999
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.424
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.6,
+      0.3
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9278557114228457,
+      0.011022044088176353
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.5260521042084169,
+      0.375751503006012
+     ],
+     "one shift": [
+      0.7745490981963928,
+      0.22344689378757515
+     ],
+     "nothing": [
+      0.22344689378757515,
+      0.7765531062124249
+     ],
+     "MuFu, all name orders and mean values": [
+      0.22344689378757515,
+      0.2955911823647295
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.2733668341708543,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.2633165829145729,
+      0.6412060301507537
+     ],
+     "one shift": [
+      0.5366834170854271,
+      0.4623115577889447
+     ],
+     "nothing": [
+      0.31256281407035175,
+      0.6874371859296482
+     ],
+     "MuFu, all name orders and mean values": [
+      0.2020100502512563,
+      0.4120603015075377
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.45045045045045046,
+      0.45045045045045046
+     ],
+     "one shift": [
+      0.8738738738738738,
+      0.12512512512512514
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.12612612612612611,
+      0.5465465465465466
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.002157497303128371,
+      0.9687162891046386
+     ],
+     "one shift": [
+      0.0,
+      0.8683926645091694
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0010787486515641855,
+      0.756202804746494
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.6,
+      0.3
+     ],
+     "one shift": [
+      0.4,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.576
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.0,
+      0.934
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.616
+     ]
+    }
+   }
+  ],
+  "seconds": 18
+ },
+ {
+  "part": "small",
+  "table": "GSE62153",
+  "rows": "by chance",
+  "seed": 9600510,
+  "crash": [],
+  "runs": [
+   {
+    "kind": "none",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.997,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.995987963891675,
+      0.0010030090270812437
+     ],
+     "rowfix before": [
+      0.9939819458375125,
+      0.0
+     ],
+     "window by window": [
+      0.8304914744232698,
+      0.07221664994984955
+     ],
+     "one shift": [
+      0.7773319959879639,
+      0.21965897693079237
+     ],
+     "nothing": [
+      0.21965897693079237,
+      0.7803410230692076
+     ],
+     "MuFu, all name orders and mean values": [
+      0.22066198595787362,
+      0.7793380140421263
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9304435483870968,
+      0.006048387096774193
+     ],
+     "rowfix before": [
+      0.9596774193548387,
+      0.0030241935483870967
+     ],
+     "window by window": [
+      0.7046370967741935,
+      0.20262096774193547
+     ],
+     "one shift": [
+      0.3245967741935484,
+      0.6733870967741935
+     ],
+     "nothing": [
+      0.1532258064516129,
+      0.8467741935483871
+     ],
+     "MuFu, all name orders and mean values": [
+      0.1532258064516129,
+      0.8467741935483871
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9778225806451613,
+      0.010080645161290322
+     ],
+     "rowfix before": [
+      0.9606854838709677,
+      0.006048387096774193
+     ],
+     "window by window": [
+      0.6844758064516129,
+      0.22278225806451613
+     ],
+     "one shift": [
+      0.24294354838709678,
+      0.75
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.09879032258064516,
+      0.7399193548387096
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9571428571428572,
+      0.009183673469387756
+     ],
+     "rowfix before": [
+      0.960204081632653,
+      0.007142857142857143
+     ],
+     "window by window": [
+      0.44693877551020406,
+      0.4714285714285714
+     ],
+     "one shift": [
+      0.14081632653061224,
+      0.8418367346938775
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.997,
+      0.0
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.848
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.0,
+      0.854
+     ],
+     "nothing": [
+      0.003,
+      0.997
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.848
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.991,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9979959919839679,
+      0.0
+     ],
+     "rowfix before": [
+      0.9879759519038076,
+      0.0
+     ],
+     "window by window": [
+      0.8867735470941884,
+      0.01503006012024048
+     ],
+     "one shift": [
+      0.6843687374749499,
+      0.313627254509018
+     ],
+     "nothing": [
+      0.313627254509018,
+      0.6863727454909819
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.845691382765531
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9678391959798995,
+      0.01306532663316583
+     ],
+     "rowfix before": [
+      0.9336683417085427,
+      0.012060301507537688
+     ],
+     "window by window": [
+      0.6462311557788945,
+      0.25829145728643216
+     ],
+     "one shift": [
+      0.4381909547738693,
+      0.5608040201005026
+     ],
+     "nothing": [
+      0.1487437185929648,
+      0.8512562814070351
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9859437751004017,
+      0.002008032128514056
+     ],
+     "rowfix before": [
+      0.9789156626506024,
+      0.002008032128514056
+     ],
+     "window by window": [
+      0.7951807228915663,
+      0.10843373493975904
+     ],
+     "one shift": [
+      0.6897590361445783,
+      0.30823293172690763
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.11244979919678715,
+      0.6947791164658634
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.8697001034126164,
+      0.01861427094105481
+     ],
+     "rowfix before": [
+      0.8707342295760083,
+      0.014477766287487074
+     ],
+     "window by window": [
+      0.13857290589451912,
+      0.7921406411582212
+     ],
+     "one shift": [
+      0.07755946225439504,
+      0.9048603929679421
+     ],
+     "nothing": [
+      0.001034126163391934,
+      0.9989658738366081
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.8014477766287487
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.991,
+      0.0
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.848
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.002,
+      0.909
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.52
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      1.0,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.996993987975952,
+      0.001002004008016032
+     ],
+     "rowfix before": [
+      0.996993987975952,
+      0.001002004008016032
+     ],
+     "window by window": [
+      0.8356713426853707,
+      0.06613226452905811
+     ],
+     "one shift": [
+      0.7635270541082164,
+      0.23446893787575152
+     ],
+     "nothing": [
+      0.23446893787575152,
+      0.7655310621242485
+     ],
+     "MuFu, all name orders and mean values": [
+      0.23446893787575152,
+      0.6312625250501002
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9697885196374623,
+      0.016112789526686808
+     ],
+     "rowfix before": [
+      0.9718026183282981,
+      0.00906344410876133
+     ],
+     "window by window": [
+      0.5931520644511581,
+      0.31319234642497484
+     ],
+     "one shift": [
+      0.4904330312185297,
+      0.5075528700906344
+     ],
+     "nothing": [
+      0.0473313192346425,
+      0.9526686807653575
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.9033232628398792
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.985929648241206,
+      0.007035175879396985
+     ],
+     "rowfix before": [
+      0.9829145728643216,
+      0.004020100502512563
+     ],
+     "window by window": [
+      0.8020100502512563,
+      0.10251256281407035
+     ],
+     "one shift": [
+      0.48542713567839196,
+      0.5145728643216081
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.48542713567839196,
+      0.5145728643216081
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9257375381485249,
+      0.02034587995930824
+     ],
+     "rowfix before": [
+      0.9399796541200407,
+      0.015259409969481181
+     ],
+     "window by window": [
+      0.36012207527975587,
+      0.555442522889115
+     ],
+     "one shift": [
+      0.08748728382502544,
+      0.9023397761953205
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.7538148524923703
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.969,
+      0.0
+     ],
+     "rowfix before": [
+      1.0,
+      0.0
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.96
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.001,
+      0.96
+     ],
+     "nothing": [
+      0.001,
+      0.999
+     ],
+     "MuFu, all name orders and mean values": [
+      0.002,
+      0.598
+     ]
+    }
+   }
+  ],
+  "seconds": 19
+ },
+ {
+  "part": "small",
+  "table": "GSE42669",
+  "rows": "most varying",
+  "seed": 9600600,
+  "crash": [],
+  "runs": [
+   {
+    "kind": "none",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.919,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9338677354709419,
+      0.004008016032064128
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.6012024048096193,
+      0.30060120240480964
+     ],
+     "one shift": [
+      0.9118236472945892,
+      0.08617234468937876
+     ],
+     "nothing": [
+      0.08617234468937876,
+      0.9138276553106213
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.7114228456913828
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.59375,
+      0.03528225806451613
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.5211693548387096,
+      0.3860887096774194
+     ],
+     "one shift": [
+      0.23588709677419356,
+      0.7600806451612904
+     ],
+     "nothing": [
+      0.04536290322580645,
+      0.9546370967741935
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0010080645161290322,
+      0.6441532258064516
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.8006042296072508,
+      0.013091641490433032
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.3806646525679758,
+      0.525679758308157
+     ],
+     "one shift": [
+      0.48539778449144005,
+      0.5125881168177241
+     ],
+     "nothing": [
+      0.0010070493454179255,
+      0.998992950654582
+     ],
+     "MuFu, all name orders and mean values": [
+      0.002014098690835851,
+      0.6112789526686808
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.0511482254697286,
+      0.8883089770354906
+     ],
+     "one shift": [
+      0.0,
+      0.9665970772442589
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.5991649269311065
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.771,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.45,
+      0.45
+     ],
+     "one shift": [
+      0.4,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.808
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.0,
+      0.9
+     ],
+     "one shift": [
+      0.002,
+      0.894
+     ],
+     "nothing": [
+      0.002,
+      0.998
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.479
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.919,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9168336673346693,
+      0.01002004008016032
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.7444889779559118,
+      0.15731462925851702
+     ],
+     "one shift": [
+      0.842685370741483,
+      0.15531062124248496
+     ],
+     "nothing": [
+      0.15531062124248496,
+      0.844689378757515
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.7114228456913828
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.6283987915407855,
+      0.044310171198388724
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.2688821752265861,
+      0.6374622356495468
+     ],
+     "one shift": [
+      0.0,
+      0.7321248741188319
+     ],
+     "nothing": [
+      0.21550855991943604,
+      0.7844914400805639
+     ],
+     "MuFu, all name orders and mean values": [
+      0.14904330312185296,
+      0.5609264853977844
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.919,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.04909284951974386,
+      0.9114194236926361
+     ],
+     "one shift": [
+      0.0,
+      0.7214514407684098
+     ],
+     "nothing": [
+      0.0010672358591248667,
+      0.9989327641408752
+     ],
+     "MuFu, all name orders and mean values": [
+      0.033084311632870865,
+      0.4791889007470651
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.771,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.45,
+      0.45
+     ],
+     "one shift": [
+      0.4,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.808
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.001,
+      0.758
+     ],
+     "nothing": [
+      0.001,
+      0.999
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.616
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.919,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.8568568568568569,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.7507507507507507,
+      0.15015015015015015
+     ],
+     "one shift": [
+      0.4894894894894895,
+      0.5105105105105106
+     ],
+     "nothing": [
+      0.4894894894894895,
+      0.5105105105105106
+     ],
+     "MuFu, all name orders and mean values": [
+      0.4894894894894895,
+      0.5105105105105106
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.4793969849246231,
+      0.032160804020100506
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.4763819095477387,
+      0.42814070351758793
+     ],
+     "one shift": [
+      0.3678391959798995,
+      0.6321608040201006
+     ],
+     "nothing": [
+      0.3678391959798995,
+      0.6321608040201006
+     ],
+     "MuFu, all name orders and mean values": [
+      0.31959798994974875,
+      0.39095477386934674
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.906813627254509,
+      0.041082164328657314
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.751503006012024,
+      0.15030060120240482
+     ],
+     "one shift": [
+      0.5340681362725451,
+      0.46593186372745493
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.5340681362725451,
+      0.46593186372745493
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.2188449848024316,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.24620060790273557,
+      0.6656534954407295
+     ],
+     "one shift": [
+      0.0,
+      0.7315096251266464
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0010131712259371835,
+      0.22087132725430597
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.771,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.45,
+      0.45
+     ],
+     "one shift": [
+      0.4,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.808
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.0,
+      0.9
+     ],
+     "one shift": [
+      0.001,
+      0.566
+     ],
+     "nothing": [
+      0.001,
+      0.999
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.768
+     ]
+    }
+   }
+  ],
+  "seconds": 17
+ },
+ {
+  "part": "small",
+  "table": "GSE42669",
+  "rows": "by chance",
+  "seed": 9600610,
+  "crash": [],
+  "runs": [
+   {
+    "kind": "none",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.99,
+      0.0
+     ],
+     "rowfix before": [
+      0.988,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9839518555667001,
+      0.0
+     ],
+     "rowfix before": [
+      0.9789368104312939,
+      0.0
+     ],
+     "window by window": [
+      0.8485456369107321,
+      0.05416248746238716
+     ],
+     "one shift": [
+      0.7953861584754263,
+      0.20160481444332998
+     ],
+     "nothing": [
+      0.20160481444332998,
+      0.79839518555667
+     ],
+     "MuFu, all name orders and mean values": [
+      0.20160481444332998,
+      0.5687061183550652
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.9407035175879397,
+      0.003015075376884422
+     ],
+     "rowfix before": [
+      0.9678391959798995,
+      0.0020100502512562816
+     ],
+     "window by window": [
+      0.6924623115577889,
+      0.21206030150753769
+     ],
+     "one shift": [
+      0.5236180904522613,
+      0.4743718592964824
+     ],
+     "nothing": [
+      0.22110552763819097,
+      0.7788944723618091
+     ],
+     "MuFu, all name orders and mean values": [
+      0.2150753768844221,
+      0.6271356783919598
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.985985985985986,
+      0.001001001001001001
+     ],
+     "rowfix before": [
+      0.984984984984985,
+      0.001001001001001001
+     ],
+     "window by window": [
+      0.8768768768768769,
+      0.024024024024024024
+     ],
+     "one shift": [
+      0.8728728728728729,
+      0.12612612612612611
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.12612612612612611,
+      0.6426426426426426
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.8646055437100213,
+      0.031982942430703626
+     ],
+     "rowfix before": [
+      0.814498933901919,
+      0.031982942430703626
+     ],
+     "window by window": [
+      0.22174840085287847,
+      0.7377398720682303
+     ],
+     "one shift": [
+      0.02771855010660981,
+      0.9669509594882729
+     ],
+     "nothing": [
+      0.0010660980810234541,
+      0.9989339019189766
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0021321961620469083,
+      0.7697228144989339
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.957,
+      0.0
+     ],
+     "rowfix before": [
+      0.988,
+      0.0
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.96
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 0,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.001,
+      0.868
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.847
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      1.0,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.995987963891675,
+      0.0010030090270812437
+     ],
+     "rowfix before": [
+      0.995987963891675,
+      0.0
+     ],
+     "window by window": [
+      0.8405215646940822,
+      0.062186559679037114
+     ],
+     "one shift": [
+      0.7582748244734202,
+      0.238716148445336
+     ],
+     "nothing": [
+      0.238716148445336,
+      0.7612838515546639
+     ],
+     "MuFu, all name orders and mean values": [
+      0.238716148445336,
+      0.6058174523570712
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9577039274924471,
+      0.011077542799597181
+     ],
+     "rowfix before": [
+      0.9577039274924471,
+      0.007049345417925478
+     ],
+     "window by window": [
+      0.5881168177240684,
+      0.31822759315206445
+     ],
+     "one shift": [
+      0.1863041289023162,
+      0.8136958710976838
+     ],
+     "nothing": [
+      0.1863041289023162,
+      0.8136958710976838
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.743202416918429
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9788306451612904,
+      0.005040322580645161
+     ],
+     "rowfix before": [
+      0.9818548387096774,
+      0.0030241935483870967
+     ],
+     "window by window": [
+      0.6723790322580645,
+      0.23487903225806453
+     ],
+     "one shift": [
+      0.3397177419354839,
+      0.655241935483871
+     ],
+     "nothing": [
+      0.0010080645161290322,
+      0.998991935483871
+     ],
+     "MuFu, all name orders and mean values": [
+      0.08165322580645161,
+      0.6280241935483871
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.9009287925696594,
+      0.02063983488132095
+     ],
+     "rowfix before": [
+      0.9029927760577915,
+      0.016511867905056758
+     ],
+     "window by window": [
+      0.21568627450980393,
+      0.7131062951496389
+     ],
+     "one shift": [
+      0.15479876160990713,
+      0.8390092879256966
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.8111455108359134
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      1.0,
+      0.0
+     ],
+     "rowfix before": [
+      1.0,
+      0.0
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.904
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 1,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.0,
+      0.9
+     ],
+     "one shift": [
+      0.002,
+      0.923
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.847
+     ]
+    }
+   },
+   {
+    "kind": "none",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.961,
+      0.006
+     ],
+     "rowfix before": [
+      1.0,
+      0.0
+     ],
+     "window by window": [
+      0.9,
+      0.0
+     ],
+     "one shift": [
+      1.0,
+      0.0
+     ],
+     "nothing": [
+      1.0,
+      0.0
+     ],
+     "MuFu, all name orders and mean values": [
+      1.0,
+      0.0
+     ]
+    }
+   },
+   {
+    "kind": "slip",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9899799599198397,
+      0.0
+     ],
+     "rowfix before": [
+      0.9919839679358717,
+      0.0
+     ],
+     "window by window": [
+      0.8226452905811623,
+      0.07915831663326653
+     ],
+     "one shift": [
+      0.6202404809619239,
+      0.3777555110220441
+     ],
+     "nothing": [
+      0.3777555110220441,
+      0.6222444889779559
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      0.749498997995992
+     ]
+    }
+   },
+   {
+    "kind": "slips on both sides",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9376884422110553,
+      0.008040201005025126
+     ],
+     "rowfix before": [
+      0.9768844221105528,
+      0.0020100502512562816
+     ],
+     "window by window": [
+      0.6613065326633166,
+      0.24321608040201004
+     ],
+     "one shift": [
+      0.16984924623115577,
+      0.8301507537688442
+     ],
+     "nothing": [
+      0.16984924623115577,
+      0.8301507537688442
+     ],
+     "MuFu, all name orders and mean values": [
+      0.1708542713567839,
+      0.5396984924623116
+     ]
+    }
+   },
+   {
+    "kind": "resort",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.9506048387096774,
+      0.009072580645161291
+     ],
+     "rowfix before": [
+      0.9808467741935484,
+      0.004032258064516129
+     ],
+     "window by window": [
+      0.7469758064516129,
+      0.16028225806451613
+     ],
+     "one shift": [
+      0.43649193548387094,
+      0.5584677419354839
+     ],
+     "nothing": [
+      0.0010080645161290322,
+      0.998991935483871
+     ],
+     "MuFu, all name orders and mean values": [
+      0.23891129032258066,
+      0.40625
+     ]
+    }
+   },
+   {
+    "kind": "resort, many names lost",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.8699271592091571,
+      0.02497398543184183
+     ],
+     "rowfix before": [
+      0.8709677419354839,
+      0.018730489073881373
+     ],
+     "window by window": [
+      0.2695109261186264,
+      0.6670135275754423
+     ],
+     "one shift": [
+      0.08428720083246619,
+      0.9115504682622269
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "moved block",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.97,
+      0.0
+     ],
+     "rowfix before": [
+      1.0,
+      0.0
+     ],
+     "window by window": [
+      0.75,
+      0.15
+     ],
+     "one shift": [
+      0.6,
+      0.0
+     ],
+     "nothing": [
+      0.0,
+      1.0
+     ],
+     "MuFu, all name orders and mean values": [
+      0.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "kind": "random",
+    "repeat": 2,
+    "scores": {
+     "rowfix": [
+      0.0,
+      0.0
+     ],
+     "rowfix before": [
+      0.0,
+      0.0
+     ],
+     "window by window": [
+      0.001,
+      0.899
+     ],
+     "one shift": [
+      0.0,
+      0.704
+     ],
+     "nothing": [
+      0.002,
+      0.998
+     ],
+     "MuFu, all name orders and mean values": [
+      0.001,
+      0.999
+     ]
+    }
+   }
+  ],
+  "seconds": 16
+ }
+]

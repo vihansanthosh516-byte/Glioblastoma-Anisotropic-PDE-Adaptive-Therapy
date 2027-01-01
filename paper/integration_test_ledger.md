@@ -317,3 +317,44 @@ Rules and result: `paper/rowfix_test_rules_2026-12-26.md`; output `output/rowfix
 - 94.5% of the rows got the right name and 0.2% a wrong one. Best other method: 83.8% right, 16.1% wrong. Net higher by 0.266 (0.199 to 0.345).
 - The mistakes were made by us; the rivals are our own simple versions; weakest kind is "drift" (84% right). Novelty not proven (limited search).
 - This is not a survival test, so the real-survival score stays 3 PASS, 9 FAIL.
+
+## Update 2026-12-28: rowfix, locked tests 2 and 3: PASS (made-up mistakes in real tables)
+Report: `paper/rowfix_report_2026-12-28.md`. Test 2 (12 tables): `paper/rowfix_test2_result_2026-12-27.md`. Test 3 (16 tables, against MuFu and CADE): `paper/rowfix_test3_result_2026-12-28.md`.
+- Test 3: rowfix 93.1% right and 1.7% wrong; best rival, a simple method, 86.4% and 13.4%. MuFu is our copy, and CADE was not made for this task.
+- Weakest points: tables sorted by gene (about 72% right, 7% wrong), and no names in 7 of 16 easy cases when an exact copy is the correct table.
+- These are not survival tests, so the real-survival score stays 3 PASS, 9 FAIL.
+
+## Update 2026-12-29: rowfix after changes, locked test 4: FAIL (small tables, made-up mistakes in 16 real tables)
+Rules and result: `paper/rowfix_test4_rules_2026-12-29.md`, `paper/rowfix_test4_result_2026-12-29.md`; output `output/rowfix_test4_2026-12-29.json`.
+- 6 of 7 rules held. Broken: wrong names in small tables without a mistake (14.6%, 6.8% and 5.4% in three cases, at most 3% allowed).
+- On the 1,000 most varying genes: 59.8% right and 1.2% wrong, before the changes 9.1% and 0.1%. With an exact copy: 93.8% right, before 78.1%.
+- Not a survival test, so the real-survival score stays 3 PASS, 9 FAIL.
+
+## Update 2026-12-30: rowfix after more changes, locked test 5: FAIL (made-up mistakes in 16 real tables)
+Rules and result: `paper/rowfix_test5_rules_2026-12-30.md`, `paper/rowfix_test5_result_2026-12-30.md`; output `output/rowfix_test5_2026-12-30.json`.
+- 8 of 9 rules held. Broken: on the 1,000 most varying genes not clearly above rowfix of test 4 (lead 0.041, interval -0.004 to 0.096).
+- Far above the simple rivals (lead 0.495 there, 0.153 on whole tables). Correct tables were left alone (worst small table 0.1% wrong).
+- One limit (rule 3) was made looser before the run; with the old limit it would be broken too. With an exact copy of a sorted table rowfix got worse (88.0% to 82.3% right).
+- Not a survival test, so the real-survival score stays 3 PASS, 9 FAIL.
+
+## Update 2026-12-31: rowfix after the repairs of test 5, locked test 6: FAIL (made-up mistakes in 20 real tables, one chip type)
+Rules and result: `paper/rowfix_test6_rules_2026-12-31.md`, `paper/rowfix_test6_result_2026-12-31.md`; output `output/rowfix_test6_2026-12-31.json`.
+- 9 of 10 rules held. Broken, as in test 5: on the 1,000 most varying genes not clearly above rowfix of test 4 (lead 0.0190, interval -0.0002 to 0.0449).
+- Far above the simple rivals (lead 0.506 there, 0.478 on whole tables). Correct tables were left alone (worst 0.2% wrong).
+- Not a survival test, so the real-survival score stays 3 PASS, 9 FAIL.
+
+## Update 2026-12-31: rowfix with several correct tables, locked test 7: FAIL (made-up mistakes in 11 real tables, one chip type)
+- Rules locked in commit 1694f1f, one run, no crashes. 10 of 11 rules held. Broken: small tables, pool against one correct table, lead 0.072 (-0.016 to 0.165).
+- Held: above every rival with the same pool (most varying rows 0.485, whole tables 0.137); whole tables, pool against one table 0.050 (0.036 to 0.064); correct tables at most 0.002% wrong; random order 0 names.
+- The rule that broke was easier than in test 6, as said in the rules. Source: `output/rowfix_test7_2026-12-31.json`, `paper/rowfix_test7_result_2026-12-31.md`. The 11 tables are spent.
+
+## Update 2026-12-31: rowfix chooses between several answers, locked test 8: PASS (made-up mistakes in 28 real tables, two chip types)
+- Rules locked in commit 1b9da4c, one run, no crashes, 12 of 12 rules held. Tests 4 to 7 of earlier versions failed.
+- Small tables, most varying rows: 84.4% right, 1.2% wrong; lead over one correct table 0.292 (0.188 to 0.404), over the best rival with the same help 0.614 (0.546 to 0.687).
+- Weakest: many names lost (34.2% right on most varying rows), sorted by gene (3.8% wrong). No real mistakes in this test.
+- Not a survival test, so the real-survival score stays 3 PASS, 9 FAIL. Source: `output/rowfix_test8_2026-12-31.json`, `paper/rowfix_test8_result_2026-12-31.md`.
+
+## Update 2026-12-31: second scan for real misplaced names, all diseases (not a locked test of rowfix)
+- 13,239 entries of seven chips, 11,609 checkable. 12 new series from 12 contact persons confirmed by the labs' raw files, 9 with a paper. The 3 known ones were found again.
+- 9 tables could be scored by row: rowfix 99.4% right, 0.01% wrong; window by window 98.8% and 0.9%. Weak: the scan finds only mistakes that a shift explains; scoring was added after the first finds.
+- Not a survival test, so the real-survival score stays 3 PASS, 9 FAIL. Source: `output/rowfix_scan2_2026-12-31.json`, `paper/rowfix_scan2_result_2026-12-31.md`.

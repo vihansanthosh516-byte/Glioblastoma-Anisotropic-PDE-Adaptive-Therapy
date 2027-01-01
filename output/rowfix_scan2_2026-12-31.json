@@ -1,0 +1,169 @@
+{
+ "entries": 13239,
+ "read": 12731,
+ "checkable": 11609,
+ "flagged": 926,
+ "step2": 926,
+ "each_chip": {
+  "GPL10558": {
+   "entries": 2975,
+   "checkable": 2234
+  },
+  "GPL6947": {
+   "entries": 545,
+   "checkable": 397
+  },
+  "GPL6884": {
+   "entries": 324,
+   "checkable": 244
+  },
+  "GPL570": {
+   "entries": 5730,
+   "checkable": 5255
+  },
+  "GPL96": {
+   "entries": 1128,
+   "checkable": 1086
+  },
+  "GPL571": {
+   "entries": 645,
+   "checkable": 592
+  },
+  "GPL6244": {
+   "entries": 1892,
+   "checkable": 1801
+  }
+ },
+ "leads_without_doubles": {
+  "suspect": {
+   "confirmed, repaired": {
+    "series": 12,
+    "labs": 12,
+    "with_paper": 9
+   },
+   "raw table has the same names as the published one": {
+    "series": 3,
+    "labs": 3,
+    "with_paper": 3
+   },
+   "raw table fits the rowfix names better, limit missed": {
+    "series": 4,
+    "labs": 3,
+    "with_paper": 4
+   },
+   "names do not fit the raw table, not repaired": {
+    "series": 1,
+    "labs": 1,
+    "with_paper": 0
+   },
+   "no raw table to compare": {
+    "series": 12,
+    "labs": 12,
+    "with_paper": 8
+   }
+  },
+  "no fit": {
+   "names do not fit the raw table, not repaired": {
+    "series": 14,
+    "labs": 13,
+    "with_paper": 12
+   },
+   "no raw table to compare": {
+    "series": 74,
+    "labs": 63,
+    "with_paper": 64
+   }
+  }
+ },
+ "confirmed_share_of_rows_named": [
+  0.165,
+  0.603,
+  0.835,
+  0.973,
+  0.996,
+  0.997,
+  0.997,
+  0.998,
+  0.999,
+  0.999,
+  1.0,
+  1.0
+ ],
+ "confirmed_share_of_rows_changed": [
+  0.165,
+  0.552,
+  0.603,
+  0.724,
+  0.774,
+  0.804,
+  0.807,
+  0.835,
+  0.882,
+  0.948,
+  0.973,
+  1.0
+ ],
+ "no_raw_table_but_over_90_percent_of_rows_get_another_name": 6,
+ "found_again_from_first_scan": 3,
+ "left_out_as_double": 21,
+ "rivals_on_confirmed": {
+  "tables": 9,
+  "rows_scored": 368412,
+  "right_wrong": {
+   "rowfix, several labs": {
+    "mean": [
+     0.9940663174079122,
+     0.00010930734055200487
+    ],
+    "tables": 9,
+    "lowest_right": 0.9582425246273211,
+    "highest_wrong": 0.0003487054310870892
+   },
+   "rowfix, one lab": {
+    "mean": [
+     0.9907262378521717,
+     0.00011824592303268283
+    ],
+    "tables": 9,
+    "lowest_right": 0.949089007061285,
+    "highest_wrong": 0.0003487054310870892
+   },
+   "window by window": {
+    "mean": [
+     0.9884772560767527,
+     0.00930420857657191
+    ],
+    "tables": 9,
+    "lowest_right": 0.9446430128149246,
+    "highest_wrong": 0.047249585912300586
+   },
+   "one shift": {
+    "mean": [
+     0.5716327708064063,
+     0.42803329356739694
+    ],
+    "tables": 9,
+    "lowest_right": 0.22358764294248165,
+    "highest_wrong": 0.7764123570575183
+   },
+   "MuFu (our copy)": {
+    "mean": [
+     0.2314850742507232,
+     0.358144903349049
+    ],
+    "tables": 9,
+    "lowest_right": 0.0,
+    "highest_wrong": 0.7612239560631157
+   },
+   "published names": {
+    "mean": [
+     0.1639554177755348,
+     0.8360445822244653
+    ],
+    "tables": 9,
+    "lowest_right": 2.1131373750607528e-05,
+    "highest_wrong": 0.9999788686262494
+   }
+  }
+ }
+}

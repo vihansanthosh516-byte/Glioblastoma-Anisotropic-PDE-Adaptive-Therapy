@@ -3,3 +3,32 @@
 *.json filter=lfs diff=lfs merge=lfs -text
 *.sh text eol=lf
 Dockerfile text eol=lf
+output/rowfix_test3_2026-12-28.json -filter -diff -merge text
+output/rowfix_copy_after_fix_2026-12-28.json -filter -diff -merge text
+output/rowfix_limits2_path_2026-12-28.json -filter -diff -merge text
+output/rowfix_limits2_cause_2026-12-28.json -filter -diff -merge text
+output/rowfix_vs_gromov_easy_2026-12-28.json -filter -diff -merge text
+output/rowfix_vs_gromov_test_2026-12-28.json -filter -diff -merge text
+output/rowfix_small_2026-12-28.json -filter -diff -merge text
+output/rowfix_small_levels_2026-12-28.json -filter -diff -merge text
+output/rowfix_small_whole_tables_2026-12-28.json -filter -diff -merge text
+output/rowfix_test4_2026-12-29.json -filter -diff -merge text
+output/rowfix_test4_used_tables_2026-12-29.json -filter -diff -merge text
+output/rowfix_keep_2026-12-29.json -filter -diff -merge text
+output/rowfix_weak_2026-12-29.json -filter -diff -merge text
+output/rowfix_keep_whole_2026-12-29.json -filter -diff -merge text
+output/rowfix_keep_whole_first_try_2026-12-29.json -filter -diff -merge text
+output/rowfix_directions_2026-12-29.json -filter -diff -merge text
+output/rowfix_test5_used_tables_2026-12-30.json -filter -diff -merge text
+output/rowfix_test5_2026-12-30.json -filter -diff -merge text
+output/rowfix_easy_2026-12-30.json -filter -diff -merge text
+output/rowfix_test6_used_tables_2026-12-31.json -filter -diff -merge text
+output/rowfix_test6_2026-12-31.json -filter -diff -merge text
+output/rowfix_pool_2026-12-31.json -filter -diff -merge text
+output/rowfix_test7_used_tables_2026-12-31.json -filter -diff -merge text
+output/rowfix_test7_2026-12-31.json -filter -diff -merge text
+output/rowfix_choose_2026-12-31.json -filter -diff -merge text
+output/rowfix_test8_practice_2026-12-31.json -filter -diff -merge text
+output/rowfix_test8_2026-12-31.json -filter -diff -merge text
+output/rowfix_math_check_2026-12-31.json -filter -diff -merge text
+output/rowfix_scan2_2026-12-31.json -filter -diff -merge text
