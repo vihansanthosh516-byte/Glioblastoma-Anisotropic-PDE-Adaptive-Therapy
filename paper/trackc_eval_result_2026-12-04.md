@@ -1,5 +1,7 @@
 # Track C + EARF evaluation: RESULT (2026-12-04)
 
+> **Read the newer write-up first:** [integration_december_simulation_2027-01-02.md](integration_december_simulation_2027-01-02.md). The result below is inconclusive, its unit is days of score (time minus 5 per course), and a later check found design flaws.
+
 Simulation only. Tufts HPC evaluation (array 7790899, reruns 7790900-7790917), m = 2 patients per cohort, 317 worlds per family (634 per cell), frozen code and config. Every cell completed 634 of 634 worlds after reruns (logs in the user's archive; archive SHA-256 in `output/trackc_v2_eval_analysis_2026-12-04/archive_sha256.txt`). Frozen analysis `src/trackc_v2_analysis.py` (GE-betting interval, 95% familywise, positive iff both lower bounds > 0 and both half-widths <= 14 days). Outputs: `output/trackc_v2_eval_analysis_2026-12-04/<cell>_analysis.json`.
 
 ## Primary result: NOT POSITIVE (inconclusive, precision not met)
