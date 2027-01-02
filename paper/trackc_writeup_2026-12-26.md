@@ -109,5 +109,35 @@ What it means:
 - The rivals are our rebuilds. The claim is "every method we rebuilt", not "all published methods".
 - Our controller had more model selection than some rivals.
 
+## Figures
+Drawn by `src/trackC_final_figures.py` from the saved results of tests 231, 234 and 236. The script first recounts every stored mean,
+interval, bound and verdict, and stops if one differs. No simulation is run. PNG (300 dpi), PDF and SVG are in `output/trackC_figures/`.
+All figures show simulated patients only.
+
+![Figure 1](../output/trackC_figures/fig1_lead_over_rivals.png)
+
+**Figure 1. The controller leads every rebuilt method, by little against the closest ones.** (a) Locked test 236, 149 simulated worlds. Lead is our
+score minus the rival score; score is time to modelled progression (capped at 730 d) minus an assumed 5 d per course. Filled circles, mean with 95% CI;
+open diamonds, median world. Worlds, number in which our controller scored higher. (b) The closest rival in each of the three locked tests
+(231, 234 and 236). Bars end at the one-sided Bonferroni lower bound; a test passes only if this bound is above 0 for every rival.
+Test 1 had 8 rivals, tests 2 and 3 had 10. Rivals are our rebuilds, not the authors' code.
+
+![Figure 2](../output/trackC_figures/fig2_spread_across_worlds.png)
+
+**Figure 2. Most worlds show a small lead over the closest rivals, and a few show a large one.** Each dot is one of the 149 worlds of test 236.
+Box, middle half; thick line, median; whiskers, 5th to 95th percentile. Dots are spread vertically only so they can be seen.
+
+![Figure 3](../output/trackC_figures/fig3_cost_check.png)
+
+**Figure 3. The win depends on the assumed cost of a course.** Post hoc check on the same 149 worlds, for the four rivals that come closest at any cost.
+Bars end at the Bonferroni lower bound (10 rivals). Filled, bound above 0; open, not. At 10 d per course the lead over the Gallagher method is not secure.
+The controller was trained at 5 d.
+
+![Figure 4](../output/trackC_figures/fig4_courses_vs_time.png)
+
+**Figure 4. The controller holds off modelled progression slightly longer with a similar number of courses.** Means over the 149 worlds of test 236.
+Time is the RANO-like time, before any course cost. The vertical axis starts at 258 d, so gaps look larger than they are: 268.2 d for our controller
+against 266.2 d for the closest. The tree-search planner is not shown because its courses and times were not saved.
+
 ## Seeds (spent; do not reuse)
 231: 20261985. 234: 20261975. 236: 20261974. World sets new3/new4: 20261936–20261951, noise 1806001–1807401.
