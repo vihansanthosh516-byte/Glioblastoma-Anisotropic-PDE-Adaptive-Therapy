@@ -129,7 +129,7 @@ Box, middle half; thick line, median; whiskers, 5th to 95th percentile. Dots are
 
 ![Figure 3](../output/trackC_figures/fig3_cost_check.png)
 
-**Figure 3. The win depends on the assumed cost of a course.** Post hoc check on the same 149 worlds, for the four rivals that come closest at any cost.
+**Figure 3. The win depends on the assumed cost of a course.** Post hoc check on the same 149 worlds, for the rivals that are closest at 5, 2, 10 and 0 d (left to right).
 Bars end at the Bonferroni lower bound (10 rivals). Filled, bound above 0; open, not. At 10 d per course the lead over the Gallagher method is not secure.
 The controller was trained at 5 d.
 
