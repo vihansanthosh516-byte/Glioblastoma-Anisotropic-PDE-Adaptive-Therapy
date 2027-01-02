@@ -30,7 +30,7 @@ ax[1].axvline(np.percentile(rw, 5), color="black", lw=0.9, ls="--")
 top = ax[1].get_ylim()[1]
 ax[1].set_ylim(0, top * 1.22)
 ax[1].text(r + 0.01, top * 1.12, "CDKN2A", fontsize=7.5)
-ax[1].text(np.percentile(rw, 5), top * 1.12, "needed\nto pass ", ha="right", va="center", fontsize=7.5)
+ax[1].text(np.percentile(rw, 5), top * 1.12, "needed  \nto pass  ", ha="right", va="center", fontsize=7.5)
 ax[1].set(xlabel="Partial r with tumor size", ylabel="Places in the genome (of 1,000)")
 for i, l in enumerate("ab"):
     ax[i].text(-0.2, 1.07, l, transform=ax[i].transAxes, fontweight="bold", fontsize=10)
