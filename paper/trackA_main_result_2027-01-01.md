@@ -14,7 +14,7 @@ On 1,265 evaluable CPTAC non-brain tumours, it sent **222 (17.5%)** for DNA test
 
 All five locked pass marks were met ([aggregate.json](../output/trackA_pancan_test/aggregate.json); rules in [prereg](trackA_pancan_prereg_LOCKED_2026-12-30.md), lock `9aa13bc`, start marker `8ab0a13`). An independent recount of the aggregate file confirms the site totals, the exact lower bound, and that 109 losses were the minimum needed to pass. The bound at 108 would have been 0.796 ([readback](../output/trackA_pancan_test_readback.json), [script](../src/trackA_pancan_readback.py)).
 
-![Losses found per CPTAC site by the frozen three-gene rule](../output/trackA_pancan_test_figure.png)
+![Fig. 1. Losses found per CPTAC site by the frozen three-gene rule](../output/trackA_figures/fig1_sites_cptac.png)
 
 | Pass mark | Needed | Observed |
 |---|---:|---:|
@@ -30,6 +30,9 @@ All five locked pass marks were met ([aggregate.json](../output/trackA_pancan_te
 - Pancreas, with too few patients for its own reading, found 9 of 14.
 
 ## The three locked tests of the CDKN2A lane
+
+![Fig. 2. Three locked one-time tests against their pass marks](../output/trackA_figures/fig2_locked_tests.png)
+
 | Test | Data (truth) | Rule | Result | File |
 |---|---|---|---|---|
 | A23-R, 2026-12-13 | CPTAC GBM, 62 evaluable (AscatNGS) | A23 constrained model, GBM-trained | **Passed triage**: 29 of 30 losses in 37 sent. Superiority over baselines failed | [result](trackA_a23_result_2026-12-13.md), [aggregate](../output/trackA_a23_confirmation/aggregate.json) |
@@ -40,6 +43,9 @@ The A23-T failure was diagnosed after the outcome was known (post hoc). The miss
 
 ## Rivals on the same CPTAC tumours (descriptive only; no superiority test was locked)
 From [aggregate.json](../output/trackA_pancan_test/aggregate.json):
+
+![Fig. 3. Rivals on the same CPTAC tumours, share found vs share sent](../output/trackA_figures/fig3_rivals_cptac.png)
+
 
 | Method | Same-site AUC | Found / sent |
 |---|---:|---:|
@@ -58,6 +64,9 @@ From [aggregate.json](../output/trackA_pancan_test/aggregate.json):
 - Cutoffs carried over from GBM fail outside GBM. So what transfers is a cutoff learned across cancers, not the scoring model.
 
 ## What was tried and did not work (negative results, kept)
+
+![Fig. 4. Why no new method: room map and MGMT development checks](../output/trackA_figures/fig4_why_no_new_method.png)
+
 - **Purity-aware rule.** On nine TCGA practice cancers (2,771 patients), adding published purity gave no gain, even at low purity. The gain over the trio was -0.0005 AUC, with a 95% interval of -0.0058 to 0.0044 ([gap check](trackA_pancan_gap_2026-12-31.md), [output](../output/trackA_pancan_gap_dev.json)).
 - **Reads spanning the deletion in RNA.** 1 of 32 losses had them, against 1 of 27 non-losses ([idea sweep](trackA_idea_sweep_2026-12-31.md)).
 - **MGMT promoter methylation from RNA, modelling normal-cell MGMT.** Both development checks said no-go, and no test set was used.
@@ -87,3 +96,6 @@ From [aggregate.json](../output/trackA_pancan_test/aggregate.json):
 
 ## What can be said
 A simple three-gene RNA rule, frozen in advance, carried over from TCGA to CPTAC. Across eight cancer sites, sending about 18% of tumours for DNA testing first would have found about 87% of whole-gene CDKN2A losses. It is a solid, reproducible baseline for any future method, and it shows that cutoff transfer, not model complexity, was the failure point in GBM.
+
+## Figures
+The figures are plotted by code from the saved result files only: [src/trackA_pancan_figure.py](../src/trackA_pancan_figure.py) makes Fig. 1, and [src/trackA_final_figures.py](../src/trackA_final_figures.py) makes Figs. 2-4. They are in `output/trackA_figures/` as 300-dpi PNG, with PDF and SVG vector copies for the poster and manuscript. Rerun either script to rebuild them.

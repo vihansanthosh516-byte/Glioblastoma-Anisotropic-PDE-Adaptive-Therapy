@@ -36,4 +36,8 @@ fig.text(0.01, 0.01, "Hatched: too few losses for a site reading (set before the
          "One locked run, 2026-12-31. Not a new method.", fontsize=6.5, color=INK2)
 fig.tight_layout(rect=(0, 0.04, 1, 1))
 out = ROOT / "output/trackA_pancan_test_figure.png"
-fig.savefig(out); print(out)
+fig.savefig(out, dpi=300)
+d = ROOT / "output/trackA_figures"; d.mkdir(exist_ok=True)
+for e in ("png", "pdf", "svg"):
+    fig.savefig(d / ("fig1_sites_cptac." + e), dpi=300)
+print(out)
