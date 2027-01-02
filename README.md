@@ -30,8 +30,8 @@ A controller that trusts signals only as much as real-data evidence supports (**
 |---|---|---|---|
 | A | Do genes separate tumor core from edge, and predict TMZ response? | Real data | Done: weak signal |
 | B | Can serial MRI forecast growth? Does DTI matter? | Real data + PDE simulation | Done: did not beat "no change" |
-| C | Do adaptive schedules delay progression? | Simulation | Done (demo run) |
-| EARF | Does evidence-limited trust help? | Simulation | **Locked, not run yet** (cluster) |
+| C | Do adaptive schedules delay progression? | Simulation | Demo run below. Newer controller: small win in simulated patients only ([write-up](paper/trackc_writeup_2026-12-26.md)) |
+| EARF | Does evidence-limited trust help? | Simulation | **Run December 2026: inconclusive, no clear benefit** ([result](paper/trackc_eval_result_2026-12-04.md)) |
 
 **Main finding so far:** the real-data signals are weak. So a controller should not lean on them. That is why EARF exists.
 
@@ -164,7 +164,7 @@ Diagnosis: overfitting plus selection, not a code error.
 
 ![Integration](paper/professor_readme/figures/integration.png)
 
-**Status:** locked, **not run yet.**
+**Status:** run December 2026, **inconclusive, no clear benefit** ([result](paper/trackc_eval_result_2026-12-04.md)).
 
 ---
 
@@ -181,7 +181,7 @@ Diagnosis: overfitting plus selection, not a code error.
 
 ## 8. Next steps
 
-1. Run the frozen Track C + EARF test on the cluster.
+1. Done: the frozen Track C + EARF test ran on the cluster and was inconclusive ([result](paper/trackc_eval_result_2026-12-04.md)).
 2. Track B: find a fresh cohort of ~365 patients (80% power).
 3. Track A: lock the protocol on CARE recurrence (42 of 59 eligible).
 4. Use mentor feedback to anchor drug rates and imaging.
