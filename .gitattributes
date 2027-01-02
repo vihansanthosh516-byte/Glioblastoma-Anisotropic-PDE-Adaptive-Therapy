@@ -4,3 +4,4 @@
 *.sh text eol=lf
 Dockerfile text eol=lf
 output/integration_gbmatch/result.json !filter !diff !merge text
+output/integration_gbmatch/integration_gbmatch.png !filter !diff !merge binary

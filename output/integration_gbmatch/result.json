@@ -1,0 +1,59 @@
+{
+ "mode": "final",
+ "flow": {
+  "1 two operations": 126,
+  "2 IDH wild-type": 116,
+  "3 MRI size at both": 61,
+  "4 dates and TMZ cycles": 61,
+  "5 usable DNA at surgery 1": 41
+ },
+ "bins_in_window": 9,
+ "samples_used": 44,
+ "resection": {
+  "0": 4,
+  "2": 17,
+  "1": 19,
+  "missing": 1
+ },
+ "radiotherapy": {
+  "1": 39,
+  "0": 2
+ },
+ "main": {
+  "n": 41,
+  "covariates": 5,
+  "partial_r": 0.1751939723754346,
+  "ci95": [
+   -0.1627128601479597,
+   0.47631910837497804
+  ],
+  "p_two_sided": 0.27416725832741673
+ },
+ "share_of_random_places_weaker": 0.143,
+ "rule1_link": false,
+ "rule2_specific": false,
+ "PASS": false,
+ "described_only": {
+  "total_size": {
+   "n": 41,
+   "covariates": 5,
+   "partial_r": 0.359408720405784,
+   "ci95": [
+    0.0350002396400229,
+    0.6152955692817241
+   ],
+   "p_two_sided": 0.020929790702092978
+  },
+  "without_time": {
+   "n": 41,
+   "covariates": 4,
+   "partial_r": 0.16924194647517352,
+   "ci95": [
+    -0.1637631035631283,
+    0.46762271945783934
+   ],
+   "p_two_sided": 0.2906470935290647
+  }
+ },
+ "commit": "b52d3532aecbb5a81ebc5d65f2a13b84370fbe58"
+}
