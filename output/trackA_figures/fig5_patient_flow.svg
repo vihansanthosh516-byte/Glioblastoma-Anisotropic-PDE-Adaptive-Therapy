@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="315.200731pt" height="247.248pt" viewBox="0 0 315.200731 247.248" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2027-01-02T02:56:27.396863</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 247.248 
+L 315.200731 247.248 
+L 315.200731 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 94.248 51.44112 
+L 169.6896 51.44112 
+" clip-path="url(#pafe7b7b3b2)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 94.248 102.66768 
+L 169.6896 102.66768 
+" clip-path="url(#pafe7b7b3b2)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 94.248 153.89424 
+L 169.6896 153.89424 
+" clip-path="url(#pafe7b7b3b2)" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <g id="patch_2">
+     <path d="M 36.267141 37.365682 
+L 152.228859 37.365682 
+L 152.228859 14.289998 
+L 36.267141 14.289998 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 7.5px; font-family: 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(42.845461 23.687337)">1,981 CPTAC primary samples</text>
+    <text style="font-size: 7.5px; font-family: 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(39.642141 31.850179)">with matched RNA and DNA files</text>
+   </g>
+   <g id="text_2">
+    <g id="patch_3">
+     <path d="M 33.343898 83.948687 
+L 155.152102 83.948687 
+L 155.152102 70.160113 
+L 33.343898 70.160113 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 7.5px; font-family: 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="94.248" y="78.995318" transform="rotate(-0 94.248 78.995318)">1,721 samples from 1,367 patients</text>
+   </g>
+   <g id="text_3">
+    <g id="patch_4">
+     <path d="M 43.558547 135.175247 
+L 144.937453 135.175247 
+L 144.937453 121.386673 
+L 43.558547 121.386673 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 7.5px; font-family: 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="94.248" y="130.221878" transform="rotate(-0 94.248 130.221878)">1,318 patients listed (frozen)</text>
+   </g>
+   <g id="text_4">
+    <g id="patch_5">
+     <path d="M 50.219484 186.401807 
+L 138.276516 186.401807 
+L 138.276516 172.613233 
+L 50.219484 172.613233 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 7.5px; font-family: 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="94.248" y="181.448438" transform="rotate(-0 94.248 181.448438)">1,265 evaluable patients</text>
+   </g>
+   <g id="text_5">
+    <g id="patch_6">
+     <path d="M 27.77925 228.319794 
+L 160.71675 228.319794 
+L 160.71675 214.520526 
+L 27.77925 214.520526 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 7.5px; font-family: 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle" x="94.248" y="223.355731" transform="rotate(-0 94.248 223.355731)">126 whole-gene losses   |   1,139 kept</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 94.248 38.305048 
+Q 94.248 51.441558 94.248 63.683641 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 95.848 60.483641 
+L 94.248 63.683641 
+L 92.648 60.483641 
+z
+" style="stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <g id="patch_8">
+     <path d="M 169.7912 57.525788 
+L 310.800731 57.525788 
+L 310.800731 45.356452 
+L 169.7912 45.356452 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="172.5912" y="53.252643" transform="rotate(-0 172.5912 53.252643)">Excluded: brain, 234; more than one file, 26</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 94.248 89.531608 
+Q 94.248 102.668118 94.248 114.910201 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 95.848 111.710201 
+L 94.248 114.910201 
+L 92.648 111.710201 
+z
+" style="stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <g id="patch_10">
+     <path d="M 169.7912 113.086332 
+L 295.997919 113.086332 
+L 295.997919 92.249028 
+L 169.7912 92.249028 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(172.5912 100.669877)">Excluded: several distinct file pairs, 41;</text>
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(172.5912 108.28853)">file shared across patients, 8</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 94.248 140.758168 
+Q 94.248 153.894678 94.248 166.136761 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 95.848 162.936761 
+L 94.248 166.136761 
+L 92.648 162.936761 
+z
+" style="stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <g id="patch_12">
+     <path d="M 169.7912 159.978908 
+L 267.208231 159.978908 
+L 267.208231 147.809572 
+L 169.7912 147.809572 
+z
+" style="fill: #ffffff; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 7px; font-family: 'Liberation Sans', 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="172.5912" y="155.705763" transform="rotate(-0 172.5912 155.705763)">Excluded: mixed DNA call, 53</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 94.248 191.983591 
+Q 94.248 200.460721 94.248 208.043425 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+    <path d="M 95.848 204.843425 
+L 94.248 208.043425 
+L 92.648 204.843425 
+z
+" style="stroke: #000000; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pafe7b7b3b2">
+   <rect x="7.2" y="7.2" width="290.16" height="232.848"/>
+  </clipPath>
+ </defs>
+</svg>

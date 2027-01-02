@@ -130,3 +130,30 @@ b.set_xlabel("Cross-validated AUC, MGMT methylation"); panel(b, "b", -0.62)
 b.legend(fontsize=7, loc="lower right", bbox_to_anchor=(1.02, 1.0), ncol=2, handlelength=1.2)
 save(fig, "fig4_why_no_new_method")
 print("ok")
+
+# Figure 5: patient flow for the A23-P test (manifest flow + aggregate counts)
+F = J("output/trackA_pancan_manifest.json")["flow"]; G = J("output/trackA_pancan_test/aggregate.json")
+s1 = F["same_primary_sample"]; s2 = s1 - F["excluded_brain_spent_family"] - F["excluded_more_than_one_file"]
+pts = F["eligible"] + F["excluded_patient_with_several_distinct_pairs"] + F["excluded_file_shared_across_patients"]
+assert F["eligible"] == G["listed"]
+mixed = G["listed"] - G["evaluable"]
+main = [f"{s1:,} CPTAC primary samples\nwith matched RNA and DNA files",
+        f"{s2:,} samples from {pts:,} patients",
+        f"{F['eligible']:,} patients listed (frozen)",
+        f"{G['evaluable']:,} evaluable patients",
+        f"{G['losses']:,} whole-gene losses   |   {G['kept']:,} kept"]
+side = [f"Excluded: brain, {F['excluded_brain_spent_family']}; more than one file, {F['excluded_more_than_one_file']}",
+        f"Excluded: several distinct file pairs, {F['excluded_patient_with_several_distinct_pairs']};\nfile shared across patients, {F['excluded_file_shared_across_patients']}",
+        f"Excluded: mixed DNA call, {mixed}", None]
+fig, ax = plt.subplots(figsize=(5.2, 4.2)); ax.set_xlim(0, 10); ax.set_ylim(0, 10); ax.axis("off")
+ys = [9.2, 7.0, 4.8, 2.6, 0.8]
+for y, t in zip(ys, main):
+    ax.text(3.0, y, t, ha="center", va="center", fontsize=7.5, bbox=dict(boxstyle="square,pad=0.45", fc="white", ec="black", lw=0.8))
+for i in range(len(ys) - 1):
+    ax.annotate("", (3.0, ys[i + 1] + 0.45), (3.0, ys[i] - 0.45), arrowprops=dict(arrowstyle="-|>", lw=0.8, color="black"))
+    if side[i]:
+        ym = (ys[i] + ys[i + 1]) / 2
+        ax.plot([3.0, 5.6], [ym, ym], color="black", lw=0.8)
+        ax.text(5.7, ym, side[i], ha="left", va="center", fontsize=7, bbox=dict(boxstyle="square,pad=0.4", fc="white", ec="black", lw=0.8))
+save(fig, "fig5_patient_flow")
+print("ok5")
