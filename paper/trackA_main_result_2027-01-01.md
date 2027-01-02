@@ -97,5 +97,13 @@ From [aggregate.json](../output/trackA_pancan_test/aggregate.json):
 ## What can be said
 A simple three-gene RNA rule, frozen in advance, carried over from TCGA to CPTAC. Across eight cancer sites, sending about 18% of tumours for DNA testing first would have found about 87% of whole-gene CDKN2A losses. It is a solid, reproducible baseline for any future method, and it shows that cutoff transfer, not model complexity, was the failure point in GBM.
 
-## Figures
-The figures are plotted by code from the saved result files only: [src/trackA_pancan_figure.py](../src/trackA_pancan_figure.py) makes Fig. 1, and [src/trackA_final_figures.py](../src/trackA_final_figures.py) makes Figs. 2-4. They are in `output/trackA_figures/` as 300-dpi PNG, with PDF and SVG vector copies for the poster and manuscript. Rerun either script to rebuild them.
+## Figures and legends
+Plain journal-style figures, plotted by [src/trackA_final_figures.py](../src/trackA_final_figures.py) from the saved result files only. Files: `output/trackA_figures/fig1-4` as 300-dpi PNG, plus PDF and SVG vector copies. The images carry no titles; use these legends.
+
+**Fig. 1.** Recall of whole-gene CDKN2A deletion per CPTAC cancer site for the frozen three-gene RNA rule (one locked run, 2026-12-31). Bars, recall; error bars, exact (Clopper-Pearson) 95% CI; dashed line, 0.85 pooled recall mark. Hatched sites had too few deletions for a site reading (set before the run). Right columns: deletions found and tumours sent for DNA testing. Uterus (0 deletions, 8/226 sent) not shown. Source: `output/trackA_pancan_test/aggregate.json`.
+
+**Fig. 2.** The three locked one-time tests. Circles, recall (filled, pass; open, fail); bar, one-sided 95% lower bound; dotted tick, that test's lower-bound mark (0.70 for the GBM tests, 0.80 for CPTAC non-brain); dashed line, 0.85 recall mark. TCGA GBM failed on recall only. Sources: `output/trackA_a23_confirmation/aggregate.json`, `output/trackA_tcga_transfer/aggregate.json`, `output/trackA_pancan_test/aggregate.json`.
+
+**Fig. 3.** Rules compared on the same 1,265 CPTAC non-brain tumours (descriptive; no superiority test was locked). Filled circle, the tested three-gene rule; open circles, other rules. Dashed line, 0.85 recall mark; dotted line, 50% sent limit. RCANE has no fixed cutoff and is not plotted (same-site AUC 0.853 vs 0.954). Source: `output/trackA_pancan_test/aggregate.json`.
+
+**Fig. 4.** Why no new method was pursued. (a) TCGA GBM (172 tumours): AUC of each gene's own RNA for its DNA change; grey, copy-number changes; white, mutations (number altered in brackets; AUC shown in the stronger direction). (b) MGMT promoter methylation from RNA, development data only: cross-validated AUC on TCGA (array labels, n = 156) and CGGA 693 (pyrosequencing, n = 199); dotted line, chance. The new normal-cell model did not beat the best simple method by the preset 0.05. Sealed sets (CPTAC GBM MGMT, CGGA 325) were not opened. Sources: `output/trackA_room_map_2027-01-01/room.csv`, `output/trackA_mgmt_tcga_dev.json`, `output/trackC_mgmt_rna_dev/dev_cv.json`.
